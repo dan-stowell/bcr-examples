@@ -360,3 +360,72 @@ e2e/worker/WORKSPACE:17:rules_js_register_toolchains(node_version = DEFAULT_NODE
 e2e/loaders/WORKSPACE:15:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
 e2e/loaders/WORKSPACE:17:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
 [2025-09-18T20:02:59] tokens used: 26,026
+[2025-09-18T20:03:01] exec bash -lc "sed -n '1,160p' webpack/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:03:01] bash -lc "sed -n '1,160p' webpack/BUILD.bazel" succeeded in 5ms:
+load("@aspect_bazel_lib//lib:utils.bzl", bazel_lib_utils = "utils")
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+
+exports_files(["defs.bzl"])
+
+bzl_library(
+    name = "defs",
+    srcs = ["defs.bzl"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//webpack/private:webpack_bundle",
+        "//webpack/private:webpack_devserver",
+    ] + (["@bazel_tools//tools/build_defs/repo:cache.bzl"] if bazel_lib_utils.is_bazel_7_or_greater() else []),
+)
+
+bzl_library(
+    name = "dependencies",
+    srcs = ["dependencies.bzl"],
+    visibility = ["//visibility:public"],
+    deps = [
+[2025-09-18T20:03:01] tokens used: 26,686
+[2025-09-18T20:03:03] exec bash -lc "sed -n '1,200p' webpack/private/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:03:03] bash -lc "sed -n '1,200p' webpack/private/BUILD.bazel" succeeded in 30ms:
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+
+bzl_library(
+    name = "webpack_binary",
+    srcs = ["webpack_binary.bzl"],
+    visibility = ["//webpack:__subpackages__"],
+)
+
+bzl_library(
+    name = "webpack_bundle",
+    srcs = ["webpack_bundle.bzl"],
+    visibility = ["//webpack:__subpackages__"],
+    deps = [
+        ":webpack_binary",
+        ":webpack_create_configs",
+        "@aspect_bazel_lib//lib:copy_file",
+        "@aspect_bazel_lib//lib:copy_to_bin",
+        "@aspect_rules_js//js:libs",
+        "@aspect_rules_js//js:providers",
+    ],
+[2025-09-18T20:03:03] tokens used: 28,612
+[2025-09-18T20:03:15] exec bash -lc "sed -n '1,200p' e2e/smoke/MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:03:15] bash -lc "sed -n '1,200p' e2e/smoke/MODULE.bazel" succeeded in 31ms:
+bazel_dep(name = "aspect_rules_webpack", version = "0.0.0", dev_dependency = True)
+local_path_override(
+    module_name = "aspect_rules_webpack",
+    path = "../..",
+)
+
+bazel_dep(name = "aspect_bazel_lib", version = "2.7.7", dev_dependency = True)
+bazel_dep(name = "aspect_rules_js", version = "2.0.0", dev_dependency = True)
+bazel_dep(name = "bazel_skylib", version = "1.5.0", dev_dependency = True)
+
+npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm", dev_dependency = True)
+npm.npm_translate_lock(
+    name = "v4-npm",
+    npmrc = "//:.npmrc",
+    pnpm_lock = "//v4:pnpm-lock.yaml",
+    verify_node_modules_ignored = "//:.bazelignore",
+)
+use_repo(npm, "v4-npm")
+npm.npm_translate_lock(
+    name = "v5-npm",
+[2025-09-18T20:03:15] tokens used: 29,441
