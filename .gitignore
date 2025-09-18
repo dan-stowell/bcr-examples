@@ -1,3 +1,3 @@
 01-output-modules
 **/bazel-*
-*.log
+available-rules.*.log

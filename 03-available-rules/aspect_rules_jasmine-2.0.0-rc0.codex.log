@@ -255,3 +255,38 @@ jasmine_test(
     node_modules = "//:node_modules",
 )
 [2025-09-18T19:48:15] tokens used: 10,528
+[2025-09-18T19:48:19] exec bash -lc 'rg -n "toolchain|toolchains|register_toolchains|Toolchain" -S' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jasmine-2.0.0-rc0
+[2025-09-18T19:48:19] bash -lc 'rg -n "toolchain|toolchains|register_toolchains|Toolchain" -S' succeeded in 28ms:
+jasmine/private/jasmine_test.bzl:78:    toolchains = js_binary_lib.toolchains,
+WORKSPACE:13:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+WORKSPACE:15:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+WORKSPACE:60:load("@io_bazel_rules_go//go:deps.bzl", "go_register_toolchains", "go_rules_dependencies")
+WORKSPACE:64:go_register_toolchains(version = "1.21.6")
+WORKSPACE:73:load("@buildifier_prebuilt//:defs.bzl", "buildifier_prebuilt_register_toolchains")
+WORKSPACE:75:buildifier_prebuilt_register_toolchains()
+e2e/jasmine_test/WORKSPACE.bazel:11:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/jasmine_test/WORKSPACE.bazel:13:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+e2e/smoke/WORKSPACE.bazel:23:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/smoke/WORKSPACE.bazel:25:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+[2025-09-18T19:48:19] tokens used: 11,463
+[2025-09-18T19:48:28] codex
+
+Here’s what this module exposes.
+
+Rules
+- `jasmine_test` macro: load from `@aspect_rules_jasmine//jasmine:defs.bzl` and use to run Jasmine under `bazel test`. It wraps the underlying rule, wires up the runner and optional JUnit reporter, and forwards `js_test`-style kwargs. See docs in `docs/jasmine_test.md:1` and source in `jasmine/defs.bzl:1` and `jasmine/private/jasmine_test.bzl:1`.
+
+Toolchains
+- None provided by this module. The `jasmine_test` rule consumes the rules_js toolchains (`js_binary_lib.toolchains`). Register Node.js toolchains from rules_js in your workspace/module (e.g., `@aspect_rules_js//js:toolchains.bzl`). Reference in `jasmine/private/jasmine_test.bzl:78`.
+
+Targets and Starlark entry points
+- `@aspect_rules_jasmine//jasmine:defs` bzl_library for `jasmine/defs.bzl:1` (public API export).
+- `@aspect_rules_jasmine//jasmine:dependencies` bzl_library for `jasmine/dependencies.bzl:1` (exposes `rules_jasmine_dependencies()` for non-bzlmod/WORKSPACE setups).
+- Runner assets exported for internal use (publicly visible if needed):
+  - `@aspect_rules_jasmine//jasmine/private:runner.cjs` from `jasmine/private/BUILD.bazel:1`
+  - `@aspect_rules_jasmine//jasmine/private:junit_reporter.cjs` from `jasmine/private/BUILD.bazel:1`
+
+Notes
+- Minimum runtime deps declared in `MODULE.bazel:1` are `aspect_bazel_lib`, `aspect_rules_js`, `bazel_skylib`, and `rules_nodejs`.
+- Under WORKSPACE (non-bzlmod), use `rules_jasmine_dependencies()` from `jasmine/dependencies.bzl:1` to fetch required repos.
+[2025-09-18T19:48:31] tokens used: 13,003
