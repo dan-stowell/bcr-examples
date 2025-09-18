@@ -1,0 +1,727 @@
+[2025-09-18T15:06:08] OpenAI Codex v0.36.0 (research preview)
+--------
+workdir: /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+model: gpt-5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: auto
+--------
+[2025-09-18T15:06:08] User instructions:
+What rules and targets does this Bazel module make available?
+[2025-09-18T15:06:10] codex
+
+I’ll scan the current Bazel module directory to list its packages, BUILD files, and any rule definitions and public targets. Then I’ll summarize the available rules and targets.
+[2025-09-18T15:06:11] exec bash -lc 'ls -la' in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:11] bash -lc 'ls -la' succeeded in 21ms:
+total 0
+drwxr-xr-x@  3 dan  staff    96 Sep 17 16:06 .
+drwxr-xr-x@  5 dan  staff   160 Sep 17 16:06 ..
+drwxrwxr-x@ 37 dan  staff  1184 Sep 17 16:06 rules_jvm_external-6.8
+[2025-09-18T15:06:11] tokens used: 6,297
+[2025-09-18T15:06:14] exec bash -lc 'ls -la rules_jvm_external-6.8' in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:14] bash -lc 'ls -la rules_jvm_external-6.8' succeeded in 30ms:
+total 840
+drwxrwxr-x@ 37 dan  staff    1184 Sep 17 16:06 .
+drwxr-xr-x@  3 dan  staff      96 Sep 17 16:06 ..
+drwxrwxr-x@  3 dan  staff      96 Jul  7 13:13 .allstar
+drwxrwxr-x@  4 dan  staff     128 Jul  7 13:13 .bazelci
+-rw-rw-r--@  1 dan  staff      60 Jul  7 13:13 .bazelignore
+-rw-rw-r--@  1 dan  staff    1045 Jul  7 13:13 .bazelrc
+-rw-rw-r--@  1 dan  staff       6 Jul  7 13:13 .bazelversion
+-rw-rw-r--@  1 dan  staff       6 Jul  7 13:13 .gitattributes
+-rw-rw-r--@  1 dan  staff      86 Jul  7 13:13 .gitignore
+-rw-rw-r--@  1 dan  staff     339 Jul  7 13:13 AUTHORS
+-rw-rw-r--@  1 dan  staff    1120 Jul  7 13:13 BUILD
+-rw-rw-r--@  1 dan  staff      35 Jul  7 13:13 CODEOWNERS
+-rw-rw-r--@  1 dan  staff    1474 Jul  7 13:13 CONTRIBUTING.md
+-rw-rw-r--@  1 dan  staff     551 Jul  7 13:13 CONTRIBUTORS
+-rw-rw-r--@  1 dan  staff    1736 Jul  7 13:13 defs.bzl
+drwxrwxr-x@  8 dan  staff     256 Jul  7 13:13 docs
+drwxrwxr-x@ 13 dan  staff     416 Jul  7 13:13 examples
+-rw-rw-r--@  1 dan  staff      73 Jul  7 13:13 extensions.bzl
+-rw-rw-r--@  1 dan  staff     595 Jul  7 13:13 gradle.BUILD.bazel
+[2025-09-18T15:06:14] tokens used: 6,514
+
+[2025-09-18T15:06:19] thinking
+
+**Exploring Bazel modules**
+
+I need to identify the rules and targets available in a Bazel module, especially ones using bzlmod. Targets usually refer to the top-level ones in the repository. I think this question may stem from a Bazel Central Registry test that asks, "What rules and targets does this Bazel module make available?" Typically, I'll check the `bzl` files in `MODULE.bazel` for symbols exposed by `bazel_dep` and default outputs. I should also look for `extensions.bzl` to see if a module extension is defined.
+[2025-09-18T15:06:21] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:21] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/MODULE.bazel" succeeded in 33ms:
+module(
+    name = "rules_jvm_external",
+    version = "6.8",
+    bazel_compatibility = [">=7.0.0"],
+)
+
+bazel_dep(
+    name = "rules_android",
+    version = "0.1.1",
+)
+bazel_dep(
+    name = "bazel_features",
+    version = "1.19.0",
+)
+bazel_dep(
+    name = "bazel_skylib",
+    version = "1.7.1",
+)
+bazel_dep(
+    name = "platforms",
+[2025-09-18T15:06:21] tokens used: 7,865
+[2025-09-18T15:06:23] exec bash -lc "sed -n '200,400p' rules_jvm_external-6.8/MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:23] bash -lc "sed -n '200,400p' rules_jvm_external-6.8/MODULE.bazel" succeeded in 22ms:
+        "org.hamcrest:hamcrest-core:2.1",
+        "io.netty:netty-tcnative-boringssl-static:2.0.61.Final",
+    ],
+    lock_file = "@rules_jvm_external//:maven_install.json",
+    resolver = "coursier",
+)
+dev_maven.install(
+    name = "duplicate_version_warning",
+    artifacts = [
+        "com.fasterxml.jackson.core:jackson-annotations:2.10.1",
+        "com.fasterxml.jackson.core:jackson-annotations:2.12.1",
+        "com.fasterxml.jackson.core:jackson-annotations:2.10.1",
+        "com.fasterxml.jackson.core:jackson-annotations:2.11.2",
+        "com.github.jnr:jffi:1.3.4",
+    ],
+    repositories = [
+        "https://repo1.maven.org/maven2",
+        "https://maven.google.com",
+    ],
+)
+[2025-09-18T15:06:23] tokens used: 10,482
+[2025-09-18T15:06:27] exec bash -lc "sed -n '400,800p' rules_jvm_external-6.8/MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:27] bash -lc "sed -n '400,800p' rules_jvm_external-6.8/MODULE.bazel" succeeded in 29ms:
+    fetch_sources = True,
+    ignore_empty_files = True,
+    lock_file = "//tests/custom_maven_install:m2local_testing_ignore_empty_files_with_pinned_file_install.json",
+    repositories = [
+        "m2Local",
+        "https://repo1.maven.org/maven2",
+    ],
+)
+dev_maven.install(
+    name = "m2local_testing_repin",
+    artifacts = [
+        # this is a test jar built for integration
+        # tests in this repo
+        "com.example:no-docs:1.0.0",
+    ],
+    lock_file = "//tests/custom_maven_install:m2local_testing_with_pinned_file_install.json",
+    repositories = [
+        "m2Local",
+        "https://repo1.maven.org/maven2",
+    ],
+[2025-09-18T15:06:27] tokens used: 12,481
+[2025-09-18T15:06:30] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/extensions.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:30] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/extensions.bzl" succeeded in 17ms:
+load("//private/extensions:maven.bzl", _maven = "maven")
+
+maven = _maven
+[2025-09-18T15:06:30] tokens used: 15,260
+
+[2025-09-18T15:06:34] thinking
+
+**Exploring Bazel module rules**
+
+I’m looking into a Bazel module that provides a `maven` extension. The user’s question is about what rules and targets this module makes available. It seems there’s a `README.md` file associated with BCR that includes usage information. I'll need to open that README.md to see the specific names of the rules and targets. It’s crucial for me to provide accurate details based on that document!
+[2025-09-18T15:06:36] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:37] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/README.md" succeeded in 30ms:
+# rules_jvm_external
+
+Transitive Maven artifact resolution and publishing rules for Bazel.
+
+* Main build: [![Build
+Status](https://badge.buildkite.com/26d895f5525652e57915a607d0ecd3fc945c8280a0bdff83d9.svg?branch=master)](https://buildkite.com/bazel/rules-jvm-external)
+* Examples build: [![Build status](https://badge.buildkite.com/d1e93c6c5321c9f7d24c71d849f00542f4ac5c9eed763eca2d.svg)](https://buildkite.com/bazel/rules-jvm-external-examples)
+
+
+Table of Contents
+=================
+
+- [Features](#features)
+- [Examples](#examples)
+    - [Projects using rules_jvm_external](#projects-using-rules_jvm_external)
+- [Prerequisites](#prerequisites)
+- [Usage](#usage)
+    - [With bzlmod (Bazel 7 and above)](#with-bzlmod-bazel-7-and-above)
+    - [With WORKSPACE file (legacy)](#with-workspace-file-legacy)
+- [API Reference](#api-reference)
+[2025-09-18T15:06:37] tokens used: 15,481
+[2025-09-18T15:06:38] exec bash -lc "sed -n '200,400p' rules_jvm_external-6.8/README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:38] bash -lc "sed -n '200,400p' rules_jvm_external-6.8/README.md" succeeded in 31ms:
+    exports = [
+        "@maven//:junit_junit",
+        "@maven//:org_hamcrest_hamcrest_library",
+    ],
+)
+
+android_library(
+    name = "android_test_deps",
+    exports = [
+        "@maven//:junit_junit",
+        "@maven//:androidx_test_espresso_espresso_core",
+    ],
+)
+```
+
+The default label syntax for an artifact `foo.bar:baz-qux:1.2.3` is `@maven//:foo_bar_baz_qux`. That is,
+
+* All non-alphanumeric characters are substituted with underscores.
+* Only the group and artifact IDs are required.
+* The target is located in the `@maven` top level package (`@maven//`).
+[2025-09-18T15:06:38] tokens used: 18,178
+[2025-09-18T15:06:40] exec bash -lc "sed -n '400,800p' rules_jvm_external-6.8/README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:40] bash -lc "sed -n '400,800p' rules_jvm_external-6.8/README.md" succeeded in 35ms:
+  jars = ["@maven//:https/repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar"],
+  srcjar = "@maven//:https/repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3-sources.jar",
+  deps = [],
+  tags = ["maven_coordinates=org.hamcrest:hamcrest.library:1.3"],
+)
+```
+
+These targets can be referenced by:
+
+*   `@maven//:junit_junit`
+*   `@maven//:org_hamcrest_hamcrest_core`
+
+**Transitive classes**: To use a class from `hamcrest-core` in your test, it's not sufficient to just
+depend on `@maven//:junit_junit` even though JUnit depends on Hamcrest. The compile classes are not exported
+transitively, so your test should also depend on `@maven//:org_hamcrest_hamcrest_core`.
+
+**Original coordinates**: The generated `tags` attribute value also contains the original coordinates of
+the artifact, which integrates with rules like [bazel-common's
+`pom_file`](https://github.com/google/bazel-common/blob/f1115e0f777f08c3cdb115526c4e663005bec69b/tools/maven/pom_file.bzl#L177)
+for generating POM files. See the [`pom_file_generation`
+[2025-09-18T15:06:40] tokens used: 20,414
+
+[2025-09-18T15:06:43] thinking
+
+**Reviewing Bazel README**
+
+The README is quite lengthy, but I need to extract the relevant rules and targets that the Bazel module provides. In the bzlmod context, the `maven` module extension offers tags like `install`, `artifact`, and `from_toml`. It sounds like taking a closer look at the `private/extensions/maven.bzl` file will help clarify things. I want to ensure I gather all the important details for my answer!
+[2025-09-18T15:06:47] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/private/extensions/maven.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:47] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/private/extensions/maven.bzl" succeeded in 32ms:
+load("@bazel_features//:features.bzl", "bazel_features")
+load("@bazel_skylib//lib:new_sets.bzl", "sets")
+load("//:specs.bzl", "parse", _json = "json")
+load("//private:compat_repository.bzl", "compat_repository")
+load(
+    "//private:coursier_utilities.bzl",
+    "contains_git_conflict_markers",
+    "escape",
+    "strip_packaging_and_classifier_and_version",
+)
+load("//private/lib:coordinates.bzl", "to_external_form", "unpack_coordinates")
+load("//private/lib:toml_parser.bzl", "parse_toml")
+load("//private/rules:coursier.bzl", "DEFAULT_AAR_IMPORT_LABEL", "coursier_fetch", "pinned_coursier_fetch")
+load("//private/rules:unpinned_maven_pin_command_alias.bzl", "unpinned_maven_pin_command_alias")
+load("//private/rules:v1_lock_file.bzl", "v1_lock_file")
+load("//private/rules:v2_lock_file.bzl", "v2_lock_file")
+load(":download_pinned_deps.bzl", "download_pinned_deps")
+
+DEFAULT_REPOSITORIES = [
+    "https://repo1.maven.org/maven2",
+[2025-09-18T15:06:47] tokens used: 22,903
+[2025-09-18T15:06:48] exec bash -lc "sed -n '200,400p' rules_jvm_external-6.8/private/extensions/maven.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:48] bash -lc "sed -n '200,400p' rules_jvm_external-6.8/private/extensions/maven.bzl" succeeded in 34ms:
+        print("The maven repository '%s' has contributions from multiple bzlmod modules, and will be resolved together: %s." % (
+                  repo_name,
+                  sorted(contributing_module_names),
+              ) + "\nSee https://github.com/bazel-contrib/rules_jvm_external/blob/master/docs/bzlmod.md#module-dependency-layering" +
+              " for more information. \n" +
+              " To suppress this warning review the contributions from the other modules and add the following attribute" +
+              " in the root MODULE.bazel file: \n" +
+              "maven.install(\n" +
+              ("  name = \"{0}\"\n".format(repo_name) if repo_name != DEFAULT_NAME else "") +
+              "  known_contributing_modules = {0},\n".format(sorted(contributing_module_names)) +
+              "  ...\n" +
+              ")")
+
+def _generate_compat_repos(name, existing_compat_repos, artifacts):
+    seen = []
+
+    for artifact in artifacts:
+        coords = to_external_form(artifact)
+        versionless = escape(strip_packaging_and_classifier_and_version(coords))
+        if versionless in existing_compat_repos:
+[2025-09-18T15:06:48] tokens used: 25,259
+[2025-09-18T15:06:50] exec bash -lc "sed -n '400,800p' rules_jvm_external-6.8/private/extensions/maven.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:50] bash -lc "sed -n '400,800p' rules_jvm_external-6.8/private/extensions/maven.bzl" succeeded in 31ms:
+        repo["artifacts"] = artifacts + [unpack_coordinates(a) for a in install.artifacts]
+
+        boms = repo.get("boms", [])
+        repo["boms"] = boms + [unpack_coordinates(b) for b in install.boms]
+
+        existing_repos = repo.get("repositories", [])
+        for repository in parse.parse_repository_spec_list(install.repositories):
+            repo_string = _json.write_repository_spec(repository)
+            if repo_string not in existing_repos:
+                existing_repos.append(repo_string)
+        repo["repositories"] = existing_repos
+
+        repo["excluded_artifacts"] = repo.get("excluded_artifacts", []) + install.excluded_artifacts
+
+        _logical_or(repo, "fetch_sources", False, install.fetch_sources)
+        _logical_or(repo, "generate_compat_repositories", False, install.generate_compat_repositories)
+        _logical_or(repo, "use_starlark_android_rules", False, install.use_starlark_android_rules)
+        _logical_or(repo, "ignore_empty_files", False, install.ignore_empty_files)
+        _logical_or(repo, "use_credentials_from_home_netrc_file", False, install.use_credentials_from_home_netrc_file)
+
+[2025-09-18T15:06:50] tokens used: 27,536
+[2025-09-18T15:06:54] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:54] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/defs.bzl" succeeded in 27ms:
+# Copyright 2019 The Bazel Authors. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+load("//private:constants.bzl", _DEFAULT_REPOSITORY_NAME = "DEFAULT_REPOSITORY_NAME")
+load("//private/rules:artifact.bzl", _artifact = "artifact", _java_plugin_artifact = "java_plugin_artifact", _maven_artifact = "maven_artifact")
+load("//private/rules:has_maven_deps.bzl", _read_coordinates = "read_coordinates")
+load("//private/rules:java_export.bzl", _java_export = "java_export", _maven_export = "maven_export")
+load("//private/rules:javadoc.bzl", _javadoc = "javadoc")
+load("//private/rules:maven_bom.bzl", _maven_bom = "maven_bom")
+[2025-09-18T15:06:54] tokens used: 30,229
+[2025-09-18T15:06:56] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/kt_defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:06:56] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/kt_defs.bzl" succeeded in 29ms:
+# Copyright 2019 The Bazel Authors. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# The kt rule has been separated from the other rules since it requires a
+# dependency on @rules_kotlin that we would not like to transfer to the
+# other rules.
+
+load("//private/rules:kt_jvm_export.bzl", _kt_jvm_export = "kt_jvm_export")
+
+[2025-09-18T15:06:56] tokens used: 30,957
+
+[2025-09-18T15:07:00] thinking
+
+**Evaluating module definitions**
+
+I'm considering that `providers.bzl` probably defines some structs. But I think it's more crucial to identify what "rules and targets" the module offers. This phrase is likely tied to the BCR typical descriptions on a registry page, which typically lists Starlark rules and top-level targets in the repository, such as :pin and :outdated. My next step is to check the BUILD file for the public targets that are available.
+[2025-09-18T15:07:02] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/BUILD" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:02] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/BUILD" succeeded in 26ms:
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+
+exports_files([
+    "defs.bzl",
+    "extensions.bzl",
+    "specs.bzl",
+])
+
+licenses(["notice"])  # Apache 2.0
+
+bzl_library(
+    name = "implementation",
+    srcs = [
+        ":defs.bzl",
+        ":specs.bzl",
+        "@bazel_features//:bzl_files",
+        "@rules_license//:docs_deps",
+    ],
+    visibility = [
+        # This library is only visible to allow others who depend on
+[2025-09-18T15:07:02] tokens used: 31,436
+[2025-09-18T15:07:07] exec bash -lc 'ls -la rules_jvm_external-6.8/private/rules' in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:07] bash -lc 'ls -la rules_jvm_external-6.8/private/rules' succeeded in 34ms:
+total 448
+drwxrwxr-x@ 23 dan  staff    736 Jul  7 13:13 .
+drwxrwxr-x@ 18 dan  staff    576 Jul  7 13:13 ..
+-rw-rw-r--@  1 dan  staff   1327 Jul  7 13:13 artifact.bzl
+-rw-rw-r--@  1 dan  staff    169 Jul  7 13:13 BUILD
+-rw-rw-r--@  1 dan  staff  68487 Jul  7 13:13 coursier.bzl
+-rw-rw-r--@  1 dan  staff    450 Jul  7 13:13 generate_pin_repository.bzl
+-rw-rw-r--@  1 dan  staff   7190 Jul  7 13:13 has_maven_deps.bzl
+-rw-rw-r--@  1 dan  staff  16778 Jul  7 13:13 java_export.bzl
+-rw-rw-r--@  1 dan  staff   6839 Jul  7 13:13 javadoc.bzl
+-rw-rw-r--@  1 dan  staff    490 Jul  7 13:13 jetifier.bzl
+-rw-rw-r--@  1 dan  staff   5280 Jul  7 13:13 jvm_import.bzl
+-rw-rw-r--@  1 dan  staff   3973 Jul  7 13:13 kt_jvm_export.bzl
+-rw-rw-r--@  1 dan  staff   2802 Jul  7 13:13 maven_bom_fragment.bzl
+-rw-rw-r--@  1 dan  staff   8947 Jul  7 13:13 maven_bom.bzl
+-rw-rw-r--@  1 dan  staff   9802 Jul  7 13:13 maven_install.bzl
+-rw-rw-r--@  1 dan  staff   9978 Jul  7 13:13 maven_project_jar.bzl
+-rw-rw-r--@  1 dan  staff   5766 Jul  7 13:13 maven_publish.bzl
+-rw-rw-r--@  1 dan  staff   5571 Jul  7 13:13 maven_utils.bzl
+-rw-rw-r--@  1 dan  staff   4509 Jul  7 13:13 pin_dependencies.bzl
+[2025-09-18T15:07:07] tokens used: 56,223
+[2025-09-18T15:07:11] exec bash -lc "rg -n \"name = \\\"pin\\\"|name = \\\"outdated\\\"|alias\\(|sh_binary\\(|py_binary\\(|bazel run @maven|@maven//:pin\" , " in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:11] bash -lc "rg -n \"name = \\\"pin\\\"|name = \\\"outdated\\\"|alias\\(|sh_binary\\(|py_binary\\(|bazel run @maven|@maven//:pin\" , " exited 2 in 33ms:
+rg: ,: IO error for operation on ,: No such file or directory (os error 2)
+[2025-09-18T15:07:11] tokens used: 57,746
+[2025-09-18T15:07:14] exec bash -lc "rg -n \"name = \\\"pin\\\"|name = \\\"outdated\\\"|alias\\(|sh_binary\\(|py_binary\\(\" rules_jvm_external-6.8 -S" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:15] bash -lc "rg -n \"name = \\\"pin\\\"|name = \\\"outdated\\\"|alias\\(|sh_binary\\(|py_binary\\(\" rules_jvm_external-6.8 -S" succeeded in 61ms:
+rules_jvm_external-6.8/BUILD:38:alias(
+rules_jvm_external-6.8/BUILD:43:alias(
+rules_jvm_external-6.8/private/dependency_tree_parser.bzl:358:    # alias(
+rules_jvm_external-6.8/private/dependency_tree_parser.bzl:363:    to_return.append("alias(\n\tname = \"%s\",\n\tactual = \"%s\",\n%s)" %
+rules_jvm_external-6.8/private/dependency_tree_parser.bzl:470:                "alias(\n\tname = \"%s\",\n\tactual = \"%s\",\n\tvisibility = [\"//visibility:public\"],\n)" % (target_label, versioned_target_alias_label),
+rules_jvm_external-6.8/private/dependency_tree_parser.bzl:479:                "alias(\n\tname = \"%s\",\n\tactual = \"%s\",\n\tvisibility = [\"//visibility:public\"],)" % (target_label, labels_to_override.get(target_label)),
+rules_jvm_external-6.8/private/dependency_tree_parser.bzl:565:            all_imports.append("alias(\n\tname = \"%s\",\n\tactual = \"%s\",\n%s)" %
+rules_jvm_external-6.8/scripts/BUILD:17:sh_binary(
+rules_jvm_external-6.8/scripts/BUILD:82:sh_binary(
+rules_jvm_external-6.8/scripts/BUILD:95:sh_binary(
+rules_jvm_external-6.8/private/extensions/maven.bzl:669:            unpinned_maven_pin_command_alias(
+rules_jvm_external-6.8/README.md:385:alias(
+rules_jvm_external-6.8/private/compat_repository.bzl:2:alias(
+rules_jvm_external-6.8/private/compat_repository.bzl:10:alias(
+rules_jvm_external-6.8/private/rules/java_export.bzl:354:        native.alias(
+rules_jvm_external-6.8/private/rules/unpinned_maven_pin_command_alias.bzl:7:alias(
+rules_jvm_external-6.8/private/rules/unpinned_maven_pin_command_alias.bzl:8:    name = "pin",
+rules_jvm_external-6.8/private/rules/generate_pin_repository.bzl:4:        content = """alias(name = "pin", actual = "@{name}//:pin", visibility = ["//visibility:public"])""".format(
+rules_jvm_external-6.8/private/rules/coursier.bzl:68:sh_binary(
+rules_jvm_external-6.8/private/rules/coursier.bzl:69:    name = "pin",
+[2025-09-18T15:07:15] tokens used: 58,024
+[2025-09-18T15:07:17] exec bash -lc "sed -n '1,160p' rules_jvm_external-6.8/private/rules/coursier.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:17] bash -lc "sed -n '1,160p' rules_jvm_external-6.8/private/rules/coursier.bzl" succeeded in 30ms:
+# Copyright 2019 The Bazel Authors. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+
+load("//:specs.bzl", "utils")
+load("//private:artifact_utilities.bzl", "deduplicate_and_sort_artifacts")
+load(
+    "//private:coursier_utilities.bzl",
+    "SUPPORTED_PACKAGING_TYPES",
+    "contains_git_conflict_markers",
+    "is_maven_local_path",
+[2025-09-18T15:07:17] tokens used: 59,102
+[2025-09-18T15:07:25] exec bash -lc "sed -n '1,120p' rules_jvm_external-6.8/private/rules/unpinned_maven_pin_command_alias.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:25] bash -lc "sed -n '1,120p' rules_jvm_external-6.8/private/rules/unpinned_maven_pin_command_alias.bzl" succeeded in 24ms:
+def unpinned_maven_pin_command_alias_impl(rctx):
+    rctx.file(
+        "BUILD.bazel",
+        content = """
+package(default_visibility = ["//visibility:public"])
+
+alias(
+    name = "pin",
+    actual = "%s",
+)
+""" % str(rctx.attr.alias),
+        executable = False,
+    )
+
+unpinned_maven_pin_command_alias = repository_rule(
+    unpinned_maven_pin_command_alias_impl,
+    attrs = {
+        "alias": attr.label(),
+    },
+)
+[2025-09-18T15:07:25] tokens used: 60,926
+
+[2025-09-18T15:07:31] thinking
+
+**Considering repo structure**
+
+I’m thinking about whether, without a lock file, I need a separate repo named `unpinned_maven` to serve as an alias for pinning. But I’m starting to wonder if that’s really necessary. I should also open the `specs.bzl` file which contains the `maven` helper macros and the specs needed to build the artifact and `util`. It feels like there are a few decisions to weigh here!
+[2025-09-18T15:07:34] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/specs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:35] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/specs.bzl" succeeded in 30ms:
+#
+# Maven specification
+#
+
+load("//private/lib:coordinates.bzl", "unpack_coordinates")
+
+def _maven_repository(url, user = None, password = None):
+    """Generates the data map for a Maven repository specifier given the available information.
+
+    If both a user and password are given as arguments, it will include the
+    access credentials in the repository spec. If one or both are missing, it
+    will just generate the repository url.
+
+    Args:
+        url: A string containing the repository url (ex: "https://maven.google.com/").
+        user: A username for this Maven repository, if it requires authentication (ex: "johndoe").
+        password: A password for this Maven repository, if it requires authentication (ex: "example-password").
+    """
+
+    # Output Schema:
+[2025-09-18T15:07:35] tokens used: 61,188
+[2025-09-18T15:07:39] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/private/rules/maven_artifact.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:39] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/private/rules/maven_artifact.bzl" exited 1 in 31ms:
+sed: rules_jvm_external-6.8/private/rules/maven_artifact.bzl: No such file or directory
+[2025-09-18T15:07:39] tokens used: 63,425
+[2025-09-18T15:07:41] exec bash -lc "rg -n \"maven_artifact\\s*=|def maven_artifact\\(\" rules_jvm_external-6.8/private -S" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:41] bash -lc "rg -n \"maven_artifact\\s*=|def maven_artifact\\(\" rules_jvm_external-6.8/private -S" succeeded in 47ms:
+rules_jvm_external-6.8/private/rules/maven_project_jar.bzl:181:            maven_artifact = [bin_jar],
+rules_jvm_external-6.8/private/rules/artifact.bzl:8:def maven_artifact(a):
+[2025-09-18T15:07:41] tokens used: 63,604
+[2025-09-18T15:07:44] exec bash -lc "sed -n '1,160p' rules_jvm_external-6.8/private/rules/artifact.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:44] bash -lc "sed -n '1,160p' rules_jvm_external-6.8/private/rules/artifact.bzl" succeeded in 28ms:
+load("//private:constants.bzl", "DEFAULT_REPOSITORY_NAME")
+load("//private:coursier_utilities.bzl", "strip_packaging_and_classifier_and_version")
+
+def artifact(a, repository_name = DEFAULT_REPOSITORY_NAME):
+    artifact_str = _make_artifact_str(a) if type(a) != "string" else a
+    return "@%s//:%s" % (repository_name, _escape(strip_packaging_and_classifier_and_version(artifact_str)))
+
+def maven_artifact(a):
+    return artifact(a, repository_name = DEFAULT_REPOSITORY_NAME)
+
+def java_plugin_artifact(maven_coords, plugin_class_name, repository_name = DEFAULT_REPOSITORY_NAME):
+    return "%s__java_plugin__%s" % (artifact(maven_coords, repository_name), _escape(plugin_class_name))
+
+def _escape(string):
+    return string.replace(".", "_").replace("-", "_").replace(":", "_").replace("$", "_")
+
+# inverse of parse_maven_coordinate
+def _make_artifact_str(artifact_obj):
+    # produce either simplified g:a or standard g:a:[p:[c:]]v Maven coordinate string
+    coord = [artifact_obj["group"], artifact_obj["artifact"]]
+[2025-09-18T15:07:44] tokens used: 63,786
+[2025-09-18T15:07:51] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/docs/bzlmod.md" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:51] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/docs/bzlmod.md" succeeded in 21ms:
+# Using rules_jvm_external with bzlmod
+
+Bzlmod is the new package manager for Bazel modules, included in Bazel 6.0.
+It allows a significantly shorter setup than the `WORKSPACE` file used prior to bzlmod.
+
+Note: this support is new as of early 2023, so expect some brokenness and missing features.
+Please do file issues for missing bzlmod support.
+
+See the `/examples/bzlmod` folder in this repository for a complete, tested example.
+
+## Installation
+
+Add the following to your `MODULE.bazel` file, setting the `version` to the latest one
+available on https://registry.bazel.build/modules/rules_jvm_external:
+
+```starlark
+bazel_dep(name = "rules_jvm_external", version = "...")
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    artifacts = [
+[2025-09-18T15:07:51] tokens used: 64,859
+[2025-09-18T15:07:54] exec bash -lc "sed -n '1,200p' rules_jvm_external-6.8/docs/bzlmod-api.md" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:07:54] bash -lc "sed -n '1,200p' rules_jvm_external-6.8/docs/bzlmod-api.md" succeeded in 29ms:
+<!-- Generated with Stardoc: http://skydoc.bazel.build -->
+
+
+
+<a id="maven"></a>
+
+## maven
+
+<pre>
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.amend_artifact(<a href="#maven.amend_artifact-name">name</a>, <a href="#maven.amend_artifact-coordinates">coordinates</a>, <a href="#maven.amend_artifact-exclusions">exclusions</a>, <a href="#maven.amend_artifact-force_version">force_version</a>, <a href="#maven.amend_artifact-neverlink">neverlink</a>, <a href="#maven.amend_artifact-testonly">testonly</a>)
+maven.artifact(<a href="#maven.artifact-name">name</a>, <a href="#maven.artifact-artifact">artifact</a>, <a href="#maven.artifact-classifier">classifier</a>, <a href="#maven.artifact-exclusions">exclusions</a>, <a href="#maven.artifact-force_version">force_version</a>, <a href="#maven.artifact-group">group</a>, <a href="#maven.artifact-neverlink">neverlink</a>, <a href="#maven.artifact-packaging">packaging</a>,
+               <a href="#maven.artifact-testonly">testonly</a>, <a href="#maven.artifact-version">version</a>)
+maven.from_toml(<a href="#maven.from_toml-name">name</a>, <a href="#maven.from_toml-bom_modules">bom_modules</a>, <a href="#maven.from_toml-libs_versions_toml">libs_versions_toml</a>)
+maven.install(<a href="#maven.install-name">name</a>, <a href="#maven.install-aar_import_bzl_label">aar_import_bzl_label</a>, <a href="#maven.install-additional_coursier_options">additional_coursier_options</a>, <a href="#maven.install-additional_netrc_lines">additional_netrc_lines</a>,
+              <a href="#maven.install-artifacts">artifacts</a>, <a href="#maven.install-boms">boms</a>, <a href="#maven.install-duplicate_version_warning">duplicate_version_warning</a>, <a href="#maven.install-excluded_artifacts">excluded_artifacts</a>, <a href="#maven.install-exclusions">exclusions</a>,
+              <a href="#maven.install-fail_if_repin_required">fail_if_repin_required</a>, <a href="#maven.install-fail_on_missing_checksum">fail_on_missing_checksum</a>, <a href="#maven.install-fetch_javadoc">fetch_javadoc</a>, <a href="#maven.install-fetch_sources">fetch_sources</a>,
+              <a href="#maven.install-generate_compat_repositories">generate_compat_repositories</a>, <a href="#maven.install-ignore_empty_files">ignore_empty_files</a>, <a href="#maven.install-known_contributing_modules">known_contributing_modules</a>, <a href="#maven.install-lock_file">lock_file</a>,
+              <a href="#maven.install-repin_instructions">repin_instructions</a>, <a href="#maven.install-repositories">repositories</a>, <a href="#maven.install-resolve_timeout">resolve_timeout</a>, <a href="#maven.install-resolver">resolver</a>, <a href="#maven.install-strict_visibility">strict_visibility</a>,
+              <a href="#maven.install-strict_visibility_value">strict_visibility_value</a>, <a href="#maven.install-use_credentials_from_home_netrc_file">use_credentials_from_home_netrc_file</a>,
+[2025-09-18T15:07:54] tokens used: 66,972
+
+[2025-09-18T15:07:58] thinking
+
+I'm thinking we can present the available rules and targets that are relevant to the task at hand. It's also a good idea to check the BUILD files in the scripts to see what those alias sh_binary names are. This will help ensure that I have all the necessary details to get everything organized properly. Alright, let's make sure we cover all bases and get this right!
+[2025-09-18T15:08:01] exec bash -lc "sed -n '1,140p' rules_jvm_external-6.8/scripts/BUILD" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:08:01] bash -lc "sed -n '1,140p' rules_jvm_external-6.8/scripts/BUILD" succeeded in 25ms:
+load("@rules_java//java:defs.bzl", "java_binary")
+load("//private:versions.bzl", "COURSIER_CLI_HTTP_FILE_NAME")
+load("//private/rules:artifact.bzl", "artifact")
+
+genrule(
+    name = "buildifier-bin",
+    srcs = select({
+        "@bazel_tools//src/conditions:darwin_arm64": ["@buildifier-macos-arm64//file"],
+        "@bazel_tools//src/conditions:darwin_x86_64": ["@buildifier-macos-x86_64//file"],
+        "@bazel_tools//src/conditions:linux_aarch64": ["@buildifier-linux-arm64//file"],
+        "@bazel_tools//src/conditions:linux_x86_64": ["@buildifier-linux-x86_64//file"],
+    }),
+    outs = ["buildifier"],
+    cmd = "cp $< $@",
+)
+
+sh_binary(
+    name = "mirror_coursier",
+    srcs = [":mirror_coursier.sh"],
+    args = [COURSIER_CLI_HTTP_FILE_NAME],
+[2025-09-18T15:08:01] tokens used: 68,696
+[2025-09-18T15:08:10] exec bash -lc "nl -ba rules_jvm_external-6.8/defs.bzl | sed -n '1,120p'" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:08:10] bash -lc "nl -ba rules_jvm_external-6.8/defs.bzl | sed -n '1,120p'" succeeded in 39ms:
+     1	# Copyright 2019 The Bazel Authors. All rights reserved.
+     2	#
+     3	# Licensed under the Apache License, Version 2.0 (the "License");
+     4	# you may not use this file except in compliance with the License.
+     5	# You may obtain a copy of the License at
+     6	#
+     7	#    http://www.apache.org/licenses/LICENSE-2.0
+     8	#
+     9	# Unless required by applicable law or agreed to in writing, software
+    10	# distributed under the License is distributed on an "AS IS" BASIS,
+    11	# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    12	# See the License for the specific language governing permissions and
+    13	# limitations under the License.
+    14	
+    15	load("//private:constants.bzl", _DEFAULT_REPOSITORY_NAME = "DEFAULT_REPOSITORY_NAME")
+    16	load("//private/rules:artifact.bzl", _artifact = "artifact", _java_plugin_artifact = "java_plugin_artifact", _maven_artifact = "maven_artifact")
+    17	load("//private/rules:has_maven_deps.bzl", _read_coordinates = "read_coordinates")
+    18	load("//private/rules:java_export.bzl", _java_export = "java_export", _maven_export = "maven_export")
+    19	load("//private/rules:javadoc.bzl", _javadoc = "javadoc")
+    20	load("//private/rules:maven_bom.bzl", _maven_bom = "maven_bom")
+[2025-09-18T15:08:10] tokens used: 70,504
+[2025-09-18T15:08:14] exec bash -lc "nl -ba rules_jvm_external-6.8/kt_defs.bzl | sed -n '1,120p'" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:08:14] bash -lc "nl -ba rules_jvm_external-6.8/kt_defs.bzl | sed -n '1,120p'" succeeded in 40ms:
+     1	# Copyright 2019 The Bazel Authors. All rights reserved.
+     2	#
+     3	# Licensed under the Apache License, Version 2.0 (the "License");
+     4	# you may not use this file except in compliance with the License.
+     5	# You may obtain a copy of the License at
+     6	#
+     7	#    http://www.apache.org/licenses/LICENSE-2.0
+     8	#
+     9	# Unless required by applicable law or agreed to in writing, software
+    10	# distributed under the License is distributed on an "AS IS" BASIS,
+    11	# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    12	# See the License for the specific language governing permissions and
+    13	# limitations under the License.
+    14	
+    15	# The kt rule has been separated from the other rules since it requires a
+    16	# dependency on @rules_kotlin that we would not like to transfer to the
+    17	# other rules.
+    18	
+    19	load("//private/rules:kt_jvm_export.bzl", _kt_jvm_export = "kt_jvm_export")
+    20	
+[2025-09-18T15:08:14] tokens used: 71,301
+[2025-09-18T15:08:16] exec bash -lc "nl -ba rules_jvm_external-6.8/extensions.bzl | sed -n '1,80p'" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:08:16] bash -lc "nl -ba rules_jvm_external-6.8/extensions.bzl | sed -n '1,80p'" succeeded in 41ms:
+     1	load("//private/extensions:maven.bzl", _maven = "maven")
+     2	
+     3	maven = _maven
+[2025-09-18T15:08:16] tokens used: 71,841
+[2025-09-18T15:08:23] exec bash -lc "nl -ba rules_jvm_external-6.8/private/rules/coursier.bzl | sed -n '60,140p'" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:08:23] bash -lc "nl -ba rules_jvm_external-6.8/private/rules/coursier.bzl | sed -n '60,140p'" succeeded in 37ms:
+    60	
+    61	DEFAULT_AAR_IMPORT_LABEL = "@build_bazel_rules_android//android:rules.bzl"
+    62	
+    63	_AAR_IMPORT_STATEMENT = """\
+    64	load("%s", "aar_import")
+    65	"""
+    66	
+    67	_BUILD_PIN = """
+    68	sh_binary(
+    69	    name = "pin",
+    70	    srcs = ["pin.sh"],
+    71	    args = [
+    72	        "$(rlocationpath :unsorted_deps.json)",
+    73	    ],
+    74	    data = [
+    75	        ":unsorted_deps.json",
+    76	    ],
+    77	    deps = [
+    78	        "@bazel_tools//tools/bash/runfiles",
+    79	    ],
+[2025-09-18T15:08:23] tokens used: 72,113
+[2025-09-18T15:08:25] exec bash -lc "nl -ba rules_jvm_external-6.8/BUILD | sed -n '1,80p'" in /Users/dan/sesh/2025-09-17-wed-yom/bazel-central-registry-llvm/temp_test_repos/rules_jvm_external/6.8/test_module/output
+[2025-09-18T15:08:25] bash -lc "nl -ba rules_jvm_external-6.8/BUILD | sed -n '1,80p'" succeeded in 37ms:
+     1	load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+     2	
+     3	exports_files([
+     4	    "defs.bzl",
+     5	    "extensions.bzl",
+     6	    "specs.bzl",
+     7	])
+     8	
+     9	licenses(["notice"])  # Apache 2.0
+    10	
+    11	bzl_library(
+    12	    name = "implementation",
+    13	    srcs = [
+    14	        ":defs.bzl",
+    15	        ":specs.bzl",
+    16	        "@bazel_features//:bzl_files",
+    17	        "@rules_license//:docs_deps",
+    18	    ],
+    19	    visibility = [
+    20	        # This library is only visible to allow others who depend on
+[2025-09-18T15:08:25] tokens used: 73,316
+
+[2025-09-18T15:08:28] thinking
+
+**Compiling Bazel module details**
+
+I need to note that the module exports `specs.bzl`, which includes helpers like `maven.repository` and `maven.artifact`. Additionally, `providers.bzl` exports the MavenPublishInfo provider found in `defs.bzl`. The user’s question focuses on what rules and targets this Bazel module makes available. I think it’s best to present the information in two sections: Rules (loadable symbols) and Targets (invocable via bazel run/build), including concise examples. Let’s put this together!
+[2025-09-18T15:08:31] codex
+
+Here’s what this module (rules_jvm_external 6.8) exposes.
+
+**Module Extension**
+- `maven` module extension with tags: `install`, `artifact`, `from_toml`, `amend_artifact`, `override` (use via `use_extension("@rules_jvm_external//:extensions.bzl", "maven")`) extensions.bzl:1
+
+**Loadable Rules/Macros**
+Load from `@rules_jvm_external//:defs.bzl` defs.bzl:27
+- `maven_install` — declares Maven deps (WORKSPACE/legacy path).
+- `maven_bom` — BOM utility.
+- `java_export`, `maven_export` — publish jar(s) to Maven repos.
+- `javadoc` — generate Javadocs.
+- `artifact` — macro that maps `group:artifact` to `@maven//:group_artifact` label.
+- `maven_artifact` — label helper (same as `artifact` pointing at default repo).
+- `java_plugin_artifact` — helper to form `java_plugin` labels from maven coords.
+- `pom_file` — generate POM metadata.
+- `read_coordinates` — helper for reading Maven coords.
+- `MavenPublishInfo` — provider.
+
+Kotlin helper (optional):
+- Load `@rules_jvm_external//:kt_defs.bzl` → `kt_jvm_export` kt_defs.bzl:21
+
+Helpers/specs:
+- Load `@rules_jvm_external//:specs.bzl` for `maven.repository`, `maven.artifact`, `maven.exclusion`, and parse helpers specs.bzl:96
+
+**Generated Repository Targets (after maven.install/maven_install)**
+In the generated repo (default `@maven`, or the name you choose):
+- `@<name>//:pin` — create/refresh lock file (public sh_binary) private/rules/coursier.bzl:68
+- `@<name>//:outdated` — report newer versions available (public sh_binary) private/rules/coursier.bzl:85
+- Versionless artifact targets — one per artifact, e.g. `@<name>//:junit_junit` (a `jvm_import`/`aar_import`), plus versioned aliases (e.g. `junit_junit_4_12`). See “Generated targets” in README (`@maven//:junit_junit`, `@maven//:org_hamcrest_hamcrest_core`) README.md
+- `@<name>//:defs` — internal `bzl_library` used by stardoc private/rules/coursier.bzl:21
+
+Optional “compat” repos:
+- If `generate_compat_repositories = True`, repository aliases like `@com_google_guava_guava//jar` are created for convenience.
+
+**Root Repository Targets**
+- `@rules_jvm_external//:mirror_coursier` — mirrors the Coursier jar scripts/BUILD:17 and BUILD:38
+- `@rules_jvm_external//:generate_api_reference` — generates API docs alias scripts/BUILD:82 and BUILD:43
+
+If you want, I can run a quick `bazel query` in your workspace to list the concrete `@maven` targets generated for your current lockfile.
+[2025-09-18T15:08:35] tokens used: 74,699
