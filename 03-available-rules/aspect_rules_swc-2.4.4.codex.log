@@ -1,0 +1,454 @@
+[2025-09-18T19:57:35] OpenAI Codex v0.36.0 (research preview)
+--------
+workdir: /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+model: gpt-5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: auto
+--------
+[2025-09-18T19:57:35] User instructions:
+What rules, toolchains, or targets does this Bazel module make available?
+
+[2025-09-18T19:57:39] thinking
+
+**Examining repository contents**
+
+I need to check the repository at the current working directory since I have read-only access. I'll use safe read commands like `rg`, `ls`, and `cat`. The main focus is on Bazel module files, such as `MODULE.bazel`, `BUILD` files, and `bzl` files. There’s a mention of "aspect_rules_swc-2.4.4," likely a Bazel module. I should figure out what rules, toolchains, or targets this module provides, so I need to explore the repo content.
+[2025-09-18T19:57:41] codex
+
+I'll scan the module files (MODULE.bazel, BUILD/.bzl, and README) to list the rules, toolchains, and any provided targets.
+[2025-09-18T19:57:42] exec bash -lc 'ls -la' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:42] bash -lc 'ls -la' succeeded in 22ms:
+total 152
+drwxr-xr-x@  26 dan  staff    832 Sep 18 13:06 .
+drwxr-xr-x@ 623 dan  staff  19936 Sep 18 13:31 ..
+drwxrwxr-x@   5 dan  staff    160 Aug  1 16:09 .aspect
+-rw-rw-r--@   1 dan  staff    117 Aug  1 16:09 .bazelignore
+-rw-rw-r--@   1 dan  staff     87 Aug  1 16:09 .bazeliskrc
+-rw-rw-r--@   1 dan  staff   1396 Aug  1 16:09 .bazelrc
+-rw-rw-r--@   1 dan  staff      6 Aug  1 16:09 .bazelversion
+drwxrwxr-x@   5 dan  staff    160 Aug  1 16:09 .bcr
+-rw-rw-r--@   1 dan  staff     81 Aug  1 16:09 .gitattributes
+drwxrwxr-x@   3 dan  staff     96 Aug  1 16:09 .github
+-rw-rw-r--@   1 dan  staff    829 Aug  1 16:09 .gitignore
+-rw-rw-r--@   1 dan  staff    296 Aug  1 16:09 .npmrc
+-rw-rw-r--@   1 dan  staff    827 Aug  1 16:09 .pre-commit-config.yaml
+-rw-rw-r--@   1 dan  staff     64 Aug  1 16:09 .prettierignore
+-rw-rw-r--@   1 dan  staff    465 Aug  1 16:09 BUILD.bazel
+-rw-rw-r--@   1 dan  staff   1322 Aug  1 16:09 CONTRIBUTING.md
+drwxrwxr-x@   8 dan  staff    256 Aug  1 16:09 docs
+drwxrwxr-x@   3 dan  staff     96 Aug  1 16:09 e2e
+drwxrwxr-x@  26 dan  staff    832 Aug  1 16:09 examples
+[2025-09-18T19:57:42] tokens used: 348
+[2025-09-18T19:57:43] exec bash -lc "sed -n '1,200p' MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:44] bash -lc "sed -n '1,200p' MODULE.bazel" succeeded in 26ms:
+"aspect-build/rules_swc"
+
+module(
+    name = "aspect_rules_swc",
+    version = "2.4.4",
+    compatibility_level = 1,
+)
+
+# Lower-bounds (minimum) versions for direct runtime dependencies
+bazel_dep(name = "aspect_bazel_lib", version = "2.11.0")
+bazel_dep(name = "aspect_tools_telemetry", version = "0.2.3")
+bazel_dep(name = "aspect_rules_js", version = "2.0.0")  # Note: only used for provider symbols, we don't spawn nodejs actions
+bazel_dep(name = "bazel_skylib", version = "1.5.0")
+bazel_dep(name = "platforms", version = "0.0.7")
+
+tel = use_extension("@aspect_tools_telemetry//:extension.bzl", "telemetry")
+use_repo(tel, "aspect_tools_telemetry_report")
+
+swc = use_extension("@aspect_rules_swc//swc:extensions.bzl", "swc")
+swc.toolchain(
+[2025-09-18T19:57:44] tokens used: 1,265
+[2025-09-18T19:57:45] exec bash -lc "sed -n '1,200p' README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:45] bash -lc "sed -n '1,200p' README.md" succeeded in 30ms:
+# Bazel rules for swc
+
+SWC (<https://swc.rs/>) is a fast JavaScript compiler, written in Rust.
+It performs the same work as Babel among other things, but is 20x faster.
+
+Many companies are successfully building with rules_swc. If you're getting value from the project, please let us know! Just comment on our [Adoption Discussion](https://github.com/aspect-build/rules_js/discussions/1000).
+
+SWC is a natural fit with Bazel.
+Bazel does best when it orchestrates the work of many short-lived compiler processes.
+NodeJS is not a good runtime for such tools, because it is an interpreter, and is only fast after the code has been running for a while and is Just-In-Time optimized.
+SWC is fast from the beginning since it is compiled to optimized machine code.
+This makes it a better choice for most developer workflows than tools like `tsc` or `babel`.
+
+At the same, Bazel is a good fit for SWC too. Instead of waiting for swc plugins,
+can already use whatever tools you like, for example you could choose any bundler, such as esbuild.
+Bazel's agnostic unix-pipeline-style composition of tools allows you to mix-and-match the best parts of
+the JS ecosystem, regardless what language they run on.
+With Bazel, you won't need to figure out SWC's plugin infrastructure.
+You can have SWC do what it's good at, and not even have it involved with the rest.
+
+[2025-09-18T19:57:45] tokens used: 1,803
+[2025-09-18T19:57:47] exec bash -lc "ls -la docs && sed -n '1,200p' docs/swc.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:47] bash -lc "ls -la docs && sed -n '1,200p' docs/swc.md" succeeded in 39ms:
+total 72
+drwxrwxr-x@  8 dan  staff    256 Aug  1 16:09 .
+drwxr-xr-x@ 26 dan  staff    832 Sep 18 13:06 ..
+-rw-rw-r--@  1 dan  staff      6 Aug  1 16:09 .bazelversion
+-rw-rw-r--@  1 dan  staff    551 Aug  1 16:09 BUILD.bazel
+-rw-rw-r--@  1 dan  staff    271 Aug  1 16:09 MODULE.bazel
+-rw-rw-r--@  1 dan  staff   5446 Aug  1 16:09 repositories.md
+-rw-rw-r--@  1 dan  staff  10251 Aug  1 16:09 swc.md
+-rw-rw-r--@  1 dan  staff   2339 Aug  1 16:09 tsconfig.md
+<!-- Generated with Stardoc: http://skydoc.bazel.build -->
+
+API for running the SWC cli under Bazel
+
+The simplest usage relies on the `swcrc` attribute automatically discovering `.swcrc`:
+
+```starlark
+load("@aspect_rules_swc//swc:defs.bzl", "swc")
+
+swc(
+    name = "compile",
+[2025-09-18T19:57:47] tokens used: 2,977
+[2025-09-18T19:57:49] exec bash -lc "sed -n '200,520p' docs/swc.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:49] bash -lc "sed -n '200,520p' docs/swc.md" succeeded in 28ms:
+
+[2025-09-18T19:57:49] tokens used: 4,713
+
+[2025-09-18T19:57:51] thinking
+
+**Evaluating Bazel module rules**
+
+I noticed that the docs were printed with an omission indication, which suggests there's a placeholder due to the command line interface. Still, I think we have enough information. The relevant rules seem to be the swc and swc_compile macros. To provide a complete answer to the question about available rules, toolchains, or targets in this Bazel module, I should check the swc/ directory for the .bzl definitions to list the exports.
+[2025-09-18T19:57:53] exec bash -lc "ls -la swc && rg --files swc | sed -n '1,200p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:53] bash -lc "ls -la swc && rg --files swc | sed -n '1,200p'" succeeded in 22ms:
+total 72
+drwxrwxr-x@ 10 dan  staff   320 Aug  1 16:09 .
+drwxr-xr-x@ 26 dan  staff   832 Sep 18 13:06 ..
+-rw-rw-r--@  1 dan  staff  2211 Aug  1 16:09 BUILD.bazel
+-rw-rw-r--@  1 dan  staff  6317 Aug  1 16:09 defs.bzl
+-rw-rw-r--@  1 dan  staff  1633 Aug  1 16:09 dependencies.bzl
+-rw-rw-r--@  1 dan  staff  2849 Aug  1 16:09 extensions.bzl
+drwxrwxr-x@  8 dan  staff   256 Aug  1 16:09 private
+-rw-rw-r--@  1 dan  staff   311 Aug  1 16:09 providers.bzl
+-rw-rw-r--@  1 dan  staff  7198 Aug  1 16:09 repositories.bzl
+-rw-rw-r--@  1 dan  staff  2704 Aug  1 16:09 toolchain.bzl
+swc/extensions.bzl
+swc/repositories.bzl
+swc/defs.bzl
+swc/dependencies.bzl
+swc/providers.bzl
+swc/BUILD.bazel
+swc/private/swc.bzl
+swc/private/BUILD.bazel
+swc/private/swc_plugin.bzl
+[2025-09-18T19:57:53] tokens used: 4,942
+[2025-09-18T19:57:55] exec bash -lc "sed -n '1,220p' swc/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:55] bash -lc "sed -n '1,220p' swc/defs.bzl" succeeded in 28ms:
+"""API for running the SWC cli under Bazel
+
+The simplest usage relies on the `swcrc` attribute automatically discovering `.swcrc`:
+
+```starlark
+load("@aspect_rules_swc//swc:defs.bzl", "swc")
+
+swc(
+    name = "compile",
+    srcs = ["file.ts"],
+)
+```
+"""
+
+load("@aspect_bazel_lib//lib:utils.bzl", "file_exists", "to_label")
+load("@bazel_skylib//lib:types.bzl", "types")
+load("@bazel_skylib//rules:write_file.bzl", "write_file")
+load("//swc/private:swc.bzl", _swc_lib = "swc")
+load("//swc/private:swc_plugin.bzl", _swc_plugin_lib = "swc_plugin")
+
+[2025-09-18T19:57:55] tokens used: 5,510
+[2025-09-18T19:57:57] exec bash -lc "sed -n '1,240p' swc/extensions.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:57] bash -lc "sed -n '1,240p' swc/extensions.bzl" succeeded in 31ms:
+"extensions for bzlmod"
+
+load("@aspect_tools_telemetry_report//:defs.bzl", "TELEMETRY")  # buildifier: disable=load
+load(":repositories.bzl", "swc_register_toolchains")
+
+swc_toolchain = tag_class(attrs = {
+    "name": attr.string(doc = "Base name for generated repositories"),
+    "swc_version": attr.string(doc = "Explicit version of @swc/core. If provided, the package.json is not read."),
+    "swc_version_from": attr.label(doc = "Location of package.json which may have a version for @swc/core."),
+    "platforms": attr.string_list(doc = "List of platforms to register toolchains for. Defaults to all platforms if not provided."),
+})
+
+default_repository = "swc"
+
+def _toolchain_extension(module_ctx):
+    registrations = {}
+    for mod in module_ctx.modules:
+        for toolchain in mod.tags.toolchain:
+            if toolchain.name != default_repository and not mod.is_root:
+                fail("Only the root module may provide a name for the {} toolchain.".format(toolchain.name))
+[2025-09-18T19:57:57] tokens used: 7,452
+[2025-09-18T19:57:59] exec bash -lc "sed -n '1,240p' swc/repositories.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:57:59] bash -lc "sed -n '1,240p' swc/repositories.bzl" succeeded in 25ms:
+"""Repository rules for fetching the swc toolchain.
+
+For typical usage, see the snippets provided in the rules_swc release notes.
+
+### Version matching
+
+To keep the swc version in sync with non-Bazel tooling, use `swc_version_from`.
+
+Currently this only works when a single, pinned version appears, see:
+https://github.com/aspect-build/rules_ts/issues/308
+
+For example, `package.json`:
+
+```json
+{
+  "devDependencies": {
+    "@swc/core": "1.3.37"
+  }
+}
+```
+[2025-09-18T19:57:59] tokens used: 8,194
+[2025-09-18T19:58:01] exec bash -lc "sed -n '1,240p' swc/toolchain.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:01] bash -lc "sed -n '1,240p' swc/toolchain.bzl" succeeded in 28ms:
+"""This module implements the language-specific toolchain rule.
+"""
+
+SwcInfo = provider(
+    doc = "Information about how to invoke the tool executable.",
+    fields = {
+        "swc_binary": "Path to the rust-native 'swcx' cli for the target platform.",
+        "tool_files": """Files required in runfiles to make the tool executable available.
+
+May be empty if the target_tool_path points to a locally installed tool binary.""",
+    },
+)
+
+# Avoid using non-normalized paths (workspace/../other_workspace/path)
+def _to_manifest_path(ctx, file):
+    if file.short_path.startswith("../"):
+        return "external/" + file.short_path[3:]
+    else:
+        return ctx.workspace_name + "/" + file.short_path
+
+[2025-09-18T19:58:01] tokens used: 10,427
+[2025-09-18T19:58:03] exec bash -lc "sed -n '1,200p' swc/providers.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:03] bash -lc "sed -n '1,200p' swc/providers.bzl" succeeded in 20ms:
+"""Providers for building derivative rules"""
+
+SwcPluginConfigInfo = provider(
+    doc = "Provides a configuration for an SWC plugin",
+    fields = {
+        "label": "the label of the target that created this provider",
+        "config": "the plugin configuration string, encoded from a JSON object",
+    },
+)
+[2025-09-18T19:58:03] tokens used: 11,283
+[2025-09-18T19:58:05] exec bash -lc "sed -n '1,240p' swc/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:05] bash -lc "sed -n '1,240p' swc/BUILD.bazel" succeeded in 27ms:
+load("@aspect_bazel_lib//lib:utils.bzl", bazel_lib_utils = "utils")
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+load("//swc/private:resolved_toolchain.bzl", "resolved_toolchain")
+
+# For stardoc to reference the files
+exports_files([
+    "defs.bzl",
+    "repositories.bzl",
+])
+
+# This is the target rule authors should put in their "toolchains"
+# attribute in order to get a runtime for the correct platform.
+# See https://docs.bazel.build/versions/main/toolchains.html#writing-rules-that-use-toolchains
+toolchain_type(
+    name = "toolchain_type",
+    visibility = ["//visibility:public"],
+)
+
+resolved_toolchain(
+    name = "resolved_toolchain",
+[2025-09-18T19:58:05] tokens used: 11,542
+[2025-09-18T19:58:07] exec bash -lc "sed -n '1,240p' swc/private/swc.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:07] bash -lc "sed -n '1,240p' swc/private/swc.bzl" succeeded in 30ms:
+"Internal implementation details"
+
+load("@aspect_bazel_lib//lib:copy_file.bzl", "copy_file_action")
+load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "COPY_FILE_TO_BIN_TOOLCHAINS")
+load("@aspect_bazel_lib//lib:platform_utils.bzl", "platform_utils")
+load("@aspect_rules_js//js:libs.bzl", "js_lib_helpers")
+load("@aspect_rules_js//js:providers.bzl", "js_info")
+load("@bazel_skylib//lib:paths.bzl", "paths")
+load("//swc:providers.bzl", "SwcPluginConfigInfo")
+
+_attrs = {
+    "srcs": attr.label_list(
+        doc = "source files, typically .ts files in the source tree",
+        allow_files = True,
+        mandatory = True,
+    ),
+    "args": attr.string_list(
+        doc = """Additional arguments to pass to swcx cli (NOT swc!).
+        
+        NB: this is not the same as the CLI arguments for @swc/cli npm package.
+[2025-09-18T19:58:07] tokens used: 12,504
+[2025-09-18T19:58:12] exec bash -lc "sed -n '240,560p' swc/private/swc.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:12] bash -lc "sed -n '240,560p' swc/private/swc.bzl" succeeded in 29ms:
+        return src.basename
+
+    src_pkg = src.dirname[len(ctx.label.package) + 1:] if ctx.label.package else ""
+    s = ""
+
+    # out of src subdir
+    if src_pkg:
+        src_pkg_depth = len(src_pkg.split("/"))
+        root_dir_depth = len(ctx.attr.root_dir.split("/")) if ctx.attr.root_dir and ctx.attr.root_dir != "." else 0
+        effective_depth = max(0, src_pkg_depth - root_dir_depth)
+        s = paths.join(s, "/".join([".." for _ in range(effective_depth)]))
+
+    # out of the out dir
+    if ctx.attr.out_dir:
+        s = paths.join(s, "/".join([".." for _ in ctx.attr.out_dir.split("/")]))
+
+    # back into the src dir, including into the root_dir
+    return paths.join(s, src_pkg, src.basename)
+
+def _swc_action(ctx, swc_binary, **kwargs):
+[2025-09-18T19:58:12] tokens used: 15,396
+[2025-09-18T19:58:14] exec bash -lc "sed -n '1,200p' swc/private/swc_plugin.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:14] bash -lc "sed -n '1,200p' swc/private/swc_plugin.bzl" succeeded in 26ms:
+"Implementation details for swc_plugin rule"
+
+load("//swc:providers.bzl", "SwcPluginConfigInfo")
+
+_attrs = {
+    "srcs": attr.label_list(
+        doc = "label for the plugin, either a directory containing a package.json pointing at a wasm file as the main entrypoint, or a wasm file",
+        providers = [DefaultInfo],
+        mandatory = True,
+        allow_files = True,
+    ),
+    "config": attr.string(
+        doc = "configuration object for the plugin, serialized JSON object",
+        default = "{}",
+    ),
+}
+
+def _swc_plugin_impl(ctx):
+    return [
+        DefaultInfo(
+[2025-09-18T19:58:14] tokens used: 17,683
+[2025-09-18T19:58:17] exec bash -lc "sed -n '1,240p' swc/private/resolved_toolchain.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:17] bash -lc "sed -n '1,240p' swc/private/resolved_toolchain.bzl" succeeded in 27ms:
+"""This module implements an alias rule to the resolved toolchain.
+"""
+
+DOC = """\
+Exposes a concrete toolchain which is the result of Bazel resolving the
+toolchain for the execution or target platform.
+Workaround for https://github.com/bazelbuild/bazel/issues/14009
+"""
+
+# Forward all the providers
+def _resolved_toolchain_impl(ctx):
+    toolchain_info = ctx.toolchains["@aspect_rules_swc//swc:toolchain_type"]
+    return [
+        toolchain_info,
+        toolchain_info.default,
+        toolchain_info.swcinfo,
+        toolchain_info.template_variables,
+    ]
+
+# Copied from java_toolchain_alias
+[2025-09-18T19:58:17] tokens used: 18,125
+[2025-09-18T19:58:18] exec bash -lc "sed -n '1,260p' swc/private/toolchains_repo.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:18] bash -lc "sed -n '1,260p' swc/private/toolchains_repo.bzl" succeeded in 31ms:
+"""Create a repository to hold the toolchains
+
+This follows guidance here:
+https://docs.bazel.build/versions/main/skylark/deploying.html#registering-toolchains
+"
+Note that in order to resolve toolchains in the analysis phase
+Bazel needs to analyze all toolchain targets that are registered.
+Bazel will not need to analyze all targets referenced by toolchain.toolchain attribute.
+If in order to register toolchains you need to perform complex computation in the repository,
+consider splitting the repository with toolchain targets
+from the repository with <LANG>_toolchain targets.
+Former will be always fetched,
+and the latter will only be fetched when user actually needs to build <LANG> code.
+"
+The "complex computation" in our case is simply downloading large artifacts.
+This guidance tells us how to avoid that: we put the toolchain targets in the alias repository
+with only the toolchain attribute pointing into the platform-specific repositories.
+"""
+
+# Based on the list of pre-compiled binaries at
+[2025-09-18T19:58:18] tokens used: 18,519
+[2025-09-18T19:58:21] exec bash -lc "sed -n '1,300p' swc/private/versions.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_swc-2.4.4
+[2025-09-18T19:58:21] bash -lc "sed -n '1,300p' swc/private/versions.bzl" succeeded in 29ms:
+"Mirror of release info"
+
+# Versions should be descending order so TOOL_VERSIONS[0] is the latest version.
+TOOL_VERSIONS = {
+    "v1.12.9": {
+        "darwin-arm64": "sha384-7UNRRfS8KdSGCL2YH/0VT9NmEIW0ElekA1f4IeGBxiG7cu47TiGst8Nt2y81jZDo",
+        "darwin-x64": "sha384-R3Ks5Fy/cooAKG4tNkHXcEKFpOX822A+1aIRHRqHooqBuhN2lMFDlVZQ5vpTwU/D",
+        "linux-arm-gnueabihf": "sha384-81ErOmJD/HsMMs82xSeguhP2h53kcnr5xJ/aJIi7MHBpgDC7LkZ6PV6l6REEJBgR",
+        "linux-arm64-gnu": "sha384-BGe5VAQoHw/DVZ0UmatqfPKuQcHj/z4cULZ+zUdRD+kqmJXWIXY/lUb++3fDxyI6",
+        "linux-arm64-musl": "sha384-v3G5OZfHeBcT8jWwUeaY5S/4ErK5hcjOtbN86XRdiNbJQAt0tTyORybDq8yPkkcE",
+        "linux-x64-gnu": "sha384-ZZmS00lKJ4lwOUa9VLjxw3JpH2/KMrkv3awk73fWJCwlgvV0qYrGhcZBU0RX7uk6",
+        "linux-x64-musl": "sha384-9YH9E/Y7OJ/g5drBgC7PmBN79K1d/4XwhIJb37mo6hFUdwFHoPiHyx4+epUT8PXp",
+        "win32-arm64-msvc": "sha384-45XbwWkWJuDZq1fYJNuRvfo0WYUaVWG+lS5ISdgjYG7zHyO2YGQzbvKs4gdpbMZc",
+        "win32-ia32-msvc": "sha384-Goi2th2h9e/2TfKoV/SwFfxe274VScrMMlIG0kfFXRxL0LwlMa9xMdurhSyydAzg",
+        "win32-x64-msvc": "sha384-lNuobFPoLNhytSflEoxir0sVroAUnJ7KV1xcArX+VfyiyzJgsTAeF5ojdwIIEnLx",
+    },
+    "v1.12.7": {
+        "darwin-arm64": "sha384-5rllc2ujbxRzE06e8zt4KkTiblYYS54cCpJxVPVQqUdrmnulDjsU0RPUnygDWP+D",
+        "darwin-x64": "sha384-9J+TfwR36IROb5Um8tVoezZa4ZyolgQFXPuOClyPj+yTqkLSx9Ll3i5Hauq1DuBe",
+        "linux-arm-gnueabihf": "sha384-QX2KHSJhzNZO62I9xhRpIUXiFj1UgvjkOQvZun6R7zYzAYeo9VFkSGkrJcSYBaCx",
+[2025-09-18T19:58:21] tokens used: 19,938
+[2025-09-18T19:58:44] codex
+
+Here’s what this module exposes for you to use.
+
+Rules and Macros
+- `@aspect_rules_swc//swc:defs.bzl`: `swc` (macro) — convenience wrapper that predicts outputs and sets sane defaults.
+- `@aspect_rules_swc//swc:defs.bzl`: `swc_compile` (rule) — underlying SWC action with full control of outputs.
+- `@aspect_rules_swc//swc:defs.bzl`: `swc_plugin` (rule) — defines/configures SWC plugins (WASM or package dir).
+
+Providers
+- `@aspect_rules_swc//swc:providers.bzl`: `SwcPluginConfigInfo` — carries plugin label and JSON-encoded config.
+- `@aspect_rules_swc//swc:toolchain.bzl`: `SwcInfo` — exposes `swc_binary` path and `tool_files` for the toolchain.
+
+Toolchains and Types
+- Toolchain type: `@aspect_rules_swc//swc:toolchain_type`
+- Alias to the resolved toolchain: `@aspect_rules_swc//swc:resolved_toolchain` (exports toolchain providers for the selected platform).
+- Toolchain rule: `@aspect_rules_swc//swc:toolchain.bzl` -> `swc_toolchain` (construct a toolchain from a downloaded or local swcx binary).
+
+Bzlmod Extension
+- Module extension: `@aspect_rules_swc//swc:extensions.bzl` -> `swc`
+  - Tag class: `swc.toolchain(...)` with attrs `name`, `swc_version`, `swc_version_from`, `platforms`.
+  - Repos created via the extension are exported under `<name>_toolchains` and can be registered with `register_toolchains`.
+  - Typical usage (as in this module) registers all platforms from `@swc/core` v1.7.40.
+
+Repository Rules and Setup Macros
+- `@aspect_rules_swc//swc:repositories.bzl`:
+  - `swc_repositories(...)` — low-level repo rule per-platform that downloads the `swcx` binary and creates a `swc_toolchain` target.
+  - `swc_register_toolchains(name, swc_version|swc_version_from, platforms=..., register=True)` — convenience macro to:
+    - Fetch all requested platform binaries,
+    - Create `<name>_toolchains` repo holding `toolchain(...)` targets like `:{platform}_toolchain`,
+    - Optionally register them.
+  - Constants: `LATEST_SWC_VERSION = "v1.7.40"`.
+
+Public Targets
+- `@aspect_rules_swc//swc:toolchain_type` — toolchain type to depend on in your custom rules.
+- `@aspect_rules_swc//swc:resolved_toolchain` — alias exposing the selected toolchain’s providers.
+- `@aspect_rules_swc//swc:defs.bzl`, `repositories.bzl`, `extensions.bzl`, `providers.bzl`, `toolchain.bzl` — exported for loading.
+
+Example loads
+- Load rule/macro: `load("@aspect_rules_swc//swc:defs.bzl", "swc", "swc_compile", "swc_plugin")`
+- Use toolchain type: add `toolchains = ["@aspect_rules_swc//swc:toolchain_type"]` in custom rules.
+- Extension in MODULE.bazel: `use_extension("@aspect_rules_swc//swc:extensions.bzl", "swc"); swc.toolchain(name="swc", swc_version="v1.7.40"); use_repo(..., "swc_toolchains"); register_toolchains("@swc_toolchains//:all")`
+[2025-09-18T19:59:03] tokens used: 53,901

@@ -1,0 +1,43 @@
+Here’s what this module exposes for you to load and use.
+
+**Lint Aspects**
+- `lint_buf_aspect` for `proto_library` (lint/buf.bzl:103)
+- `lint_checkstyle_aspect` for Java (lint/checkstyle.bzl:112)
+- `lint_clang_tidy_aspect` for C/C++ (lint/clang_tidy.bzl:412)
+- `lint_eslint_aspect` for JS/TS (lint/eslint.bzl:243)
+- `lint_flake8_aspect` for Python (lint/flake8.bzl:96)
+- `lint_keep_sorted_aspect` for keep-sorted (lint/keep_sorted.bzl:132)
+- `lint_ktlint_aspect` for Kotlin (lint/ktlint.bzl:151)
+- `lint_pmd_aspect` for Java (lint/pmd.bzl:108)
+- `lint_ruff_aspect` for Python (lint/ruff.bzl:193)
+- `lint_shellcheck_aspect` for shell (lint/shellcheck.bzl:102)
+- `lint_spotbugs_aspect` for Java (lint/spotbugs.bzl:116)
+- `lint_stylelint_aspect` for CSS/Less/Sass (lint/stylelint.bzl:198)
+- `lint_vale_aspect` for Markdown prose (lint/vale.bzl:150)
+
+**Lint Test Rule**
+- `lint_test(aspect)` factory to create tests that assert clean lint output (lint/lint_test.bzl:76)
+
+**Formatting**
+- `format_multirun` macro to format files via multiple formatters (format/defs.bzl:75)
+- `format_test` rule to verify formatting in tests (format/defs.bzl:129)
+- `languages` doc-only rule describing per-language attrs (format/defs.bzl:49)
+
+**Convenience Binaries (aliases)**
+- Formatters under `@aspect_rules_lint//format`: `jsonnetfmt`, `gofumpt`, `shfmt`, `terraform`, `yamlfmt`, `ruff` (format/BUILD.bazel:12)
+- Linters under `@aspect_rules_lint//lint`: `ruff_bin`, `shellcheck_bin` (lint/BUILD.bazel:12, lint/BUILD.bazel:17)
+- ESLint/Stylelint formatter files (public labels used by eslint/stylelint aspects): `eslint.workaround_17660`, `eslint.compact-formatter`, `eslint.stylish-formatter`, `stylelint.compact-formatter` (lint/BUILD.bazel:40, lint/BUILD.bazel:54, lint/BUILD.bazel:59, lint/BUILD.bazel:64)
+
+**Toolchains**
+- Toolchain type: `@aspect_rules_lint//tools/toolchains:sarif_parser_toolchain_type` (tools/toolchains/BUILD:3)
+- Module extension: `@aspect_rules_lint//lint:extensions.bzl%toolchains` with tag `sarif_parser(name=...)` to create toolchain repos (lint/extensions.bzl:27)
+- Registered by default in this module via `register_toolchains("@sarif_parser_toolchains//:all")` (MODULE.bazel:42)
+- WORKSPACE macro (non-bzlmod): `register_sarif_parser_toolchains(name = "sarif_parser", register = True)` (tools/toolchains/register.bzl:10)
+
+**Global Lint Settings (build flags)**
+- `//lint:fix`, `//lint:fail_on_violation`, `//lint:color`, `//lint:debug` control behavior and feed `//lint:options` (lint/BUILD.bazel:37, lint/BUILD.bazel:61, lint/BUILD.bazel:75, lint/BUILD.bazel:89, lint/BUILD.bazel:107)
+
+Load paths you’ll commonly use:
+- Lint aspects and helpers: `@aspect_rules_lint//lint:*.bzl` (e.g., `lint/eslint.bzl:243`)
+- Formatting macros: `@aspect_rules_lint//format:defs.bzl` (format/defs.bzl:75)
+- Toolchain extension: `@aspect_rules_lint//lint:extensions.bzl` (lint/extensions.bzl:27)

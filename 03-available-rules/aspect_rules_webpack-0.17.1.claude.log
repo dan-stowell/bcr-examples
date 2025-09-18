@@ -1,0 +1,38 @@
+Based on my analysis of the Bazel module files, this `aspect_rules_webpack` module (version 0.17.1) makes available the following rules and capabilities:
+
+## Rules Available
+
+1. **`webpack_bundle`** - Main rule for bundling JavaScript applications using webpack
+   - Produces bundled JavaScript files from entry points
+   - Supports single or multiple entry points
+   - Can output to a single file or directory
+   - Supports worker execution for performance
+   - Configurable webpack settings (mode, devtool, etc.)
+
+2. **`webpack_devserver`** - Development server rule for hot reloading
+   - Runs webpack dev server for development
+   - Integrates with ibazel for automatic reloading
+   - Built on top of `js_run_devserver` from rules_js
+
+## Key Features
+
+- **Entry Points**: Support for single (`entry_point`) or multiple (`entry_points`) application entry points
+- **Configuration**: Automatic webpack config generation with customizable mode and devtool settings
+- **Worker Support**: Experimental Bazel worker strategy support for better performance
+- **Development Server**: Live reloading development server
+- **Node.js Integration**: Built on Aspect's rules_js framework
+
+## Dependencies
+
+The module requires these runtime dependencies:
+- `aspect_bazel_lib` (v2.7.7+)
+- `aspect_rules_js` (v2.0.0+) 
+- `bazel_skylib` (v1.5.0+)
+
+## Required npm packages
+Users must have these packages in their `node_modules`:
+- `webpack`
+- `webpack-cli` 
+- `webpack-dev-server` (for devserver rule)
+
+This module essentially provides Bazel rules to run webpack bundling and development server within the Bazel build system, with integration to the broader JavaScript/Node.js ecosystem through rules_js.

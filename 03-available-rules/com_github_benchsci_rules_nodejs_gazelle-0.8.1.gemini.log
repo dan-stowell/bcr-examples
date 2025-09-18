@@ -1,0 +1,111 @@
+Loaded cached credentials.
+
+--- /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/com_github_benchsci_rules_nodejs_gazelle-0.8.1/BUILD ---
+
+load("@bazel_gazelle//:def.bzl", "gazelle")
+
+# gazelle:prefix github.com/benchsci/rules_nodejs_gazelle
+gazelle(
+    name = "gazelle",
+    gazelle = "//gazelle",
+)
+
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "gazelle_lib",
+    srcs = [
+        "gazelle/configure.go",
+        "gazelle/generate.go",
+        "gazelle/kinds.go",
+        "gazelle/lang.go",
+        "gazelle/parse.go",
+        "gazelle/pkgname.go",
+        "gazelle/resolve.go",
+    ],
+    importpath = "github.com/benchsci/rules_nodejs_gazelle/gazelle",
+    visibility = ["//visibility:private"],
+    deps = [
+        "@bazel_gazelle//config:go_default_library",
+        "@bazel_gazelle//label:go_default_library",
+        "@bazel_gazelle//language:go_default_library",
+        "@bazel_gazelle//repo:go_default_library",
+        "@bazel_gazelle//resolve:go_default_library",
+        "@bazel_gazelle//rule:go_default_library",
+        "@bazel_gazelle//walk:go_default_library",
+        "@com_github_bazelbuild_buildtools//build:go_default_library",
+    ],
+)
+
+go_binary(
+    name = "gazelle_bin",
+    embed = [":gazelle_lib"],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "gazelle-bin",
+    actual = "gazelle_bin",
+)
+
+load("@bazel_gazelle//:def.bzl", "gazelle_binary")
+
+gazelle_binary(
+    name = "gazelle-nodejs",
+    languages = [
+        "@io_bazel_rules_go//go:go_language",
+        "//gazelle:go_default_library",
+    ],
+)
+
+load("@io_bazel_rules_go//go:def.bzl", "go_test")
+
+go_test(
+    name = "gazelle_test",
+    srcs = [
+        "gazelle/generate_test.go",
+        "gazelle/parse_test.go",
+        "gazelle/pkgname_test.go",
+    ],
+    embed = [":gazelle_lib"],
+    deps = [
+        "@bazel_gazelle//config:go_default_library",
+        "@bazel_gazelle//label:go_default_library",
+        "@bazel_gazelle//testtools:go_default_library",
+        "@com_github_bazelbuild_buildtools//build:go_default_library",
+        "@com_github_google_go_cmp//cmp:go_default_library",
+    ],
+)
+
+load("//tests:test_runner.bzl", "test_runner")
+
+test_runner(
+    name = "test",
+    # gazelle:resolve go github.com/benchsci/rules_nodejs_gazelle/tests/test_runner //tests:test_runner_lib
+    gazelle_bin = ":gazelle-nodejs_gazelle_binary",
+    # gazelle:resolve go github.com/bazelbuild/bazel-gazelle/testtools //:testtools
+    # gazelle:resolve go github.com/bazelbuild/rules_go/go/tools/bazel //:bazel
+    # gazelle:resolve go github.com/google/go-cmp/cmp //:cmp
+    tests = glob(["tests/**/BUILD.in"]),
+)This module provides the following:
+
+### Rules
+
+*   `web_assets` and `web_asset`: These appear to be the primary rules for handling web assets. They are loaded from `//internal:web_assets.bzl` and re-exported in `defs.bzl`.
+*   `gazelle_deps`: A macro for defining go dependencies, loaded from `@bazel_gazelle//:deps.bzl`.
+
+### Targets
+
+The root `BUILD` file defines several targets:
+
+*   `//:gazelle`: A `gazelle` target to generate BUILD files for Node.js projects.
+*   `//:gazelle_bin`: A `go_binary` that provides the main executable for the gazelle extension.
+*   `//:gazelle-nodejs`: A `gazelle_binary` target that configures the gazelle binary with the nodejs language extension.
+*   `//:test`: A `test_runner` target that runs the tests for the gazelle extension.
+
+### Toolchains
+
+This module doesn't directly define any toolchains, but it uses and exposes the Gazelle toolchain for Go:
+
+*   It uses `bazel_dep` to depend on `rules_go` and `gazelle`.
+*   It provides a configured `gazelle_binary` named `gazelle-nodejs`.

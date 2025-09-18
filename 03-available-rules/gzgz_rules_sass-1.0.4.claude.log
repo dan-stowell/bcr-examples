@@ -1,0 +1,32 @@
+Based on my analysis of the `gzgz_rules_sass` Bazel module, here are the rules, toolchains, and targets it makes available:
+
+## Rules
+
+**From `sass/defs.bzl`:**
+- `sass_library` - Collects transitive Sass sources for downstream compilation
+- `sass_binary` - Compiles a single Sass file to CSS with optional sourcemaps  
+- `multi_sass_binary` - Compiles multiple Sass files in one pass
+
+**From `sass/toolchain.bzl`:**
+- `sass_toolchain` - Defines a Sass compiler/runtime toolchain
+
+## Toolchain Type
+
+**From `sass/BUILD.bazel:10-13`:**
+- `//sass:toolchain_type` - Toolchain type for Sass compilation (public visibility)
+
+## Module Extension
+
+**From `sass/extensions.bzl`:**
+- `sass` module extension with `toolchain` tag class for bzlmod integration
+
+## Key Features
+
+- Supports `.sass`, `.scss`, `.css`, and various image formats (`.svg`, `.png`, `.gif`, `.cur`, `.jpg`, `.webp`)
+- Configurable output styles (expanded/compressed)
+- Sourcemap generation with optional source embedding
+- Custom include paths for import resolution
+- Transitive dependency collection through `SassInfo` provider
+- Hermetic toolchain management via bzlmod
+
+The module provides a complete Sass compilation system for Bazel with toolchain support and bzlmod integration.

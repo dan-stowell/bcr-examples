@@ -1,0 +1,51 @@
+Based on my analysis of the **aspect_rules_js** version 2.6.0 Bazel module, here are the rules, toolchains, and targets it makes available:
+
+## Primary Rules
+
+### JavaScript Rules (`//js:defs.bzl`)
+- **`js_binary`** - Creates executable JavaScript binaries
+- **`js_test`** - Creates JavaScript test targets  
+- **`js_library`** - Creates JavaScript library targets
+- **`js_run_binary`** - Runs a binary with specified arguments
+- **`js_run_devserver`** - Runs development servers
+- **`js_info_files`** - Provides JavaScript info files
+- **`js_image_layer`** - Creates container image layers for JS apps
+
+### NPM Rules (`//npm:defs.bzl`)  
+- **`npm_package`** - Creates npm packages from Bazel targets
+- **`npm_link_package`** - Links npm packages into the workspace
+- **`stamped_package_json`** - Creates package.json with build stamps
+
+### Next.js Rules (`//contrib/nextjs:defs.bzl`)
+- **`nextjs()`** - Wrapper for build+dev+start targets
+- **`nextjs_build()`** - Production build command
+- **`nextjs_dev()`** - Development server
+- **`nextjs_start()`** - Production server  
+- **`nextjs_standalone_build()`** - Standalone app build
+- **`nextjs_standalone_server()`** - Standalone server binary
+
+## Toolchains
+
+The module configures these toolchains via `rules_js_register_toolchains()`:
+
+- **Node.js toolchains** - Multiple versions (16, 18, 20) across platforms
+- **Copy directory toolchains** - From `@aspect_bazel_lib`
+- **Copy to directory toolchains** - From `@aspect_bazel_lib`  
+- **Coreutils toolchains** - From `@aspect_bazel_lib`
+- **JQ toolchains** - From `@aspect_bazel_lib`
+- **TAR toolchains** - From `@aspect_bazel_lib`
+- **YQ toolchains** - From `@aspect_bazel_lib`
+
+## Extensions
+
+- **`npm`** extension - For npm dependency management with `npm_translate_lock`
+- **`pnpm`** extension - For pnpm package manager support
+
+## Platform Support
+
+The module provides cross-platform support for:
+- **OS**: Linux, macOS (Darwin), Windows
+- **CPU**: amd64, arm64, ppc64le, s390x  
+- **libc**: glibc, musl
+
+This ruleset is designed for building JavaScript/TypeScript applications and managing npm dependencies in Bazel workspaces.

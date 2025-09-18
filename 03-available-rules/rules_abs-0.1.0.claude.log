@@ -1,0 +1,24 @@
+Based on my examination of the `rules_abs` Bazel module, here's what it makes available:
+
+## Repository Rules
+- **`abs_file`** - Downloads individual files from Azure Blob Storage with checksums
+- **`abs_archive`** - Downloads and extracts compressed archives from Azure Blob Storage (supports zip, tar.gz, jar, etc.)
+
+## Build Rules  
+- **`augmented_blob`** - Augments downloaded files with metadata using custom providers
+- **`augmented_executable`** - Like `augmented_blob` but for executable files
+- **`copy`** - Creates file copies with remote path metadata
+- **`symlink`** - Creates symlinks to files with remote path metadata
+
+## Module Extensions
+- **`abs_container`** - Manages collections of files from Azure Storage containers using JSON lockfiles
+
+## Key Features
+This module provides Azure Blob Storage integration for Bazel, enabling:
+- Secure downloads with SHA256/SRI integrity checking
+- Lazy vs eager fetching strategies (symlink, alias, copy, eager)
+- Support for private Azure Storage accounts
+- JSON lockfile-based dependency management
+- Custom providers for tracking remote file paths
+
+The module is specifically designed for downloading large assets, training data, or private dependencies from Azure Blob Storage containers.

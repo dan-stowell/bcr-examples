@@ -1,0 +1,40 @@
+Here’s what this module exposes for you to use.
+
+Rules and Macros
+- `@aspect_rules_swc//swc:defs.bzl`: `swc` (macro) — convenience wrapper that predicts outputs and sets sane defaults.
+- `@aspect_rules_swc//swc:defs.bzl`: `swc_compile` (rule) — underlying SWC action with full control of outputs.
+- `@aspect_rules_swc//swc:defs.bzl`: `swc_plugin` (rule) — defines/configures SWC plugins (WASM or package dir).
+
+Providers
+- `@aspect_rules_swc//swc:providers.bzl`: `SwcPluginConfigInfo` — carries plugin label and JSON-encoded config.
+- `@aspect_rules_swc//swc:toolchain.bzl`: `SwcInfo` — exposes `swc_binary` path and `tool_files` for the toolchain.
+
+Toolchains and Types
+- Toolchain type: `@aspect_rules_swc//swc:toolchain_type`
+- Alias to the resolved toolchain: `@aspect_rules_swc//swc:resolved_toolchain` (exports toolchain providers for the selected platform).
+- Toolchain rule: `@aspect_rules_swc//swc:toolchain.bzl` -> `swc_toolchain` (construct a toolchain from a downloaded or local swcx binary).
+
+Bzlmod Extension
+- Module extension: `@aspect_rules_swc//swc:extensions.bzl` -> `swc`
+  - Tag class: `swc.toolchain(...)` with attrs `name`, `swc_version`, `swc_version_from`, `platforms`.
+  - Repos created via the extension are exported under `<name>_toolchains` and can be registered with `register_toolchains`.
+  - Typical usage (as in this module) registers all platforms from `@swc/core` v1.7.40.
+
+Repository Rules and Setup Macros
+- `@aspect_rules_swc//swc:repositories.bzl`:
+  - `swc_repositories(...)` — low-level repo rule per-platform that downloads the `swcx` binary and creates a `swc_toolchain` target.
+  - `swc_register_toolchains(name, swc_version|swc_version_from, platforms=..., register=True)` — convenience macro to:
+    - Fetch all requested platform binaries,
+    - Create `<name>_toolchains` repo holding `toolchain(...)` targets like `:{platform}_toolchain`,
+    - Optionally register them.
+  - Constants: `LATEST_SWC_VERSION = "v1.7.40"`.
+
+Public Targets
+- `@aspect_rules_swc//swc:toolchain_type` — toolchain type to depend on in your custom rules.
+- `@aspect_rules_swc//swc:resolved_toolchain` — alias exposing the selected toolchain’s providers.
+- `@aspect_rules_swc//swc:defs.bzl`, `repositories.bzl`, `extensions.bzl`, `providers.bzl`, `toolchain.bzl` — exported for loading.
+
+Example loads
+- Load rule/macro: `load("@aspect_rules_swc//swc:defs.bzl", "swc", "swc_compile", "swc_plugin")`
+- Use toolchain type: add `toolchains = ["@aspect_rules_swc//swc:toolchain_type"]` in custom rules.
+- Extension in MODULE.bazel: `use_extension("@aspect_rules_swc//swc:extensions.bzl", "swc"); swc.toolchain(name="swc", swc_version="v1.7.40"); use_repo(..., "swc_toolchains"); register_toolchains("@swc_toolchains//:all")`

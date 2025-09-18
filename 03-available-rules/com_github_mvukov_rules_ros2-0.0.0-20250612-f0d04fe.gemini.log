@@ -1,0 +1,129 @@
+Loaded cached credentials.
+I will start by searching for `.bzl` files in the project to identify where rules, toolchains, and targets might be defined. The `ros2/` and `repositories/` directories seem like the most promising places.Okay, I'll focus on the `ros2/` directory, which seems to have the core rules. I'll read its `.bzl` files to understand them.
+I've analyzed the `ros2/` directory's `.bzl` files, identifying numerous ROS2 rules for building libraries, binaries, tests, and interfaces in C++, Python, and Rust, as well as for handling ROS2-specific tasks like ament setup, launch files, and plugins. I'll now search for toolchain definitions to complete my understanding of the build environment before examining the `examples` directory for target-definition examples.I've checked the `ros2/` `.bzl` files and searched for "toolchain," finding nothing. I understand the rules, so now I'll examine the `BUILD.bazel` files in the `examples/` directory to see practical target definitions and provide a complete answer. First, I'll list those files.I have the `BUILD.bazel` files from the `examples` directory. I'll read them to understand the rules and available targets.
+I've gathered sufficient information from the `.bzl` files and `BUILD.bazel` files to answer the user's question. I will now synthesize this information into a comprehensive answer.
+
+This Bazel module provides a set of rules and macros for building ROS 2 applications with Bazel. Here's a summary of what's available:
+
+### **ROS 2 Rules**
+
+The core of the module is a set of rules for building ROS 2 projects. These rules handle the complexities of the ROS 2 build system, including code generation for messages and services, and setting up the necessary environment for ROS 2 nodes to run.
+
+#### **C++ Rules**
+
+*   `ros2_cpp_library`: Defines a ROS 2 C++ library.
+*   `ros2_cpp_binary`: Defines a ROS 2 C++ executable.
+*   `ros2_cpp_test`: Defines a ROS 2 C++ test.
+
+#### **Python Rules**
+
+*   `ros2_py_library`: Defines a ROS 2 Python library.
+*   `ros2_py_binary`: Defines a ROS 2 Python executable.
+*   `ros2_py_test`: Defines a ROS 2 Python test.
+
+#### **Rust Rules**
+
+*   `ros2_rust_library`: Defines a ROS 2 Rust library.
+*   `ros2_rust_binary`: Defines a ROS 2 Rust executable.
+*   `ros2_rust_test`: Defines a ROS 2 Rust test.
+
+#### **Interface Rules**
+
+*   `ros2_interface_library`: Defines a ROS 2 interface library from `.msg`, `.srv`, and `.action` files.
+*   `cpp_ros2_interface_library`: Generates C++ code from a `ros2_interface_library`.
+*   `py_ros2_interface_library`: Generates Python code from a `ros2_interface_library`.
+*   `rust_ros2_interface_library`: Generates Rust code from a `ros2_interface_library`.
+
+#### **Launch & Test Rules**
+
+*   `ros2_launch`: Defines a ROS 2 launch file, which can be used to start multiple ROS 2 nodes.
+*   `ros2_test`: Defines a ROS 2 test that uses a launch file.
+
+#### **Other Rules**
+
+*   `ros2_bag`: Defines a target for working with ROS 2 bags.
+*   `ros2_topic`: Defines a target for interacting with ROS 2 topics.
+*   `ros2_service`: Defines a target for interacting with ROS 2 services.
+*   `ros2_plugin`: Defines a ROS 2 plugin.
+*   `xacro`: Transforms a Xacro file into a URDF file.
+
+### **Toolchains**
+
+The module does not define any new toolchains itself, but it relies on the standard Bazel toolchains for C++, Python, and Rust. You can configure these toolchains as you would in any other Bazel project.
+
+### **Targets**
+
+The `examples` directory showcases how to use these rules to create various targets. Here are some examples:
+
+*   **`//examples/chatter:talker`**: A `ros2_cpp_binary` that publishes messages to a topic.
+*   **`//examples/chatter:listener`**: A `ros2_cpp_binary` that subscribes to a topic.
+*   **`//examples/chatter:py_talker`**: A `py_binary` that publishes messages to a topic.
+*   **`//examples/chatter:rust_talker`**: A `rust_binary` that publishes messages to a topic.
+*   **`//examples/actions:fibonacci_msgs`**: A `ros2_interface_library` that defines a ROS 2 action.
+*   **`//examples/actions:cpp_fibonacci_msgs`**: A `cpp_ros2_interface_library` that generates C++ code for the `fibonacci_msgs` action.
+*   **`//examples/actions:server`**: A `ros2_cpp_binary` that implements an action server.
+*   **`//examples/actions:client`**: A `ros2_cpp_binary` that implements an action client.
+*   **`//examples/chatter:chatter`**: A `ros2_launch` target that starts the `talker` and `listener` nodes.
+*   **`//examples/chatter:tests`**: A `ros2_test` target that runs a test using a launch file.
+
+These examples provide a good starting point for understanding how to use the rules in this module to build your own ROS 2 applications. You can explore the `BUILD.bazel` files in the `examples` directory to see more detailed usage.This Bazel module provides rules and macros for building ROS 2 applications.
+
+### ROS 2 Rules
+
+The module's core is a set of rules for building ROS 2 projects, handling code generation and environment setup.
+
+#### C++ Rules
+
+*   `ros2_cpp_library`: Defines a ROS 2 C++ library.
+*   `ros2_cpp_binary`: Defines a ROS 2 C++ executable.
+*   `ros2_cpp_test`: Defines a ROS 2 C++ test.
+
+#### Python Rules
+
+*   `ros2_py_binary`: Defines a ROS 2 Python executable.
+*   `ros2_py_test`: Defines a ROS 2 Python test.
+
+#### Rust Rules
+
+*   `ros2_rust_test`: Defines a ROS 2 Rust test.
+
+#### Interface Rules
+
+*   `ros2_interface_library`: Defines a ROS 2 interface library from `.msg`, `.srv`, and `.action` files.
+*   `cpp_ros2_interface_library`: Generates C++ code from a `ros2_interface_library`.
+*   `py_ros2_interface_library`: Generates Python code from a `ros2_interface_library`.
+*   `rust_ros2_interface_library`: Generates Rust code from a `ros2_interface_library`.
+
+#### Launch & Test Rules
+
+*   `ros2_launch`: Defines a ROS 2 launch file to start multiple nodes.
+*   `ros2_test`: Defines a ROS 2 test using a launch file.
+
+#### Other Rules
+
+*   `ros2_bag`: Defines a target for working with ROS 2 bags.
+*   `ros2_topic`: Defines a target for interacting with ROS 2 topics.
+*   `ros2_service`: Defines a target for interacting with ROS 2 services.
+*   `ros2_plugin`: Defines a ROS 2 plugin.
+*   `xacro`: Transforms a Xacro file into a URDF file.
+
+### Toolchains
+
+The module uses standard Bazel toolchains for C++, Python, and Rust.
+
+### Targets
+
+The `examples` directory demonstrates rule usage. Key examples include:
+
+*   **`//examples/chatter:talker`**: A `ros2_cpp_binary` publisher.
+*   **`//examples/chatter:listener`**: A `ros2_cpp_binary` subscriber.
+*   **`//examples/chatter:py_talker`**: A `py_binary` publisher.
+*   **`//examples/chatter:rust_talker`**: A `rust_binary` publisher.
+*   **`//examples/actions:fibonacci_msgs`**: A `ros2_interface_library` for a ROS 2 action.
+*   **`//examples/actions:cpp_fibonacci_msgs`**: A `cpp_ros2_interface_library` generating C++ code for the action.
+*   **`//examples/actions:server`**: A `ros2_cpp_binary` action server.
+*   **`//examples/actions:client`**: A `ros2_cpp_binary` action client.
+*   **`//examples/chatter:chatter`**: A `ros2_launch` target for the `talker` and `listener` nodes.
+*   **`//examples/chatter:tests`**: A `ros2_test` target.
+
+These examples are a good starting point; see the `BUILD.bazel` files in the `examples` directory for details.

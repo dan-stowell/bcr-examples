@@ -1,0 +1,23 @@
+Loaded cached credentials.
+I'll start by examining the `MODULE.bazel` file to understand the module's dependencies and what it might expose. Then I'll look for `.bzl` files, which typically define rules and toolchains.`MODULE.bazel` shows this is `aspect_rules_py`. It registers toolchains from its `py/private/toolchain` directory and uses an extension from `//py:extensions.bzl`. I'll now inspect the `py/` directory for `.bzl` files to find the rule definitions.The `py` directory has several `.bzl` files. `defs.bzl` should define the main rules, `extensions.bzl` is for setup, `repositories.bzl` for dependencies, and `toolchains.bzl` for toolchain definitions. I'll start with `py/defs.bzl` to find the rules.`py/defs.bzl` defines the public rules: `py_binary`, `py_test`, `py_library`, `py_pex_binary`, `py_pytest_main`, `py_venv`/`py_venv_link`, `py_unpacked_wheel`, `py_image_layer`, and the `resolutions` helper. Next, I'll examine `py/toolchains.bzl` for available toolchains.I've analyzed `py/toolchains.bzl`, which defines `rules_py_toolchains` for pre-built toolchains and `register_autodetecting_python_toolchain` for host-based ones, confirming my `MODULE.bazel` findings. I'll now synthesize this with my `py/defs.bzl` analysis to report on available rules, toolchains, and the notable `.venv` target. I'm ready to provide the answer.This Bazel module, `aspect_rules_py`, provides the following rules and toolchains:
+
+### Rules
+
+These are defined in `py/defs.bzl` and are the primary way to use this module:
+
+*   **`py_binary`**: Creates a standalone Python executable. It also generates a companion `[name].venv` target that you can run to create a local virtual environment for development and tooling.
+*   **`py_test`**: Similar to `py_binary`, but creates a test target that can be run with `bazel test`. It has built-in support for `pytest`.
+*   **`py_library`**: A standard rule for bundling Python source files and dependencies.
+*   **`py_pex_binary`**: Creates a self-contained Python executable file (`.pex`).
+*   **`py_image_layer`**: Creates an OCI image layer (for Docker or other container runtimes) from Python dependencies.
+*   **`py_venv`** (aliased as `py_venv_link`): Generates a virtual environment from a set of dependencies.
+*   **`py_unpacked_wheel`**: Unpacks a Python wheel file into a directory.
+*   **`py_pytest_main`**: A helper rule to generate an entry point for running tests with `pytest`.
+
+### Toolchains
+
+The module provides and registers several toolchains to manage the Python interpreter and associated tools:
+
+*   **Pre-built Toolchains**: The `rules_py_toolchains` function (in `py/toolchains.bzl`) downloads and registers pre-built binaries for the PEX packager, venv creator, and other internal tools for various platforms (Linux, macOS, Windows). These are used by the rules by default.
+*   **Auto-detecting Toolchain**: The `register_autodetecting_python_toolchain` function can be used to register a toolchain based on the Python interpreter found on the system where Bazel is running.
+*   **Custom Toolchains**: The underlying rules are designed to work with any standard `python_toolchain` registered in your workspace, allowing you to define and use specific Python versions (`3.8`, `3.9`, etc.).

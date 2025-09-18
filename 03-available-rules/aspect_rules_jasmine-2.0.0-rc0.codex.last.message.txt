@@ -1,0 +1,18 @@
+Here’s what this module exposes.
+
+Rules
+- `jasmine_test` macro: load from `@aspect_rules_jasmine//jasmine:defs.bzl` and use to run Jasmine under `bazel test`. It wraps the underlying rule, wires up the runner and optional JUnit reporter, and forwards `js_test`-style kwargs. See docs in `docs/jasmine_test.md:1` and source in `jasmine/defs.bzl:1` and `jasmine/private/jasmine_test.bzl:1`.
+
+Toolchains
+- None provided by this module. The `jasmine_test` rule consumes the rules_js toolchains (`js_binary_lib.toolchains`). Register Node.js toolchains from rules_js in your workspace/module (e.g., `@aspect_rules_js//js:toolchains.bzl`). Reference in `jasmine/private/jasmine_test.bzl:78`.
+
+Targets and Starlark entry points
+- `@aspect_rules_jasmine//jasmine:defs` bzl_library for `jasmine/defs.bzl:1` (public API export).
+- `@aspect_rules_jasmine//jasmine:dependencies` bzl_library for `jasmine/dependencies.bzl:1` (exposes `rules_jasmine_dependencies()` for non-bzlmod/WORKSPACE setups).
+- Runner assets exported for internal use (publicly visible if needed):
+  - `@aspect_rules_jasmine//jasmine/private:runner.cjs` from `jasmine/private/BUILD.bazel:1`
+  - `@aspect_rules_jasmine//jasmine/private:junit_reporter.cjs` from `jasmine/private/BUILD.bazel:1`
+
+Notes
+- Minimum runtime deps declared in `MODULE.bazel:1` are `aspect_bazel_lib`, `aspect_rules_js`, `bazel_skylib`, and `rules_nodejs`.
+- Under WORKSPACE (non-bzlmod), use `rules_jasmine_dependencies()` from `jasmine/dependencies.bzl:1` to fetch required repos.

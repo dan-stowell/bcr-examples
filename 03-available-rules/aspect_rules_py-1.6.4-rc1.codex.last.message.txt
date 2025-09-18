@@ -1,0 +1,41 @@
+Here’s a concise inventory of what this module exposes.
+
+**Rules and Macros**
+- py_binary / py_binary_rule — reimplementation of Bazel’s Python binary with venv support. Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:106).
+- py_test / py_test_rule — test variant of py_binary; supports `pytest_main` generation. Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:132).
+- py_library — library rule with “virtual” dependency support. Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:58).
+- py_unpacked_wheel — unpacks a `.whl` into a directory. Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:59).
+- py_pex_binary — packages a py_binary as a PEX. Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:49).
+- py_pytest_main — generates a pytest entrypoint module (used by py_test). Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:50).
+- py_image_layer — creates layered tars from a py_binary for container images. Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:61).
+- py_venv / py_venv_link — creates a venv for a binary/test you can `bazel run` for IDE/editor use. Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:53).
+- resolutions — utilities for resolving “virtual” deps (e.g., from rules_python pip repos). Load from `@aspect_rules_py//py:defs.bzl` (py/defs.bzl:63). See docs/virtual_deps.md.
+
+How to load most of these:
+- `load("@aspect_rules_py//py:defs.bzl", "py_binary", "py_test", "py_library", "py_unpacked_wheel", "py_pex_binary", "py_pytest_main", "py_image_layer", "py_venv", "resolutions")` (py/BUILD.bazel:18)
+
+Docs:
+- py_binary, py_test, py_library: `docs/py_binary.md`, `docs/py_test.md`, `docs/py_library.md`
+- py_pex_binary: `docs/pex.md`
+- py_image_layer: `docs/py_image_layer.md`
+- venv: `docs/venv.md`
+- virtual deps: `docs/virtual_deps.md`
+
+**Toolchains and Extensions**
+- Module extension: `py_tools` — generates cross‑platform toolchain repos and optionally registers them. Load via `use_extension("@aspect_rules_py//py:extensions.bzl", "py_tools")`; tag `rules_py_tools` (py/extensions.bzl:24). Use `py_tools.rules_py_tools()` in MODULE.bazel (MODULE.bazel:33).
+- Macro: `rules_py_toolchains(name = "rules_py_tools", register = True|False, is_prerelease = ...)` — creates per‑platform repos with prebuilt tools and a single aggregator repo; can register with `register_toolchains`. Load from `@aspect_rules_py//py:toolchains.bzl` (py/toolchains.bzl:14).
+- Function: `register_autodetecting_python_toolchain(name)` — creates a toolchain that wraps the system `python3` (for local/dev), and registers it. Load from `@aspect_rules_py//py:toolchains.bzl` (py/toolchains.bzl:10; impl py/private/toolchain/autodetecting.bzl:61).
+- Toolchain types (public):
+  - `@aspect_rules_py//py/private/toolchain:venv_toolchain_type` (py/private/toolchain/BUILD.bazel:11)
+  - `@aspect_rules_py//py/private/toolchain:unpack_toolchain_type` (py/private/toolchain/BUILD.bazel:7)
+  - `@aspect_rules_py//py/private/toolchain:shim_toolchain_type` (py/private/toolchain/BUILD.bazel:15)
+- Aggregated concrete toolchains live under the generated repo `@rules_py_tools//:all` (default name), spanning platforms; the module’s own `MODULE.bazel` shows registering them (MODULE.bazel:36).
+
+Note: this module builds on `rules_python` for Python interpreter toolchains and pip integration; see `py/repositories.bzl` for helper `rules_py_dependencies()` if you set up in WORKSPACE (py/repositories.bzl:20).
+
+**Other Public Targets/Settings**
+- Build setting: `@aspect_rules_py//py:interpreter_version` — optional string flag to pin interpreter version (py/BUILD.bazel:9).
+- Tool shim script exported for completeness: `@aspect_rules_py//py/private/toolchain:python.sh` (py/private/toolchain/BUILD.bazel:5).
+- A convenience toolchain target: `@aspect_rules_py//py/private/toolchain:resolved_venv_toolchain` (py/private/toolchain/BUILD.bazel:23).
+
+If you want, I can suggest minimal load snippets for your MODULE.bazel/WORKSPACE and a tiny BUILD example using py_binary + virtual deps.

@@ -1,0 +1,19 @@
+**Rules**
+- `terser` — Minifies JavaScript via the terser CLI. Load from `@aspect_rules_terser//terser:defs.bzl`. See rule wrapper and signature in terser/defs.bzl:7 and terser/defs.bzl:13.
+
+**Toolchains**
+- This module does not define its own toolchains. The rule consumes copy-to-bin toolchains from aspect_bazel_lib (`COPY_FILE_TO_BIN_TOOLCHAINS`). See toolchain usage in terser/private/terser.bzl:155.
+
+**Starlark Functions (Setup)**
+- `rules_terser_dependencies()` — Convenience helper for WORKSPACE users to fetch required deps (bazel_skylib, aspect_bazel_lib, aspect_rules_js, rules_nodejs). Load from `@aspect_rules_terser//terser:dependencies.bzl`. See terser/dependencies.bzl:6.
+
+**Other Public Targets/Files**
+- `//terser:defs` — Public bzl_library exporting the `defs.bzl` API. See terser/BUILD.bazel:17.
+- `//terser:dependencies` — Public bzl_library exporting `dependencies.bzl`. See terser/BUILD.bazel:7.
+- Default config and runner exported for use by the rule:
+  - `@aspect_rules_terser//terser/private:terser_config.default.json` (terser/private/BUILD.bazel:3)
+  - `@aspect_rules_terser//terser/private:runner.cjs` (terser/private/BUILD.bazel:3)
+
+Notes
+- Module name/version: `aspect_rules_terser` 2.0.1 (MODULE.bazel:3).
+- The `terser` rule expects `terser` to be linked in your `node_modules` (passed via the `node_modules` attribute). See terser/defs.bzl:15 and usage wiring in terser/defs.bzl:124-129.

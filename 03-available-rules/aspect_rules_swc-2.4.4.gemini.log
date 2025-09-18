@@ -1,0 +1,16 @@
+Loaded cached credentials.
+This Bazel module makes the following rules, toolchains, and targets available:
+
+### Rules
+
+*   **`swc`**: The main rule for compiling TypeScript and JavaScript files. It's a macro that wraps the underlying `swc_compile` rule and provides a more user-friendly API.
+*   **`swc_compile`**: The core rule that implements the SWC compilation logic. It's recommended to use the `swc` macro instead of this rule directly.
+*   **`swc_plugin`**: A rule for configuring and using SWC plugins.
+
+### Toolchains
+
+*   **`swc_toolchain`**: A rule for defining a custom SWC toolchain. This allows you to specify the location of the SWC binary and other tool-related files.
+*   **`swc_register_toolchains`**: A repository macro for use in `WORKSPACE` files to download and register the default SWC toolchains for different platforms.
+*   **`swc` (module extension)**: A `bzlmod` extension that serves the same purpose as `swc_register_toolchains` but for Bazel modules.
+
+In summary, the module provides a complete solution for using SWC in a Bazel-managed project, including rules for compilation, plugin support, and toolchain management for both `WORKSPACE` and `bzlmod` setups.

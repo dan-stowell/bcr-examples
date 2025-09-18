@@ -1,0 +1,22 @@
+Here’s what this module exposes for you to use.
+
+**Rules/Macros**
+- rollup macro: runs the Rollup bundler with support for single or multiple entry points, default config, formats, sourcemaps, and quiet modes. Load with `load("@aspect_rules_rollup//rollup:defs.bzl", "rollup")` (rollup/defs.bzl:1, docs/rollup.md:7).
+  - Key attrs: `node_modules`, `entry_point`/`entry_points`, `srcs`, `deps`, `args`, `config_file` (defaults to `@aspect_rules_rollup//rollup:rollup.config`), `format`, `output_dir`, `silent`, `silent_on_success`, `sourcemap`, `data` (docs/rollup.md:10).
+
+- Under the hood there’s a private rollup rule used by the macro (rollup/private/rollup.bzl:245), not intended for direct loading.
+
+**Toolchains**
+- No custom toolchains are defined by this repo. The rule opts into `@aspect_bazel_lib//lib:copy_to_bin.bzl`’s `COPY_FILE_TO_BIN_TOOLCHAINS` to stage inputs in `bazel-bin` (rollup/defs.bzl:8, rollup/private/rollup.bzl:13, rollup/private/rollup.bzl:236).
+
+**Public Targets**
+- `@aspect_rules_rollup//rollup:rollup.config` — a default `rollup.config.js` you can use via the macro’s `config_file` attr (rollup/BUILD.bazel:6, rollup/rollup.config.js:1).
+- `@aspect_rules_rollup//rollup:defs` — bzl_library exporting `defs.bzl` for the `rollup` macro (rollup/BUILD.bazel:14).
+- `@aspect_rules_rollup//rollup:dependencies` — bzl_library exporting `dependencies.bzl` (rollup/BUILD.bazel:24).
+
+**Repository Setup (non‑Bzlmod)**
+- Function `rules_rollup_dependencies()` to fetch required repos (`bazel_skylib`, `aspect_bazel_lib`, `aspect_rules_js`, `rules_nodejs`) if you’re not using Bzlmod (rollup/dependencies.bzl:5).
+
+**Bzlmod Info**
+- The module declares deps on `aspect_bazel_lib`, `aspect_rules_js`, `bazel_skylib`, `rules_nodejs`, `platforms` (MODULE.bazel:7).
+- Includes a dev-only `npm` extension setup for examples/tests (MODULE.bazel:15). Not required in consumers.

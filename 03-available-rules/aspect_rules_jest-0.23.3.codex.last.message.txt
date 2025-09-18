@@ -1,0 +1,19 @@
+I examined the Bazel files to enumerate public API and targets.
+
+**Rules**
+- `jest_test` macro: Defines Jest test targets and optionally an update-snapshots runner `{name}_update_snapshots` (suffix constant exported as `UPDATE_SNAPSHOTS_TARGET_SUFFIX`). See `jest/defs.bzl:35` and `jest/defs.bzl:9`.
+- Under the hood, `jest_test` wraps a private rule implementation and wires reporters, sequencer, and haste map helpers; it inherits JS toolchains from rules_js. See `jest/private/jest_test.bzl:208`.
+
+**Toolchains**
+- Toolchain type: `@aspect_rules_jest//jest:toolchain_type` is declared and public. See `jest/BUILD.bazel:10`.
+- Note: the `jest_test` rule itself uses `@aspect_rules_js` toolchains (Node/JS), not a custom toolchain implementation in this repo. See `jest/private/jest_test.bzl:208`.
+
+**Repository Macros**
+- `rules_jest_dependencies()`: Convenience macro to fetch runtime deps in WORKSPACE-based setups (skylib, bazel-lib, rules_js, rules_nodejs, bazel_features). See `jest/dependencies.bzl:6`.
+
+**Other Public Targets (primarily internal)**
+- `@aspect_rules_jest//jest/private:merger`: a public `sh_binary` used as a no-op lcov merger tool for coverage compatibility. See `jest/private/BUILD.bazel:15`.
+- Starlark libraries for loading:
+  - `@aspect_rules_jest//jest:defs` (exports `defs.bzl`) and `@aspect_rules_jest//jest:dependencies` (exports `dependencies.bzl`) are public `bzl_library` targets. See `jest/BUILD.bazel:18` and `jest/BUILD.bazel:30`.
+
+If you want, I can show a minimal example `load(...)` and `jest_test(...)` usage or list example targets under `example/`.

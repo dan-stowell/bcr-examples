@@ -1,0 +1,44 @@
+Based on my analysis of the Bazel module `rules_android_ndk-0.1.3`, here's what this module makes available:
+
+## Rules
+
+**`android_ndk_repository`** (rules.bzl:127-139)
+- Repository rule for integrating the Android NDK with Bazel
+- Automatically sets up Android NDK toolchains for cross-compilation
+- Configures clang-based toolchains for Android targets
+- Attributes: `path` (NDK location), `api_level` (Android API version)
+
+## Toolchains
+
+**NDK C/C++ Toolchains** 
+- Cross-compilation toolchains for Android targets using LLVM/Clang
+- Supports 4 target architectures:
+  - `arm-linux-androideabi` (32-bit ARM)
+  - `aarch64-linux-android` (64-bit ARM)
+  - `i686-linux-android` (32-bit x86)
+  - `x86_64-linux-android` (64-bit x86)
+- Includes comprehensive compiler/linker configurations with Android-specific optimizations
+- Toolchain config rule: `ndk_cc_toolchain_config_rule` (ndk_cc_toolchain_config.bzl:1498-1515)
+
+## Targets
+
+**Platform Definitions**
+- Android platform targets for different CPU architectures (examples/basic/BUILD.bazel:1-15)
+- Pre-configured constraint values for cross-platform builds
+
+## Module Extension
+
+**`android_ndk_repository_extension`** (extension.bzl:39-47)
+- Bzlmod extension for automatic NDK setup
+- Tag class: `configure` with `path` and `api_level` attributes
+- Creates `@androidndk` repository automatically
+
+## Key Features
+
+- Supports Android NDK version 25b
+- Comprehensive feature set including LTO, sanitizers (ASan, UBSan, HWASan), and optimization levels
+- Module maps and header modules support
+- Strip configurations and security features (NX bit, stack protection)
+- Integration with Bazel's C++ toolchain system via `@androidndk//:all` and `@androidndk//:toolchain`
+
+This module essentially provides a complete Android NDK integration for Bazel, allowing C/C++ code to be cross-compiled for Android devices.

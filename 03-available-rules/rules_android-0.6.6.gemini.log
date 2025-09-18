@@ -1,0 +1,1281 @@
+Loaded cached credentials.
+I'll start by examining the Bazel files in this repository to identify the rules, toolchains, and targets that are publicly available. I will focus on `defs.bzl`, `rules/rules.bzl`, `android/rules.bzl`, and the root `BUILD` file, as these are the most likely places to find public definitions.
+--- /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/rules_android-0.6.6/BUILD ---
+
+# Copyright 2017 The Bazel Authors. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+# either express or implied. See the License for the specific language
+# governing permissions and limitations under the License.
+
+load(
+    "//rules:acls.bzl",
+    "android_binary_min_sdk_version_attribute_allowlist",
+    "android_binary_raw_access_to_resource_paths_allowlist",
+    "android_binary_resource_name_obfuscation_opt_out_allowlist",
+    "android_binary_resource_shrinking_in_optimizer_rollout",
+    "android_binary_with_sandboxed_sdks_allowlist",
+    "android_build_stamping_rollout",
+    "android_databinding_v2_rollout",
+    "android_default_test_uses_resources_rollout",
+    "android_disable_legacy_main_dex_list_generator_rollout",
+    "android_fix_databinding_processor_classpath_rollout",
+    "android_fix_resource_deps_in_data_binding_rollout",
+    "android_incremental_dexing_tool_rollout",
+    "android_incremental_dexing_toolchain_rollout",
+    "android_library_exports_manifest_for_aapt2_allowlist",
+    "android_library_resources_in_data_binding_for_aapt2_rollout",
+    "android_manifest_merger_order_fix_rollout",
+    "android_manifest_merger_order_fix_v2_rollout",
+    "android_manifest_merger_order_fix_v3_rollout",
+    "android_manifest_merger_order_fix_v4_rollout",
+
+    "android_resource_merger_reproducibility_fix_rollout",
+    "android_resources_aapt2_binary_rollout",
+    "android_resources_aapt2_library_rollout",
+    "android_resources_busybox_binary_rollout",
+    "android_resources_busybox_library_rollout",
+    "android_resources_courgette_allowlist",
+    "android_resources_include_libraries_in_r_class_generator_rollout",
+    "android_resources_legacy_static_library_rollout",
+    "android_resources_strict_deps_rollout",
+    "android_sdk_repository_hermetic_build_tools_rollout",
+    "android_sdk_repository_legacy_api_levels_rollout",
+    "android_sdk_toolchain_resolution_fix_rollout",
+    "android_use_aapt2_by_default_rollout",
+    "android_use_aapt2_for_local_test_rollout",
+    "android_use_databinding_split_zip_rollout",
+    "android_use_workers_with_dexbuilder_rollout",
+    "build_apks_from_bundle_allowlist",
+    "check_desugar_implicit_deps_rollout",
+    "check_min_sdk_version_in_manifest_rollout",
+    "desugar_for_android_rollout",
+    "disallow_legacy_android_test_fixture",
+    "enforce_constraints_on_aapt2_rollout",
+    "enforce_proguard_file_extensions_rollout",
+    "legacy_main_dex_list_generator_rollout",
+    "run_desugar_on_java_8_libraries_by_default_rollout",
+    "use_workers_for_android_sdk_tool_wrappers_rollout",
+)
+load("//rules:rules.bzl", "android_library")
+load("//stardoc:doc_rules.bzl", "stardoc_with_diff_test")
+
+# In this file we are defining the "public" interface of the Android rules.
+# For a file to be part of the public interface, it must be exported from this
+# file.
+#
+# For the sake of convenience, we export all of the files that are part of the
+# public interface, and then we consume them in //android/BUILD.
+#
+# In the long run, we will be replacing this with a mechanism that is based on
+# documentation generation.
+
+exports_files([
+    "defs.bzl",
+    "android_sdk_supplemental_repository.bzl",
+    "prereqs.bzl",
+    "LICENSE",
+    "rules_android_maven_install.json",
+    "robolectric-bazel.patch",
+])
+
+# The Starlark files that are part of the public interface.
+# Please do not add files to this list without consulting with the owners of
+# the Android rules.
+# These files are part of the API of the Android rules, and are copied to
+# //android. Changes to them should be backwards compatible.
+# TODO(b/36321435): Enforce that these files do not refer to anything outside
+# of this list.
+API_FILES = [
+    "//android:rules.bzl",
+    "//providers:providers.bzl",
+    "//rules/aar_import:rule.bzl",
+    "//rules/android_application:android_application.bzl",
+    "//rules/android_binary:rule.bzl",
+    "//rules/android_library:rule.bzl",
+    "//rules/android_local_test:rule.bzl",
+    "//rules/android_sdk:attrs.bzl",
+    "//rules/android_sdk:rule.bzl",
+    "//rules/android_sdk_repository:rule.bzl",
+    "//rules/android_tools_defaults_jar:rule.bzl",
+    "//rules/instrumented_app_info_aspect:rule.bzl",
+]
+
+# A file group that contains all of the Starlark files that are part of the
+# public interface.
+filegroup(
+    name = "api",
+    srcs = API_FILES,
+    visibility = ["//android:__pkg__"],
+)
+
+# A file group that contains all of the Starlark files that are part of the
+# public interface.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "starlark_files",
+    srcs = glob(
+        include = ["**/*.bzl"],
+        exclude = [
+            "**/*_test.bzl",
+            "bazel_rules_android-*.bzl",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the BUILD files.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "build_files",
+    srcs = glob(["**/BUILD"]),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "repository_files",
+    srcs = glob(
+        include = ["**/*"],
+        exclude = [
+            "bazel-*/**",
+            ".git/**",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "everything",
+    srcs = [
+        ":build_files",
+        ":starlark_files",
+        "//:repository_files",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "srcs",
+    srcs = glob(
+        include = ["**/*"],
+        exclude = [
+            "bazel-*/**",
+            ".git/**",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "embedded_tools",
+    srcs = glob(["tools/**"]),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "embedded_proguards",
+    srcs = glob(["proguard/**"]),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "embedded_split_apks",
+    srcs = glob(["split_apks/**"]),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "embedded_databinding",
+    srcs = glob(["databinding/**"]),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "embedded_resources",
+    srcs = glob(["resources/**"]),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "embedded_testing",
+    srcs = glob(["testing/**"]),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "embedded_deps",
+    srcs = [
+        ":embedded_tools",
+        ":embedded_proguards",
+        ":embedded_split_apks",
+        ":embedded_databinding",
+        ":embedded_resources",
+        ":embedded_testing",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "for_bazel_tests",
+    testonly = 1,
+    srcs = glob(
+        [
+            "**",
+        ],
+        exclude = [
+            "WORKSPACE",
+            "bazel-*/**",
+            ".git/**",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# A file group that contains all of the files that are part of the repository.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "all_files",
+    srcs = glob(
+        ["**/*"],
+        exclude = [
+            "bazel-*/**",
+            ".git/**",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# This is a temporary target to allow for a smoother transition to a public
+# API. Do not add new dependencies on this rule.
+# TODO(b/36321435): Remove this target.
+android_library(
+    name = "legacy_main_dex_list_generator",
+    srcs = ["//src/tools/legacy_main_dex_list_generator:tools_srcs"],
+    javacopts = ["-Xep:CheckReturnValue:OFF"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/common",
+        "@rules_android_maven//:com_google_guava_guava",
+    ],
+)
+
+# This is a temporary target to allow for a smoother transition to a public
+# API. Do not add new dependencies on this rule.
+# TODO(b/36321435): Remove this target.
+android_library(
+    name = "build_java_library_for_tests_lib",
+    srcs = glob(["javatests/com/google/devtools/build/android/testing/buildjar/**"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "@rules_android_maven//:com_google_guava_guava",
+        "@rules_android_maven//:com_google_truth_truth",
+        "@rules_android_maven//:junit_junit",
+    ],
+)
+
+# This is a temporary target to allow for a smoother transition to a public
+# API. Do not add new dependencies on this rule.
+# TODO(b/36321435): Remove this target.
+android_library(
+    name = "instrumentation_test_runner_base",
+    srcs = glob(["javatests/com/google/devtools/build/android/testing/instrumentation_test_runner_base/**"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "@rules_android_maven//:com_google_code_findbugs_jsr305",
+        "@rules_android_maven//:com_google_guava_guava",
+        "@rules_android_maven//:junit_junit",
+    ],
+)
+
+# This is a temporary target to allow for a smoother transition to a public
+# API. Do not add new dependencies on this rule.
+# TODO(b/36321435): Remove this target.
+android_library(
+    name = "junit4_test_runner",
+    srcs = glob(["javatests/com/google/devtools/build/android/testing/junit4_test_runner/**"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        ":instrumentation_test_runner_base",
+        "@rules_android_maven//:com_google_code_findbugs_jsr305",
+        "@rules_android_maven//:junit_junit",
+    ],
+)
+
+# This is a temporary target to allow for a smoother transition to a public
+# API. Do not add new dependencies on this rule.
+# TODO(b/36321435): Remove this target.
+android_library(
+    name = "test_defs",
+    srcs = glob(["javatests/com/google/devtools/build/android/testing/**"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "@rules_android_maven//:com_google_guava_guava",
+        "@rules_android_maven//:com_google_truth_truth",
+        "@rules_android_maven//:junit_junit",
+    ],
+)
+
+# This is a temporary target to allow for a smoother transition to a public
+# API. Do not add new dependencies on this rule.
+# TODO(b/36321435): Remove this target.
+android_library(
+    name = "ziputils",
+    srcs = glob(["javatests/com/google/devtools/build/android/ziputils/**"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "@rules_android_maven//:com_google_guava_guava",
+        "@rules_android_maven//:com_google_truth_truth",
+        "@rules_android_maven//:junit_junit",
+    ],
+)
+
+# This is a temporary target to allow for a smoother transition to a public
+# API. Do not add new dependencies on this rule.
+# TODO(b/36321435): Remove this target.
+filegroup(
+    name = "AllTests",
+    testonly = 1,
+    srcs = glob(
+        ["**/*"],
+        exclude = [
+            "**/*-gold.txt",
+            "**/*_images_gold.jar",
+            "**/*-expected.xml",
+            "**/*-expected.txt",
+            "**/*-testing.properties",
+            "**/testdata/*",
+            "**/testdata/**",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# ACLs for experimental and deprecated features.
+# These package_groups are "public" but are not part of the API.
+# They are not exported to //android.
+
+package_group(
+    name = "android_fast_build_users",
+    packages = [
+        "//...",
+    ],
+)
+
+package_group(
+    name = "android_databinding_v2_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_databinding_v2_rollout(
+    name = "android_databinding_v2",
+    rollout_group = ":android_databinding_v2_users",
+)
+
+package_group(
+    name = "android_use_aapt2_for_local_test_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_use_aapt2_for_local_test_rollout(
+    name = "android_use_aapt2_for_local_test",
+    rollout_group = ":android_use_aapt2_for_local_test_users",
+)
+
+package_group(
+    name = "android_use_aapt2_by_default_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_use_aapt2_by_default_rollout(
+    name = "android_use_aapt2_by_default",
+    rollout_group = ":android_use_aapt2_by_default_users",
+)
+
+package_group(
+    name = "android_resources_aapt2_library_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resources_aapt2_library_rollout(
+    name = "android_resources_aapt2_library",
+    rollout_group = ":android_resources_aapt2_library_users",
+)
+
+package_group(
+    name = "android_resources_aapt2_binary_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resources_aapt2_binary_rollout(
+    name = "android_resources_aapt2_binary",
+    rollout_group = ":android_resources_aapt2_binary_users",
+)
+
+package_group(
+    name = "android_resources_legacy_static_library_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resources_legacy_static_library_rollout(
+    name = "android_resources_legacy_static_library",
+    rollout_group = ":android_resources_legacy_static_library_users",
+)
+
+package_group(
+    name = "android_resources_busybox_library_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resources_busybox_library_rollout(
+    name = "android_resources_busybox_library",
+    rollout_group = ":android_resources_busybox_library_users",
+)
+
+package_group(
+    name = "android_resources_busybox_binary_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resources_busybox_binary_rollout(
+    name = "android_resources_busybox_binary",
+    rollout_group = ":android_resources_busybox_binary_users",
+)
+
+package_group(
+    name = "android_resources_strict_deps_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resources_strict_deps_rollout(
+    name = "android_resources_strict_deps",
+    rollout_group = ":android_resources_strict_deps_users",
+)
+
+package_group(
+    name = "android_library_exports_manifest_for_aapt2_allowlist_package_group",
+    packages=[
+        "//...",
+    ],
+)
+
+android_library_exports_manifest_for_aapt2_allowlist(
+    name = "android_library_exports_manifest_for_aapt2_allowlist",
+    allowlist_group = ":android_library_exports_manifest_for_aapt2_allowlist_package_group",
+)
+
+package_group(
+    name = "android_library_resources_in_data_binding_for_aapt2_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_library_resources_in_data_binding_for_aapt2_rollout(
+    name = "android_library_resources_in_data_binding_for_aapt2_rollout",
+    rollout_group = ":android_library_resources_in_data_binding_for_aapt2_rollout_users",
+)
+
+package_group(
+    name = "android_fix_resource_deps_in_data_binding_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_fix_resource_deps_in_data_binding_rollout(
+    name = "android_fix_resource_deps_in_data_binding_rollout",
+    rollout_group = ":android_fix_resource_deps_in_data_binding_rollout_users",
+)
+
+package_group(
+    name = "android_fix_databinding_processor_classpath_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_fix_databinding_processor_classpath_rollout(
+    name = "android_fix_databinding_processor_classpath_rollout",
+    rollout_group = ":android_fix_databinding_processor_classpath_rollout_users",
+)
+
+package_group(
+    name = "android_use_databinding_split_zip_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_use_databinding_split_zip_rollout(
+    name = "android_use_databinding_split_zip_rollout",
+    rollout_group = ":android_use_databinding_split_zip_rollout_users",
+)
+
+package_group(
+    name = "android_resources_courgette_allowlist_package_group",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resources_courgette_allowlist(
+    name = "android_resources_courgette_allowlist",
+    allowlist_group = ":android_resources_courgette_allowlist_package_group",
+)
+
+package_group(
+    name = "android_resources_include_libraries_in_r_class_generator_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resources_include_libraries_in_r_class_generator_rollout(
+    name = "android_resources_include_libraries_in_r_class_generator_rollout",
+    rollout_group = ":android_resources_include_libraries_in_r_class_generator_rollout_users",
+)
+
+package_group(
+    name = "android_resource_merger_reproducibility_fix_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_resource_merger_reproducibility_fix_rollout(
+    name = "android_resource_merger_reproducibility_fix_rollout",
+    rollout_group = ":android_resource_merger_reproducibility_fix_rollout_users",
+)
+
+package_group(
+    name = "android_manifest_merger_order_fix_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_manifest_merger_order_fix_rollout(
+    name = "android_manifest_merger_order_fix_rollout",
+    rollout_group = ":android_manifest_merger_order_fix_rollout_users",
+)
+
+package_group(
+    name = "android_manifest_merger_order_fix_v2_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_manifest_merger_order_fix_v2_rollout(
+    name = "android_manifest_merger_order_fix_v2_rollout",
+    rollout_group = ":android_manifest_merger_order_fix_v2_rollout_users",
+)
+
+package_group(
+    name = "android_manifest_merger_order_fix_v3_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_manifest_merger_order_fix_v3_rollout(
+    name = "android_manifest_merger_order_fix_v3_rollout",
+    rollout_group = ":android_manifest_merger_order_fix_v3_rollout_users",
+)
+
+package_group(
+    name = "android_manifest_merger_order_fix_v4_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_manifest_merger_order_fix_v4_rollout(
+    name = "android_manifest_merger_order_fix_v4_rollout",
+    rollout_group = ":android_manifest_merger_order_fix_v4_rollout_users",
+)
+
+package_group(
+    name = "android_binary_min_sdk_version_attribute_allowlist_package_group",
+    packages = [
+        "//...",
+    ],
+)
+
+android_binary_min_sdk_version_attribute_allowlist(
+    name = "android_binary_min_sdk_version_attribute_allowlist",
+    allowlist_group = ":android_binary_min_sdk_version_attribute_allowlist_package_group",
+)
+
+package_group(
+    name = "android_binary_resource_name_obfuscation_opt_out_allowlist_package_group",
+    packages = [
+        "//...",
+    ],
+)
+
+android_binary_resource_name_obfuscation_opt_out_allowlist(
+    name = "android_binary_resource_name_obfuscation_opt_out_allowlist",
+    allowlist_group = ":android_binary_resource_name_obfuscation_opt_out_allowlist_package_group",
+)
+
+package_group(
+    name = "android_binary_raw_access_to_resource_paths_allowlist_package_group",
+    packages = [
+        "//...",
+    ],
+)
+
+android_binary_raw_access_to_resource_paths_allowlist(
+    name = "android_binary_raw_access_to_resource_paths_allowlist",
+    allowlist_group = ":android_binary_raw_access_to_resource_paths_allowlist_package_group",
+)
+
+package_group(
+    name = "android_binary_resource_shrinking_in_optimizer_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_binary_resource_shrinking_in_optimizer_rollout(
+    name = "android_binary_resource_shrinking_in_optimizer_rollout",
+    rollout_group = ":android_binary_resource_shrinking_in_optimizer_rollout_users",
+)
+
+package_group(
+    name = "android_binary_with_sandboxed_sdks_allowlist_package_group",
+    packages = [
+        "//...",
+    ],
+)
+
+android_binary_with_sandboxed_sdks_allowlist(
+    name = "android_binary_with_sandboxed_sdks_allowlist",
+    allowlist_group = ":android_binary_with_sandboxed_sdks_allowlist_package_group",
+)
+
+package_group(
+    name = "android_build_stamping_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_build_stamping_rollout(
+    name = "android_build_stamping_rollout",
+    rollout_group = ":android_build_stamping_rollout_users",
+)
+
+package_group(
+    name = "android_default_test_uses_resources_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_default_test_uses_resources_rollout(
+    name = "android_default_test_uses_resources_rollout",
+    rollout_group = ":android_default_test_uses_resources_rollout_users",
+)
+
+package_group(
+    name = "android_disable_legacy_main_dex_list_generator_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_disable_legacy_main_dex_list_generator_rollout(
+    name = "android_disable_legacy_main_dex_list_generator_rollout",
+    rollout_group = ":android_disable_legacy_main_dex_list_generator_rollout_users",
+)
+
+package_group(
+    name = "android_incremental_dexing_tool_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_incremental_dexing_tool_rollout(
+    name = "android_incremental_dexing_tool_rollout",
+    rollout_group = ":android_incremental_dexing_tool_rollout_users",
+)
+
+package_group(
+    name = "android_incremental_dexing_toolchain_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_incremental_dexing_toolchain_rollout(
+    name = "android_incremental_dexing_toolchain_rollout",
+    rollout_group = ":android_incremental_dexing_toolchain_rollout_users",
+)
+
+package_group(
+    name = "android_sdk_repository_hermetic_build_tools_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_sdk_repository_hermetic_build_tools_rollout(
+    name = "android_sdk_repository_hermetic_build_tools_rollout",
+    rollout_group = ":android_sdk_repository_hermetic_build_tools_rollout_users",
+)
+
+package_group(
+    name = "android_sdk_repository_legacy_api_levels_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_sdk_repository_legacy_api_levels_rollout(
+    name = "android_sdk_repository_legacy_api_levels_rollout",
+    rollout_group = ":android_sdk_repository_legacy_api_levels_rollout_users",
+)
+
+package_group(
+    name = "android_sdk_toolchain_resolution_fix_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_sdk_toolchain_resolution_fix_rollout(
+    name = "android_sdk_toolchain_resolution_fix_rollout",
+    rollout_group = ":android_sdk_toolchain_resolution_fix_rollout_users",
+)
+
+package_group(
+    name = "android_use_workers_with_dexbuilder_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+android_use_workers_with_dexbuilder_rollout(
+    name = "android_use_workers_with_dexbuilder_rollout",
+    rollout_group = ":android_use_workers_with_dexbuilder_rollout_users",
+)
+
+package_group(
+    name = "build_apks_from_bundle_allowlist_package_group",
+    packages = [
+        "//...",
+    ],
+)
+
+build_apks_from_bundle_allowlist(
+    name = "build_apks_from_bundle_allowlist",
+    allowlist_group = ":build_apks_from_bundle_allowlist_package_group",
+)
+
+package_group(
+    name = "check_desugar_implicit_deps_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+check_desugar_implicit_deps_rollout(
+    name = "check_desugar_implicit_deps_rollout",
+    rollout_group = ":check_desugar_implicit_deps_rollout_users",
+)
+
+package_group(
+    name = "check_min_sdk_version_in_manifest_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+check_min_sdk_version_in_manifest_rollout(
+    name = "check_min_sdk_version_in_manifest_rollout",
+    rollout_group = ":check_min_sdk_version_in_manifest_rollout_users",
+)
+
+package_group(
+    name = "desugar_for_android_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+desugar_for_android_rollout(
+    name = "desugar_for_android_rollout",
+    rollout_group = ":desugar_for_android_rollout_users",
+)
+
+package_group(
+    name = "disallow_legacy_android_test_fixture_package_group",
+    packages = [
+        "//...",
+    ],
+)
+
+disallow_legacy_android_test_fixture(
+    name = "disallow_legacy_android_test_fixture",
+    package_group = ":disallow_legacy_android_test_fixture_package_group",
+)
+
+package_group(
+    name = "enforce_constraints_on_aapt2_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+enforce_constraints_on_aapt2_rollout(
+    name = "enforce_constraints_on_aapt2_rollout",
+    rollout_group = ":enforce_constraints_on_aapt2_rollout_users",
+)
+
+package_group(
+    name = "enforce_proguard_file_extensions_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+enforce_proguard_file_extensions_rollout(
+    name = "enforce_proguard_file_extensions_rollout",
+    rollout_group = ":enforce_proguard_file_extensions_rollout_users",
+)
+
+package_group(
+    name = "legacy_main_dex_list_generator_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+legacy_main_dex_list_generator_rollout(
+    name = "legacy_main_dex_list_generator_rollout",
+    rollout_group = ":legacy_main_dex_list_generator_rollout_users",
+)
+
+package_group(
+    name = "run_desugar_on_java_8_libraries_by_default_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+run_desugar_on_java_8_libraries_by_default_rollout(
+    name = "run_desugar_on_java_8_libraries_by_default_rollout",
+    rollout_group = ":run_desugar_on_java_8_libraries_by_default_rollout_users",
+)
+
+package_group(
+    name = "use_workers_for_android_sdk_tool_wrappers_rollout_users",
+    packages = [
+        "//...",
+    ],
+)
+
+use_workers_for_android_sdk_tool_wrappers_rollout(
+    name = "use_workers_for_android_sdk_tool_wrappers_rollout",
+    rollout_group = ":use_workers_for_android_sdk_tool_wrappers_rollout_users",
+)
+
+stardoc_with_diff_test(
+    name = "docs",
+    bzl_library_target = "//:api",
+    deps = [
+        "//stardoc",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_binary implementation is complete.
+package_group(
+    name = "android_binary_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_library implementation is complete.
+package_group(
+    name = "android_library_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_local_test implementation is complete.
+package_group(
+    name = "android_local_test_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new aar_import implementation is complete.
+package_group(
+    name = "aar_import_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_sdk implementation is complete.
+package_group(
+    name = "android_sdk_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_tools_defaults_jar implementation is complete.
+package_group(
+    name = "android_tools_defaults_jar_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new instrumented_app_info_aspect implementation is complete.
+package_group(
+    name = "instrumented_app_info_aspect_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_application implementation is complete.
+package_group(
+    name = "android_application_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new asar_import implementation is complete.
+package_group(
+    name = "asar_import_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_sandboxed_sdk implementation is complete.
+package_group(
+    name = "android_sandboxed_sdk_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_sandboxed_sdk_bundle implementation is complete.
+package_group(
+    name = "android_sandboxed_sdk_bundle_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new android_sdk_repository implementation is complete.
+package_group(
+    name = "android_sdk_repository_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new StarlarkApkInfo implementation is complete.
+package_group(
+    name = "StarlarkApkInfo_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new ApkInfo implementation is complete.
+package_group(
+    name = "ApkInfo_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+# TODO(b/265323344): Remove this once the new AndroidAppsInfo implementation is complete.
+package_group(
+    name = "AndroidAppsInfo_starlark_migration_allowlist",
+    packages = [
+        "//...",
+    ],
+)
+
+--- /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/rules_android-0.6.6/toolchains/android/BUILD ---
+
+# Description:
+#   Toolchain for android.
+
+load(
+    "//rules:acls.bzl",
+    "android_incremental_dexing_toolchain_rollout",
+    "android_sdk_toolchain_resolution_fix_rollout",
+)
+
+package(default_visibility = ["//visibility:public"])
+
+# TODO(b/33464224): Remove this when it is no longer used.
+filegroup(
+    name = "sdk-build-tools-version-file",
+    srcs = ["sdk-build-tools-version.txt"],
+)
+
+# TODO(b/33464224): Remove this when it is no longer used.
+filegroup(
+    name = "sdk-platform-tools-version-file",
+    srcs = ["sdk-platform-tools-version.txt"],
+)
+
+# TODO(b/33464224): Remove this when it is no longer used.
+filegroup(
+    name = "sdk-tools-version-file",
+    srcs = ["sdk-tools-version.txt"],
+)
+
+toolchain_type(name = "toolchain_type")
+
+toolchain(
+    name = "android_toolchain_for_testing",
+    exec_compatible_with = [],
+    target_compatible_with = [],
+    toolchain = ":android_toolchain_for_testing_impl",
+    toolchain_type = ":toolchain_type",
+)
+
+# This is a dummy toolchain for should-be-Starlark-tests.
+# TODO(b/36321435): Remove this when all tests are Starlark tests.
+java_library(name = "android_toolchain_for_testing_impl")
+
+toolchain(
+    name = "dx_toolchain_for_testing",
+    exec_compatible_with = [],
+    target_compatible_with = [],
+    toolchain = ":android_toolchain_for_testing_impl",
+    toolchain_type = "@bazel_tools//tools/android:dx_toolchain_type",
+)
+
+package_group(
+    name = "android_sdk_toolchain_resolution_fix_rollout_packages",
+    packages = [
+        "//...",
+    ],
+)
+
+android_sdk_toolchain_resolution_fix_rollout(
+    name = "android_sdk_toolchain_resolution_fix",
+    rollout_group = ":android_sdk_toolchain_resolution_fix_rollout_packages",
+)
+
+package_group(
+    name = "android_incremental_dexing_toolchain_rollout_packages",
+    packages = [
+        "//...",
+    ],
+)
+
+android_incremental_dexing_toolchain_rollout(
+    name = "android_incremental_dexing_toolchain",
+    rollout_group = ":android_incremental_dexing_toolchain_rollout_packages",
+)
+
+# The following are toolchains for dexing.
+#
+# The D8 dexer is used by default. It can be overridden by using the
+# --dexmer_tool flag.
+#
+# The invocation is:
+#
+# bazel build --dexmer_tool=d8 ...
+# bazel build --dexmer_tool=dx ...
+#
+# For more information, see https://developer.android.com/studio/command-line/d8
+# and https://developer.android.com/studio/command-line/dx.
+toolchain(
+    name = "d8_dex_toolchain",
+    toolchain = "@android_tools//:d8_dex_tool",
+    toolchain_type = "//rules:dex_toolchain_type",
+)
+
+toolchain(
+    name = "dx_dex_toolchain",
+    toolchain = "@android_tools//:dx_dex_tool",
+    toolchain_type = "//rules:dex_toolchain_type",
+)
+
+alias(
+    name = "d8_dexbuilder",
+    actual = "@android_tools//:D8DexBuilder",
+)
+
+alias(
+    name = "dx_dexbuilder",
+    actual = "@android_tools//:DxDexBuilder",
+)
+
+toolchain(
+    name = "d8_incremental_dex_toolchain",
+    toolchain = ":d8_dexbuilder",
+    toolchain_type = "//rules:incremental_dex_toolchain_type",
+)
+
+toolchain(
+    name = "dx_incremental_dex_toolchain",
+    toolchain = ":dx_dexbuilder",
+    toolchain_type = "//rules:incremental_dex_toolchain_type",
+)
+
+toolchain(
+    name = "desugar_java8_toolchain",
+    toolchain = "@android_tools//:desugar_java8_for_android",
+    toolchain_type = "@bazel_tools//tools/android:desugar_java8_toolchain_type",
+)
+
+# This is the default toolchain for dexing.
+#
+# The default toolchain is registered in the BUILD file in the tools/android
+# package in the Bazel repository.
+#
+# The invocation is:
+#
+# bazel build //my:app
+#
+# which is equivalent to:
+#
+# bazel build --dexmer_tool=d8 //my:app
+#
+# For more information, see https://developer.android.com/studio/command-line/d8
+# and https://developer.android.com/studio/command-line/dx.
+alias(
+    name = "dex_toolchain",
+    actual = ":d8_dex_toolchain",
+)
+
+# This is the default toolchain for incremental dexing.
+#
+# The default toolchain is registered in the BUILD file in the tools/android
+# package in the Bazel repository.
+#
+# The invocation is:
+#
+# bazel build //my:app
+#
+# which is equivalent to:
+#
+# bazel build --incremental_dexing_tool=d8 //my:app
+#
+# For more information, see https://developer.android.com/studio/command-line/d8
+# and https://developer.android.com/studio/command-line/dx.
+alias(
+    name = "incremental_dex_toolchain",
+    actual = ":d8_incremental_dex_toolchain",
+)
+
+# This is the collection of all toolchains that are provided by the Android
+# rules.
+#
+# The toolchains are registered in the WORKSPACE file by adding the following
+# line:
+#
+# register_toolchains("//toolchains/android:all")
+#
+# For more information, see
+# https://docs.bazel.build/versions/master/toolchains.html#registering-and-building-with-toolchains.
+filegroup(
+    name = "all",
+    srcs = [
+        ":d8_dex_toolchain",
+        ":d8_incremental_dex_toolchain",
+        ":desugar_java8_toolchain",
+        ":dx_dex_toolchain",
+        ":dx_incremental_dex_toolchain",
+        ":dx_toolchain_for_testing",
+    ],
+)
+
+--- End of content ---
+Based on the files in this repository, here are the main rules, toolchains, and other targets that `rules_android` makes available:
+
+### Rules
+
+The most important public rules are defined in `//android:rules.bzl` and are used for building Android applications, libraries, and tests.
+
+*   **`android_application`**: Creates an Android application (APK).
+*   **`android_binary`**: A macro that wraps `android_application` for creating an Android application (APK).
+*   **`android_library`**: For creating an Android library (AAR).
+*   **`android_local_test`**: For running JVM-based tests that use Android APIs.
+*   **`aar_import`**: For importing pre-built Android Archives (AARs).
+*   **`android_sdk_repository`**: A repository rule for downloading and configuring the Android SDK and build tools.
+*   **`android_sandboxed_sdk`**: For building Android Sandboxed SDKs.
+*   **`android_sandboxed_sdk_bundle`**: For bundling multiple sandboxed SDKs.
+
+### Toolchains
+
+The module defines and registers several toolchains required for Android development. These are found in the `toolchains/` directory.
+
+*   **Dexing**: `d8_dex_toolchain` (the default) and the older `dx_dex_toolchain` are provided for converting Java bytecode into DEX format for Android.
+*   **Desugaring**: `desugar_java8_toolchain` is available to support Java 8 language features on older Android versions.
+*   **Toolchain Registration**: The `MODULE.bazel` file registers the necessary toolchains with `register_toolchains("//toolchains/android:all")` and `register_toolchains("//toolchains/android_sdk:all")`.
+
+### Other Notable Items
+
+*   **Workspace Setup**: For non-Bzlmod users, the `rules_android_workspace()` function in `defs.bzl` can be called in a `WORKSPACE` file to set up all necessary dependencies.
+*   **Providers**: The file `providers/providers.bzl` defines Starlark providers like `ApkInfo` and `AndroidAppsInfo` that are used to pass information between Android-related rules.
+*   **Targets**: The root `BUILD` file defines many `filegroup` targets (like `api`, `starlark_files`, `embedded_tools`) which are primarily for organizing the repository's internal files and are not typically used directly by consumers of the rules.

@@ -1,0 +1,20 @@
+Loaded cached credentials.
+
+This Bazel module makes the following available:
+
+### Rules
+
+*   `sass_library`: Collects Sass, SCSS, and CSS source files to be used in other rules.
+*   `sass_binary`: Compiles a single Sass/SCSS file into a CSS file.
+*   `multi_sass_binary`: Compiles multiple Sass/SCSS files into CSS files.
+
+### Toolchains
+
+*   `sass_toolchain`: A rule to define a Sass compiler toolchain.
+*   `//sass:toolchain_type`: The public toolchain type for registering a Sass toolchain.
+
+### Other Public Targets
+
+*   `//sass:defs.bzl`: Provides the `sass_library`, `sass_binary`, and `multi_sass_binary` rules.
+*   `//sass:repositories.bzl`: Provides functions for setting up Sass dependencies.
+*   `//sass:extensions.bzl`: Provides Bazel module extensions.

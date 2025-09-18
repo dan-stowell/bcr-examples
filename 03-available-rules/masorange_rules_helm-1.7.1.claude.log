@@ -1,0 +1,37 @@
+Based on my analysis of the `masorange_rules_helm` Bazel module, here are the rules, toolchains, and targets it makes available:
+
+## Rules
+
+**Helm Rules** (from `helm/defs.bzl`):
+- `helm_chart` - Create and package Helm charts
+- `helm_push` - Push Helm charts to registries
+- `helm_pull` - Pull Helm charts from registries
+- `helm_release` - Deploy Helm releases
+- `helm_uninstall` - Uninstall Helm releases
+- `helm_lint_test` - Run Helm chart linting tests
+- `chart_srcs` - Handle chart source files
+- `helm_chart_providers` - Chart provider utilities
+
+**Kubernetes Rules** (from `k8s/defs.bzl`):
+- `k8s_namespace` - Manage Kubernetes namespaces
+
+**SOPS Rules** (from `sops/defs.bzl`):
+- `sops_decrypt` - Decrypt SOPS-encrypted secrets
+
+**GCS Rules** (from `gcs/defs.bzl`):
+- `gcs_upload` - Upload files to Google Cloud Storage
+
+## Toolchains
+
+The module registers four main toolchains:
+- **Helm toolchain** (`@helm_toolchains//:all`) - Provides Helm CLI tools
+- **SOPS toolchain** (`@sops_toolchains//:all`) - Provides SOPS encryption/decryption tools
+- **kubectl toolchain** (`@kubectl_toolchains//:all`) - Provides Kubernetes CLI tools
+- **gcloud toolchain** (`@gcloud_toolchains//:all`) - Provides Google Cloud CLI tools
+
+## Providers
+
+- `ChartInfo` - Provider for Helm chart information
+- `NamespaceDataInfo` - Provider for Kubernetes namespace data
+
+This module is designed for managing Helm charts and Kubernetes deployments with support for encrypted secrets (SOPS) and Google Cloud Storage integration.

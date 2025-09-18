@@ -1,0 +1,30 @@
+Based on my analysis of the `aspect_rules_swc` Bazel module, here are the **rules, toolchains, and targets** it makes available:
+
+## Rules
+- **`swc`** - Main macro for compiling TypeScript/JavaScript using SWC
+- **`swc_compile`** - Underlying rule for SWC compilation (more control than the macro)
+- **`swc_plugin`** - Configure SWC plugins for custom transformations
+- **`swc_toolchain`** - Define SWC compiler toolchains
+
+## Toolchains
+- **SWC toolchain** (`@swc_toolchains//:all`) - Provides the SWC compiler (`swcx`) binary for different platforms
+- Supports multiple platforms through hermetically downloaded binaries
+
+## Repository Rules
+- **`swc_repositories`** - Downloads SWC binaries
+- **`toolchains_repo`** - Creates toolchain definitions
+- **Module extension `swc`** - Manages SWC toolchain setup via Bzlmod
+
+## Providers
+- **`SwcInfo`** - Information about SWC tool executable
+- **`SwcPluginConfigInfo`** - SWC plugin configuration provider
+
+## Key Features
+- TypeScript/JavaScript compilation using the Rust-based SWC compiler
+- Support for `.swcrc` configuration files
+- Source map generation
+- Plugin system for custom transformations
+- Output directory control
+- Integration with Bazel's toolchain system
+
+The module provides a complete SWC compilation system for Bazel, allowing you to transpile TypeScript and JavaScript files with high performance using the SWC compiler.

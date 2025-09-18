@@ -1,0 +1,15 @@
+Loaded cached credentials.
+
+This Bazel module provides the following rules for working with Angular and TypeScript projects:
+
+*   **`ng_application`**: Builds and serves an Angular application.
+*   **`ng_library`**: Compiles an Angular library.
+*   **`ng_test`**: Runs tests for an Angular project.
+*   **`ng_project`**: A `ts_project`-like rule that uses the Angular compiler (`ngc`).
+*   **`ts_project`**: A `ts_project`-like rule that uses a custom worker for TypeScript compilation.
+*   **`ng_package`**: Packages an Angular library in the Angular Package Format (APF).
+
+While no custom toolchains are explicitly registered, the `ng_project` and `ts_project` rules are configured to use custom workers for compilation, which act as custom toolchains:
+
+*   `@rules_angular//src/worker:worker_angular`
+*   `@rules_angular//src/worker:worker_vanilla_ts`

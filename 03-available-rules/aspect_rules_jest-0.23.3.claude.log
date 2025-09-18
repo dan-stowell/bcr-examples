@@ -1,0 +1,43 @@
+Based on my analysis of the `aspect_rules_jest` Bazel module (version 0.23.3), here are the rules, toolchains, and targets it makes available:
+
+## Rules
+
+**`jest_test`** - The main rule for running Jest tests in Bazel. Located in `jest/defs.bzl:35`.
+
+Key features:
+- Supports Bazel sharding for parallel test execution
+- Automatic snapshot management with `{name}_update_snapshots` targets
+- Integration with Jest CLI and jest-junit reporter
+- Configurable test sequencing for Bazel compatibility
+- Support for custom Jest config files (.js, .cjs, .mjs, .json)
+
+## Toolchains
+
+**`@aspect_rules_jest//jest:toolchain_type`** - Toolchain type for Jest runtime. Located in `jest/BUILD.bazel:10-13`.
+
+This toolchain type allows rules to declare their need for a Jest runtime appropriate for their platform.
+
+## Key Targets/Libraries
+
+**`@aspect_rules_jest//jest:defs`** - Main bzl_library containing the public API (`jest_test` rule). Located in `jest/BUILD.bazel:15-25`.
+
+**`@aspect_rules_jest//jest:dependencies`** - bzl_library for dependency management functions. Located in `jest/BUILD.bazel:27-32`.
+
+## Dependencies Function
+
+**`rules_jest_dependencies()`** - Function in `jest/dependencies.bzl:6` that fetches required external dependencies:
+- `bazel_skylib` (v1.5.0)
+- `aspect_bazel_lib` (v2.7.7) 
+- `aspect_rules_js` (v2.0.0)
+- `rules_nodejs` (v6.2.0)
+- `bazel_features` (v0.1.0)
+
+## Module Dependencies
+
+The module depends on:
+- `aspect_bazel_lib` (≥2.7.7)
+- `aspect_rules_js` (≥2.0.0) 
+- `bazel_skylib` (≥1.5.0)
+- `rules_nodejs` (≥6.2.0)
+
+This module is specifically designed for running Jest JavaScript tests within the Bazel build system, providing tight integration with Bazel's test infrastructure including sharding, reporting, and snapshot management.

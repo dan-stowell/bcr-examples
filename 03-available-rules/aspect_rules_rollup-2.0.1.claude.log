@@ -1,0 +1,33 @@
+Based on my analysis of the `aspect_rules_rollup` Bazel module (version 2.0.1), here's what it makes available:
+
+## Rules
+
+**`rollup`** - The main rule for bundling JavaScript/TypeScript with Rollup
+- Creates JavaScript bundles from entry points
+- Supports multiple output formats: `amd`, `cjs`, `esm`, `iife`, `umd`, `system`
+- Handles sourcemap generation
+- Can output single files or directories
+- Located in `rollup/defs.bzl:15`
+
+## Dependencies
+
+The module requires these Bazel dependencies:
+- `aspect_bazel_lib` (>=2.11.0)
+- `aspect_rules_js` (>=2.0.0) 
+- `bazel_skylib` (>=1.5.0)
+- `rules_nodejs` (>=6.2.0)
+- `platforms` (>=0.0.5)
+
+## Toolchains
+
+Uses `COPY_FILE_TO_BIN_TOOLCHAINS` from `aspect_bazel_lib` for copying files to the bazel-bin directory during builds.
+
+## Key Features
+
+- **Entry point handling**: Supports single entry point or multiple entry points with custom naming
+- **Configuration**: Uses rollup.config.js files (provides a default config)
+- **TypeScript integration**: Automatically maps `.ts` entry points to `.mjs` outputs when used with `ts_library`
+- **Multiple output formats**: Supports all major JavaScript module formats
+- **Development tools**: Includes buildifier for code formatting
+
+The module is primarily focused on providing the `rollup` rule for JavaScript bundling in Bazel builds, with tight integration to the Aspect Build ecosystem (`aspect_rules_js`, `aspect_bazel_lib`).

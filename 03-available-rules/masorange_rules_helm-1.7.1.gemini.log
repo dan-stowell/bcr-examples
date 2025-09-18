@@ -1,0 +1,28 @@
+Loaded cached credentials.
+I'll start by searching for `.bzl` files to identify where rules, toolchains, and targets are defined.Okay, many `.bzl` files. The `gcs`, `helm`, `k8s`, and `sops` directories with their `defs.bzl` files suggest public APIs. I'll read those `defs.bzl` files and the top-level `BUILD` file to understand the entry points and exposed targets.
+I've analyzed the `defs.bzl` and `BUILD` files, identifying Helm, GCS, Kubernetes, and SOPS rules. Now I'll investigate toolchains by examining `_toolchain` rules in the `private` directories of each ruleset, specifically reading `gcloud_toolchain.bzl`, `helm_toolchain.bzl`, `kubectl_toolchain.bzl`, `sops_toolchain.bzl`, `toolchains.bzl`, `repositories.bzl`, and `extensions.bzl`.
+This Bazel module provides a comprehensive set of rules and toolchains for managing cloud-native applications, focusing on Helm, Kubernetes, Google Cloud Storage (GCS), and SOPS for secrets management.
+
+### Toolchains
+
+The module offers pre-configured toolchains for `helm`, `kubectl`, `gcloud`, and `sops`, simplifying the setup process by automatically downloading the correct binaries for your operating system and architecture. These toolchains can be registered in your `MODULE.bazel` file using the `toolchains` module extension.
+
+### Rules
+
+The available rules include:
+
+- **`helm_chart`**: A rule for defining a Helm chart from source files.
+- **`helm_pull`**: A rule for pulling a Helm chart from a repository.
+- **`helm_push`**: A rule for pushing a Helm chart to a repository.
+- **`helm_release`**: A rule for deploying a Helm chart to a Kubernetes cluster.
+- **`helm_uninstall`**: A rule for uninstalling a Helm release from a Kubernetes cluster.
+- **`helm_lint_test`**: A test rule for linting a Helm chart.
+- **`k8s_namespace`**: A rule for creating a Kubernetes namespace.
+- **`gcs_upload`**: A rule for uploading a file to Google Cloud Storage.
+- **`sops_decrypt`**: A rule for decrypting a SOPS-encrypted file.
+
+### Targets
+
+The module also defines several targets that can be used to interact with the rules, such as `helm_toolchain`, `kubectl_toolchain`, `gcloud_toolchain`, and `sops_toolchain`. These targets can be used to specify the toolchain to use for a particular rule.
+
+Overall, this module provides a powerful and flexible set of tools for managing cloud-native applications with Bazel. It simplifies the process of building, testing, and deploying applications, and it provides a consistent and reproducible workflow across different environments.

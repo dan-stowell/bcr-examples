@@ -1,0 +1,10 @@
+Loaded cached credentials.
+I'll start by searching for `.bzl` files to get an overview of the module's capabilities.Okay, I have the `.bzl` files. I'll read `abs/extensions.bzl`, `abs/repo_rules.bzl`, and `MODULE.bazel` to understand the module's public API.
+Okay, `MODULE.bazel` shows `rules_abs` with only dev dependencies. `abs/extensions.bzl` exports the `abs_container` module extension. `abs/repo_rules.bzl` exports the `abs_archive` and `abs_file` repository rules. Next, I'll check the root `BUILD.bazel` for exported targets.Okay, analysis complete. The module's entry points appear to be the `abs_archive` and `abs_file` repository rules, plus the `abs_container` module extension. I'll now examine their source files—`abs_archive.bzl`, `abs_file.bzl`, and `abs_container.bzl`—to verify their functionality.
+This module provides several tools for managing dependencies stored in Azure Blob Storage:
+
+*   **`abs_archive`**: A repository rule to download and extract compressed archives (`.zip`, `.tar.gz`, etc.) from an Azure Blob Storage URL. It exposes the archive's contents as a Bazel repository, and you can define targets within it using a `BUILD` file.
+
+*   **`abs_file`**: A repository rule to download a single file from an Azure Blob Storage URL, making it available as a filegroup target. This is ideal for large, individual file dependencies.
+
+*   **`abs_container`**: A module extension that uses a JSON lockfile to download a collection of files from an Azure Storage container. It creates a central "hub" repository, allowing you to manage and access numerous remote files as a single dependency, with support for symlinks, aliases, or copies.

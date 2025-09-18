@@ -1,0 +1,16 @@
+Loaded cached credentials.
+This Bazel module makes the following available:
+
+### Rules
+
+*   **`rollup`**: A rule that runs the [Rollup](https://rollupjs.org/) bundler. It can be used to bundle JavaScript code, and it's defined in `rollup/defs.bzl`.
+
+### Macros
+
+*   **`rules_rollup_dependencies`**: A repository macro defined in `rollup/dependencies.bzl` that you can call from your `WORKSPACE` file to install the external dependencies needed by `aspect_rules_rollup`.
+
+### Targets
+
+*   **`//rollup:rollup.config`**: A default `rollup.config.js` file that can be used with the `rollup` rule.
+*   **`//rollup:defs`**: A `bzl_library` that exports the `rollup` rule.
+*   **`//rollup:dependencies`**: A `bzl_library` that exports the `rules_rollup_dependencies` macro.

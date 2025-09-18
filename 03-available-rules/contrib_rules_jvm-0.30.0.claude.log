@@ -1,0 +1,44 @@
+Based on my analysis of the `contrib_rules_jvm` Bazel module (version 0.30.0), here are the rules, toolchains, and targets it makes available:
+
+## Main Rules (from `java/defs.bzl:1-53`)
+
+**Java Build Rules:**
+- `java_library` - Standard Java library rule
+- `java_binary` - Java binary executable rule  
+- `java_test` - Java test rule
+- `java_export` - Java export rule
+- `java_junit5_test` - JUnit 5 specific test rule
+
+**Test Suite Rules:**
+- `java_test_suite` - Creates test suites from Java test files
+- `create_jvm_test_suite` - Creates JVM test suites
+
+**Code Quality & Linting Rules:**
+- `checkstyle_test` - Checkstyle linting test
+- `checkstyle_binary` - Checkstyle binary
+- `checkstyle_config` - Checkstyle configuration
+- `pmd_test` - PMD static analysis test
+- `pmd_binary` - PMD binary
+- `pmd_ruleset` - PMD ruleset configuration
+- `spotbugs_test` - SpotBugs bug detection test
+- `spotbugs_binary` - SpotBugs binary
+- `spotbugs_config` - SpotBugs configuration
+
+**JUnit 5 Support:**
+- `junit5_deps` - JUnit 5 dependencies helper
+- `junit5_vintage_deps` - JUnit 5 vintage engine dependencies
+- `JUNIT5_DEPS` - JUnit 5 dependency list constant
+- `JUNIT5_VINTAGE_DEPS` - JUnit 5 vintage dependency list constant
+
+## Gazelle Extension
+The module provides Java support for Gazelle (Bazel's BUILD file generator) through extensive Go-based tooling in the `java/gazelle/` directory.
+
+## Dependencies & Toolchains
+The module integrates with several key Bazel ecosystems:
+- **Java toolchains** via `rules_java`
+- **Maven dependencies** via `rules_jvm_external` 
+- **Protocol Buffers** via `protobuf` and `rules_proto`
+- **gRPC support** via `grpc-java`
+- **Code quality tools** via `apple_rules_lint`
+
+This is primarily a **Java-focused rule set** that extends Bazel's core Java capabilities with enhanced testing, code quality analysis, and build generation features.

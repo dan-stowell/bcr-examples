@@ -1,0 +1,43 @@
+Based on my examination of the `aspect_rules_terser` Bazel module, here's what it makes available:
+
+## Rules
+- **`terser`** - The main rule for JavaScript minification using the Terser library
+  - Defined in `terser/defs.bzl:13-141`
+  - Minifies JavaScript files with support for sourcemaps, configuration files, and debug mode
+  - Can handle single files, multiple files (bundled together), or directories
+
+## Module Information
+- **Name**: `aspect_rules_terser`
+- **Version**: 2.0.1
+- **Compatibility Level**: 1
+
+## Key Features
+- JavaScript minification using Terser
+- Sourcemap generation (enabled by default)
+- Configurable via JSON config files
+- Debug mode support
+- Integration with `aspect_rules_js` ecosystem
+- Support for `.js` and `.mjs` files
+
+## Dependencies
+- `aspect_bazel_lib` (≥2.7.7)
+- `aspect_rules_js` (≥2.0.0)
+- `bazel_skylib` (≥1.5.0)
+- `platforms` (≥0.0.5)
+
+## Toolchains
+The module uses `COPY_FILE_TO_BIN_TOOLCHAINS` from `@aspect_bazel_lib` but doesn't define its own custom toolchains.
+
+## Example Usage
+```starlark
+load("@aspect_rules_terser//terser:defs.bzl", "terser")
+
+terser(
+    name = "minified",
+    srcs = ["input.js"],
+    node_modules = "//:node_modules",
+    config_file = "terser_config.json",
+)
+```
+
+This module is specifically focused on providing JavaScript minification capabilities through the Terser tool within the Bazel build system.

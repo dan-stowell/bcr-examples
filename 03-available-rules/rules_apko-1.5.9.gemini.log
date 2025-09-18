@@ -1,0 +1,22 @@
+Loaded cached credentials.
+
+
+This Bazel module makes the following available:
+
+### Rules
+
+*   `apko_image`: Builds an apko image.
+*   `apko_bazelrc`: A rule related to bazelrc configuration.
+*   `apko_config`: A rule for apko configuration.
+*   `apko_lock`: A rule for apko lock files.
+*   `apko_show_config`: A rule to show apko configuration.
+
+### Toolchains
+
+*   `apko_toolchain`: Defines a toolchain for `apko`, which is used to build images. The module automatically registers a toolchain for a specific version of `apko`.
+
+### Module Extensions
+
+*   `apko`: A module extension that allows you to:
+    *   Specify the `apko` toolchain version.
+    *   Translate `apko.lock.json` files into Bazel repositories for managing APK dependencies.

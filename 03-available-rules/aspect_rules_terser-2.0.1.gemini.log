@@ -1,0 +1,23 @@
+Loaded cached credentials.
+This Bazel module provides the `terser` rule, which is used to run the terser minifier on JavaScript files.
+
+You can load it in your `BUILD.bazel` file like this:
+
+```starlark
+load("@aspect_rules_terser//terser:defs.bzl", "terser")
+```
+
+The `terser` rule takes a `srcs` attribute to specify the input JavaScript file(s) and produces a minified `.js` file and a corresponding `.js.map` sourcemap file.
+
+For example:
+
+```starlark
+terser(
+    name = "out.min",
+    srcs = ["input.js"],
+)
+```
+
+This will create `out.min.js` and `out.min.js.map`.
+
+The module does not appear to register any toolchains.

@@ -1,0 +1,51 @@
+This Bazel module (`com_github_mvukov_rules_ros2`) provides comprehensive ROS 2 support with the following capabilities:
+
+## Rules and Macros
+
+**C/C++ ROS 2 Rules** (ros2/cc_defs.bzl:30-141):
+- `ros2_c_library` - ROS 2 C libraries 
+- `ros2_cpp_library` - ROS 2 C++ libraries
+- `ros2_c_binary` - ROS 2 C binaries
+- `ros2_cpp_binary` - ROS 2 C++ binaries  
+- `ros2_cpp_test` - ROS 2 C++ test targets
+
+**Python ROS 2 Rules** (ros2/py_defs.bzl:50-119):
+- `ros2_py_binary` - ROS 2 Python binaries
+- `ros2_py_test` - ROS 2 Python test targets
+- `ros2_py_exec` - Generic ROS 2 Python executable wrapper
+
+**Rust ROS 2 Rules** (ros2/rust_defs.bzl:8):
+- `ros2_rust_test` - ROS 2 Rust test targets
+
+**Interface/Message Handling** (ros2/interfaces.bzl:48-923):
+- `ros2_interface_library` - Define ROS 2 interfaces (.msg, .srv, .action)
+- `c_ros2_interface_library` - Generate C bindings for interfaces
+- `cpp_ros2_interface_library` - Generate C++ bindings for interfaces  
+- `py_ros2_interface_library` - Generate Python bindings for interfaces
+- `rust_ros2_interface_library` - Generate Rust bindings for interfaces
+
+**Deployment & Launch** (ros2/launch.bzl:7):
+- `ros2_launch` - Define ROS 2 launch configurations
+
+**Additional Utilities**:
+- `ros2_bag` - ROS 2 bag handling
+- `ros2_test` - ROS 2 testing framework
+- `ros2_topic` - ROS 2 topic utilities
+- `ros2_service` - ROS 2 service utilities
+
+## Toolchains
+
+**Rust Bindgen Toolchain** (repositories/rust/BUILD.bazel:14-18):
+- `bindgen_toolchain` - Rust bindgen support for generating Rust FFI bindings
+
+## Target Examples
+
+The module includes comprehensive examples in `examples/chatter/BUILD.bazel:10-88` showing:
+- C++ talker/listener nodes
+- Python talker nodes  
+- Rust talker nodes
+- Launch configurations
+- Test setups
+- Topic/bag utilities
+
+This module enables building complete ROS 2 applications with multi-language support (C++, Python, Rust) and handles interface generation, deployment, and testing within Bazel.

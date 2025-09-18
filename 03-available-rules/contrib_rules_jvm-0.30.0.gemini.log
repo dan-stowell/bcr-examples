@@ -1,0 +1,56 @@
+Loaded cached credentials.
+I'll start by examining the `MODULE.bazel` and `README.md` files to get a high-level understanding of the module's purpose and public API. Then I will look into the `.bzl` files to identify the specific rules and targets it provides.
+This Bazel module, `contrib_rules_jvm`, provides a collection of rules and macros to enhance working with Java projects in Bazel, focusing on testing and static analysis.
+
+Here's a summary of what it makes available:
+
+### Core Functionality
+
+*   **Testing:**
+    *   `java_test_suite`: A macro that automatically creates a `java_test` target for each test source file found in a `glob`. This simplifies test setup significantly.
+    *   `java_junit5_test`: A replacement for the standard `java_test` that provides native support for running JUnit 5 tests.
+*   **Static Analysis & Linting:** The module integrates with `apple_rules_lint` to provide linting for `java_library` and `java_binary` targets.
+    *   `checkstyle_test`: Runs Checkstyle on your Java sources. You configure it with `checkstyle_config`.
+    *   `pmd_test`: Runs PMD for static analysis, configured with `pmd_ruleset`.
+    *   `spotbugs_test`: Runs SpotBugs to find potential bugs, configured with `spotbugs_config`.
+*   **Gazelle Plugin:** The directory structure (`java/gazelle`) indicates the presence of a Gazelle extension for generating Bazel build files for Java projects automatically.
+
+### How to Use the Rules
+
+To use these rules in your project, you would typically:
+
+1.  Add `contrib_rules_jvm` to your `MODULE.bazel` file using `bazel_dep`.
+2.  `load` the desired rules from `@contrib_rules_jvm//java:defs.bzl`.
+
+For example, to use the JUnit 5 test rule, you would write:
+
+```starlark
+# In your BUILD.bazel file
+load("@contrib_rules_jvm//java:defs.bzl", "java_junit5_test")
+
+java_junit5_test(
+    name = "MyTest",
+    srcs = ["MyTest.java"],
+    # ... other attributes
+)
+```
+
+### Available Targets and Rules
+
+Based on the `defs.bzl` and `README.md` files, these are the primary public rules and macros:
+
+*   **Testing:**
+    *   `java_test_suite`
+    *   `java_junit5_test`
+    *   `java_test` (wrapper around the native rule to add linting)
+*   **Linting & Static Analysis:**
+    *   `checkstyle_test`, `checkstyle_config`, `checkstyle_binary`
+    *   `pmd_test`, `pmd_ruleset`, `pmd_binary`
+    *   `spotbugs_test`, `spotbugs_config`, `spotbugs_binary`
+*   **Standard Rule Wrappers (to add linting):**
+    *   `java_library`
+    *   `java_binary`
+    *   `java_export`
+*   **Dependency Sets:**
+    *   `JUNIT5_DEPS`
+    *   `JUNIT5_VINTAGE_DEPS`

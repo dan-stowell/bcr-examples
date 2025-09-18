@@ -1,0 +1,362 @@
+[2025-09-18T20:02:10] OpenAI Codex v0.36.0 (research preview)
+--------
+workdir: /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+model: gpt-5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: auto
+--------
+[2025-09-18T20:02:10] User instructions:
+What rules, toolchains, or targets does this Bazel module make available?
+[2025-09-18T20:02:14] codex
+
+I’ll scan the module’s files to find its Starlark entry points and any declared exports, rules, toolchains, or targets.
+[2025-09-18T20:02:15] exec bash -lc 'ls -la' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:15] bash -lc 'ls -la' succeeded in 21ms:
+total 344
+drwxr-xr-x@  30 dan  staff    960 Sep 18 13:06 .
+drwxr-xr-x@ 623 dan  staff  19936 Sep 18 13:31 ..
+drwxrwxr-x@   3 dan  staff     96 Apr 24 21:59 .aspect
+-rw-rw-r--@   1 dan  staff     45 Apr 24 21:59 .bazelignore
+-rw-rw-r--@   1 dan  staff    111 Apr 24 21:59 .bazeliskrc
+-rw-rw-r--@   1 dan  staff   1140 Apr 24 21:59 .bazelrc
+-rw-rw-r--@   1 dan  staff      6 Apr 24 21:59 .bazelversion
+drwxrwxr-x@   6 dan  staff    192 Apr 24 21:59 .bcr
+-rw-rw-r--@   1 dan  staff     75 Apr 24 21:59 .gitattributes
+drwxrwxr-x@   3 dan  staff     96 Apr 24 21:59 .github
+-rw-rw-r--@   1 dan  staff    858 Apr 24 21:59 .gitignore
+-rw-rw-r--@   1 dan  staff    121 Apr 24 21:59 .npmignore
+-rw-rw-r--@   1 dan  staff    296 Apr 24 21:59 .npmrc
+-rw-rw-r--@   1 dan  staff    827 Apr 24 21:59 .pre-commit-config.yaml
+-rw-rw-r--@   1 dan  staff     68 Apr 24 21:59 .prettierignore
+-rw-rw-r--@   1 dan  staff     63 Apr 24 21:59 .prettierrc
+-rw-rw-r--@   1 dan  staff   1121 Apr 24 21:59 BUILD.bazel
+-rw-rw-r--@   1 dan  staff   1021 Apr 24 21:59 CONTRIBUTING.md
+drwxrwxr-x@   4 dan  staff    128 Apr 24 21:59 docs
+[2025-09-18T20:02:15] tokens used: 467
+[2025-09-18T20:02:18] exec bash -lc "sed -n '1,200p' README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:18] bash -lc "sed -n '1,200p' README.md" succeeded in 30ms:
+# Bazel rules for webpack
+
+Note this repository is in early development and may still have breaking changes going forward.
+
+Ask in #javascript in slack.bazel.build if you'd like to contribute.
+
+_Need help?_ This ruleset has support provided by https://aspect.build/services.
+
+## API documentation
+
+- [webpack](https://github.com/aspect-build/rules_webpack/blob/main/docs/rules.md#webpack_bundle)
+- [webpack-devserver](https://github.com/aspect-build/rules_webpack/blob/main/docs/rules.md#webpack_devserver)
+
+## Installation
+
+From the release you wish to use:
+<https://github.com/aspect-build/rules_webpack/releases>
+copy the WORKSPACE snippet into your `WORKSPACE` file.
+[2025-09-18T20:02:18] tokens used: 1,464
+[2025-09-18T20:02:20] exec bash -lc "ls -la docs && sed -n '1,200p' docs/rules.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:20] bash -lc "ls -la docs && sed -n '1,200p' docs/rules.md" succeeded in 39ms:
+total 32
+drwxrwxr-x@  4 dan  staff    128 Apr 24 21:59 .
+drwxr-xr-x@ 30 dan  staff    960 Sep 18 13:06 ..
+-rw-rw-r--@  1 dan  staff    347 Apr 24 21:59 BUILD.bazel
+-rw-rw-r--@  1 dan  staff  11126 Apr 24 21:59 rules.md
+<!-- Generated with Stardoc: http://skydoc.bazel.build -->
+
+Public API surface is re-exported here.
+
+Users should not load files under "/internal"
+
+<a id="webpack_bundle"></a>
+
+## webpack_bundle
+
+<pre>
+webpack_bundle(<a href="#webpack_bundle-name">name</a>, <a href="#webpack_bundle-node_modules">node_modules</a>, <a href="#webpack_bundle-srcs">srcs</a>, <a href="#webpack_bundle-args">args</a>, <a href="#webpack_bundle-deps">deps</a>, <a href="#webpack_bundle-chdir">chdir</a>, <a href="#webpack_bundle-data">data</a>, <a href="#webpack_bundle-env">env</a>, <a href="#webpack_bundle-output_dir">output_dir</a>, <a href="#webpack_bundle-entry_point">entry_point</a>,
+               <a href="#webpack_bundle-entry_points">entry_points</a>, <a href="#webpack_bundle-webpack_config">webpack_config</a>, <a href="#webpack_bundle-configure_mode">configure_mode</a>, <a href="#webpack_bundle-configure_devtool">configure_devtool</a>,
+               <a href="#webpack_bundle-use_execroot_entry_point">use_execroot_entry_point</a>, <a href="#webpack_bundle-supports_workers">supports_workers</a>, <a href="#webpack_bundle-kwargs">kwargs</a>)
+</pre>
+[2025-09-18T20:02:20] tokens used: 1,807
+[2025-09-18T20:02:22] exec bash -lc "sed -n '200,380p' docs/rules.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:22] bash -lc "sed -n '200,380p' docs/rules.md" succeeded in 28ms:
+
+[2025-09-18T20:02:22] tokens used: 3,381
+[2025-09-18T20:02:24] exec bash -lc "sed -n '1,200p' MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:24] bash -lc "sed -n '1,200p' MODULE.bazel" succeeded in 29ms:
+"aspect-build/rules_webpack"
+
+module(
+    name = "aspect_rules_webpack",
+    version = "0.17.1",
+    compatibility_level = 1,
+)
+
+# Lower-bounds (minimum) versions for direct runtime dependencies
+bazel_dep(name = "aspect_bazel_lib", version = "2.7.7")
+bazel_dep(name = "aspect_rules_js", version = "2.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.5.0")
+
+####### Dev dependencies ########
+
+bazel_dep(name = "bazel_features", version = "0.1.0", dev_dependency = True)
+bazel_dep(name = "bazel_skylib_gazelle_plugin", version = "1.5.0", dev_dependency = True)
+bazel_dep(name = "buildifier_prebuilt", version = "6.4.0", dev_dependency = True)
+bazel_dep(name = "gazelle", version = "0.36.0", dev_dependency = True, repo_name = "bazel_gazelle")
+bazel_dep(name = "stardoc", version = "0.6.2", dev_dependency = True, repo_name = "io_bazel_stardoc")
+[2025-09-18T20:02:24] tokens used: 3,635
+
+[2025-09-18T20:02:26] thinking
+
+**Exploring module outputs**
+
+I'm thinking about how this is a module's own file, and there's a mention of generating an "output module" for the BCR example. The question might be pretty generic though. I wonder what rules, toolchains, or targets this Bazel module offers. It seems likely that those details are saved in a special file within the `.bcr/` directory, containing metadata for output modules. I’ll consider listing that directory to explore further.
+[2025-09-18T20:02:28] exec bash -lc 'ls -la .bcr && rg -n "output" -S .bcr -n || true' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:28] bash -lc 'ls -la .bcr && rg -n "output" -S .bcr -n || true' succeeded in 50ms:
+total 32
+drwxrwxr-x@  6 dan  staff  192 Apr 24 21:59 .
+drwxr-xr-x@ 30 dan  staff  960 Sep 18 13:06 ..
+-rw-rw-r--@  1 dan  staff  300 Apr 24 21:59 metadata.template.json
+-rw-rw-r--@  1 dan  staff  291 Apr 24 21:59 presubmit.yml
+-rw-rw-r--@  1 dan  staff  366 Apr 24 21:59 README.md
+-rw-rw-r--@  1 dan  staff  177 Apr 24 21:59 source.template.json
+[2025-09-18T20:02:28] tokens used: 4,185
+[2025-09-18T20:02:29] exec bash -lc "sed -n '1,200p' .bcr/README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:29] bash -lc "sed -n '1,200p' .bcr/README.md" succeeded in 31ms:
+# Bazel Central Registry
+
+When the ruleset is released, we want it to be published to the
+Bazel Central Registry automatically:
+<https://registry.bazel.build>
+
+This folder contains configuration files to automate the publish step.
+See <https://github.com/bazel-contrib/publish-to-bcr/blob/main/templates/README.md>
+for authoritative documentation about these files.
+[2025-09-18T20:02:29] tokens used: 4,467
+[2025-09-18T20:02:31] exec bash -lc 'ls -la webpack && rg -n "def _?webpack" webpack -n || true' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:31] bash -lc 'ls -la webpack && rg -n "def _?webpack" webpack -n || true' succeeded in 48ms:
+total 24
+drwxrwxr-x@  7 dan  staff   224 Apr 24 21:59 .
+drwxr-xr-x@ 30 dan  staff   960 Sep 18 13:06 ..
+-rw-rw-r--@  1 dan  staff   826 Apr 24 21:59 BUILD.bazel
+-rw-rw-r--@  1 dan  staff   942 Apr 24 21:59 defs.bzl
+-rw-rw-r--@  1 dan  staff  1781 Apr 24 21:59 dependencies.bzl
+drwxrwxr-x@ 10 dan  staff   320 Apr 24 21:59 private
+drwxrwxr-x@ 10 dan  staff   320 Apr 24 21:59 tests
+webpack/private/webpack_devserver.bzl:7:def webpack_devserver(
+webpack/private/webpack_bundle.bzl:245:def webpack_bundle(
+webpack/private/webpack_binary.bzl:6:def webpack_binary(
+webpack/private/webpack_create_configs.bzl:90:def webpack_create_configs(
+[2025-09-18T20:02:31] tokens used: 4,772
+[2025-09-18T20:02:33] exec bash -lc "sed -n '1,200p' webpack/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:33] bash -lc "sed -n '1,200p' webpack/defs.bzl" succeeded in 24ms:
+# Copyright 2017 The Bazel Authors. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Public API surface is re-exported here.
+
+Users should not load files under "/internal"
+"""
+
+load("//webpack/private:webpack_bundle.bzl", _webpack_bundle = "webpack_bundle")
+[2025-09-18T20:02:33] tokens used: 5,135
+[2025-09-18T20:02:35] exec bash -lc "sed -n '1,240p' webpack/dependencies.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:35] bash -lc "sed -n '1,240p' webpack/dependencies.bzl" succeeded in 30ms:
+"""Declare runtime dependencies
+
+These are needed for local dev, and users must install them as well.
+See https://docs.bazel.build/versions/main/skylark/deploying.html#dependencies
+"""
+
+load("//webpack/private:maybe.bzl", http_archive = "maybe_http_archive")
+
+# buildifier: disable=function-docstring
+def rules_webpack_dependencies():
+    http_archive(
+        name = "bazel_skylib",
+        sha256 = "cd55a062e763b9349921f0f5db8c3933288dc8ba4f76dd9416aac68acee3cb94",
+        urls = ["https://github.com/bazelbuild/bazel-skylib/releases/download/1.5.0/bazel-skylib-1.5.0.tar.gz"],
+    )
+
+    http_archive(
+        name = "aspect_bazel_lib",
+        sha256 = "6d758a8f646ecee7a3e294fbe4386daafbe0e5966723009c290d493f227c390b",
+        strip_prefix = "bazel-lib-2.7.7",
+[2025-09-18T20:02:35] tokens used: 5,546
+[2025-09-18T20:02:37] exec bash -lc 'ls -la webpack/private && rg -n "toolchain|register|repository_rule|use_toolchain|toolchains" webpack/private -n || true' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:37] bash -lc 'ls -la webpack/private && rg -n "toolchain|register|repository_rule|use_toolchain|toolchains" webpack/private -n || true' succeeded in 44ms:
+total 112
+drwxrwxr-x@ 10 dan  staff    320 Apr 24 21:59 .
+drwxrwxr-x@  7 dan  staff    224 Apr 24 21:59 ..
+-rw-rw-r--@  1 dan  staff   1034 Apr 24 21:59 BUILD.bazel
+-rw-rw-r--@  1 dan  staff    237 Apr 24 21:59 maybe.bzl
+-rw-rw-r--@  1 dan  staff   1208 Apr 24 21:59 webpack_binary.bzl
+-rw-rw-r--@  1 dan  staff  15802 Apr 24 21:59 webpack_bundle.bzl
+-rw-rw-r--@  1 dan  staff   4820 Apr 24 21:59 webpack_create_configs.bzl
+-rw-rw-r--@  1 dan  staff   5687 Apr 24 21:59 webpack_devserver.bzl
+-rwxrwxr-x@  1 dan  staff   7841 Apr 24 21:59 webpack_worker.js
+-rw-rw-r--@  1 dan  staff   1269 Apr 24 21:59 webpack.config.js.tmpl
+webpack/private/webpack_bundle.bzl:234:    toolchains = COPY_FILE_TO_BIN_TOOLCHAINS,
+webpack/private/webpack_bundle.bzl:241:    toolchains = lib.toolchains,
+[2025-09-18T20:02:37] tokens used: 6,344
+[2025-09-18T20:02:38] exec bash -lc "sed -n '1,200p' webpack/private/webpack_bundle.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:38] bash -lc "sed -n '1,200p' webpack/private/webpack_bundle.bzl" succeeded in 29ms:
+"""Webpack bundle producing rule definition."""
+
+load("@aspect_bazel_lib//lib:copy_file.bzl", "copy_file")
+load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "COPY_FILE_TO_BIN_TOOLCHAINS", "copy_files_to_bin_actions")
+load("@aspect_bazel_lib//lib:expand_make_vars.bzl", "expand_locations", "expand_variables")
+load("@aspect_rules_js//js:defs.bzl", "js_binary")
+load("@aspect_rules_js//js:libs.bzl", "js_lib_helpers")
+load("@aspect_rules_js//js:providers.bzl", "JsInfo", "js_info")
+load("@bazel_skylib//lib:paths.bzl", "paths")
+load(":webpack_binary.bzl", "webpack_binary")
+load(":webpack_create_configs.bzl", "webpack_create_configs")
+
+_attrs = {
+    "args": attr.string_list(
+        default = [],
+    ),
+    "srcs": attr.label_list(
+        # Don't constrain the filenames as sources could be json, svg, etc...
+        allow_files = True,
+    ),
+[2025-09-18T20:02:38] tokens used: 6,784
+[2025-09-18T20:02:40] exec bash -lc "sed -n '200,480p' webpack/private/webpack_bundle.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:40] bash -lc "sed -n '200,480p' webpack/private/webpack_bundle.bzl" succeeded in 29ms:
+    output_sources_depset = depset(output_sources)
+
+    runfiles = js_lib_helpers.gather_runfiles(
+        ctx = ctx,
+        sources = output_sources_depset,
+        data = ctx.attr.data,
+        # Since we're bundling, we don't propagate any transitive runfiles from dependencies
+        deps = [],
+    )
+
+    return [
+        js_info(
+            target = ctx.label,
+            sources = output_sources_depset,
+            types = depset(),  # webpack does not emit types directly
+            # Since we're bundling, don't propogate any transitive sources or declarations since sources
+            # are typically bundled into the output.
+            transitive_sources = output_sources_depset,
+            transitive_types = depset(),
+            npm_sources = npm_sources,
+[2025-09-18T20:02:40] tokens used: 8,921
+[2025-09-18T20:02:42] exec bash -lc "sed -n '1,240p' webpack/private/webpack_devserver.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:42] bash -lc "sed -n '1,240p' webpack/private/webpack_devserver.bzl" succeeded in 28ms:
+"""Webpack devserver rule definition."""
+
+load("@aspect_rules_js//js:defs.bzl", "js_run_devserver")
+load(":webpack_binary.bzl", "webpack_binary")
+load(":webpack_create_configs.bzl", "webpack_create_configs")
+
+def webpack_devserver(
+        name,
+        node_modules,
+        chdir = None,
+        env = {},
+        entry_point = None,
+        entry_points = {},
+        webpack_config = None,
+        configure_mode = True,
+        configure_devtool = True,
+        args = [],
+        data = [],
+        mode = "development",
+        **kwargs):
+[2025-09-18T20:02:42] tokens used: 11,077
+[2025-09-18T20:02:44] exec bash -lc "sed -n '1,240p' webpack/private/webpack_binary.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:44] bash -lc "sed -n '1,240p' webpack/private/webpack_binary.bzl" succeeded in 16ms:
+"""webpack_binary helper macro"""
+
+load("@aspect_bazel_lib//lib:directory_path.bzl", "directory_path")
+load("@aspect_rules_js//js:defs.bzl", "js_binary")
+
+def webpack_binary(
+        name,
+        node_modules,
+        additional_packages):
+    """Create a webpack binary target from linked node_modules in the user's workspace.
+
+    Requires that `webpack` and any additional packages specified are linked into the supplied node_modules tree.
+
+    Args:
+        name: Unique name for the binary target
+        node_modules: Label pointing to the linked node_modules tree where webpack is linked, e.g. `//:node_modules`.
+        additional_packages: list of additional packages required. For example ["webpack-cli", "webpack-dev-server"]
+    """
+
+    directory_path(
+[2025-09-18T20:02:44] tokens used: 12,658
+
+[2025-09-18T20:02:46] thinking
+
+**Exploring webpack configuration**
+
+I'm thinking about how `webpack_create_configs.bzl` is responsible for creating config files, possibly with toolchains, but it may not be essential. I notice that the public API can be found in `webpack/defs.bzl`, which exports `webpack_bundle` and `webpack_devserver`. There might also be top-level targets like toolchains or default labels in the root `BUILD.bazel`. It's important to check that file for complete understanding.
+[2025-09-18T20:02:48] exec bash -lc "sed -n '1,200p' BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:48] bash -lc "sed -n '1,200p' BUILD.bazel" succeeded in 29ms:
+load("@bazel_gazelle//:def.bzl", "gazelle", "gazelle_binary")
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+load("@buildifier_prebuilt//:rules.bzl", "buildifier")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+
+npm_link_all_packages(name = "node_modules")
+
+gazelle_binary(
+    name = "gazelle_bin",
+    languages = ["@bazel_skylib_gazelle_plugin//bzl"],
+)
+
+# gazelle:exclude @bazel/*
+
+gazelle(
+    name = "gazelle",
+    gazelle = "gazelle_bin",
+)
+
+buildifier(
+[2025-09-18T20:02:48] tokens used: 13,168
+
+[2025-09-18T20:02:55] thinking
+
+**Exploring Bazel Modules**
+
+I see the user is asking about the rules, toolchains, or targets available in a Bazel module. It looks like the output module generation involves a `MODULE.bazel` that includes an 'output' section combining the 'bazel_module' attribute features. I can specify 'repo_rules', 'toolchains', and 'targets' to display in the registry. I wonder if I should also look into macros or repo rules, especially searching for `repository_rule` definitions. That could provide more insight!
+[2025-09-18T20:02:59] exec bash -lc "rg -n \"repository_rule\\(|register_toolchains|toolchain\\(|exports_files\\(|"'^alias'"\\(|"'^package'"\\(|"'^exports_files|use_extension'"\\(|module\\(|bazel_module\\(\" -S" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_webpack-0.17.1
+[2025-09-18T20:02:59] bash -lc "rg -n \"repository_rule\\(|register_toolchains|toolchain\\(|exports_files\\(|"'^alias'"\\(|"'^package'"\\(|"'^exports_files|use_extension'"\\(|module\\(|bazel_module\\(\" -S" succeeded in 43ms:
+WORKSPACE:11:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+WORKSPACE:13:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+WORKSPACE:36:load("@io_bazel_rules_go//go:deps.bzl", "go_register_toolchains", "go_rules_dependencies")
+WORKSPACE:40:go_register_toolchains(version = "1.19.3")
+WORKSPACE:71:load("@buildifier_prebuilt//:defs.bzl", "buildifier_prebuilt_register_toolchains")
+WORKSPACE:73:buildifier_prebuilt_register_toolchains()
+MODULE.bazel:3:module(
+webpack/BUILD.bazel:4:exports_files(["defs.bzl"])
+webpack/private/BUILD.bazel:40:exports_files([
+e2e/loaders_jslib/WORKSPACE:15:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/loaders_jslib/WORKSPACE:17:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+e2e/smoke/MODULE.bazel:11:npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm", dev_dependency = True)
+e2e/smoke/WORKSPACE.bazel:21:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/smoke/WORKSPACE.bazel:23:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+e2e/worker/WORKSPACE:15:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/worker/WORKSPACE:17:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+e2e/loaders/WORKSPACE:15:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/loaders/WORKSPACE:17:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+[2025-09-18T20:02:59] tokens used: 26,026

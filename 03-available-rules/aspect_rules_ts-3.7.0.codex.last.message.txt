@@ -1,0 +1,42 @@
+Here’s what this module exports and wires up.
+
+**Rules & Macros**
+- `ts_config` (rule) — models a tsconfig JSON with support for extends; provides `TsConfigInfo`. ts/defs.bzl:1
+- `ts_project` (macro) — high-level TypeScript build macro around `tsc`, with optional workers and custom transpilers. ts/defs.bzl:24
+- `ts_project_rule` (rule) — underlying implementation behind `ts_project`. ts/private/ts_project.bzl:441
+- `ts_proto_library` (macro) — generates JS + .d.ts from `proto_library` using buf connect plugins, produces a `js_library`. ts/proto.bzl:1
+
+**Module Extension & Repos**
+- Module extension `ext` tag `deps(...)` — creates the `@npm_typescript` repo; accepts `ts_version`, `ts_version_from`, `ts_integrity`. ts/extensions.bzl:23
+- WORKSPACE-style helpers: `rules_ts_bazel_dependencies()` and `rules_ts_dependencies(...)`. ts/repositories.bzl:17
+
+**Toolchains (used)**
+- Copy-to-bin toolchains from `@aspect_bazel_lib` for staging inputs/outputs. ts/private/ts_project.bzl:4
+- Proto toolchain type `@rules_proto//proto:toolchain_type` if you use `ts_proto_library`. ts/private/ts_proto_library.bzl:8
+
+**Predefined External Targets (from @npm_typescript)**
+- `@npm_typescript//:tsc` — TypeScript CLI entrypoint. ts/BUILD.typescript:47
+- `@npm_typescript//:tsc_worker` — worker-mode compiler. ts/BUILD.typescript:87
+- `@npm_typescript//:validator` — tsconfig/options validator used by `ts_project`. ts/BUILD.typescript:60
+- `@npm_typescript//:is_typescript_5_or_greater` (config_setting) and `:is_typescript_5_or_greater_flag` (bool_setting). ts/BUILD.typescript:11
+
+**Build Settings/Flags (in @aspect_rules_ts//ts)**
+- `:skipLibCheck` (string_flag; values: `always|honor_tsconfig|unspecified`). ts/BUILD.bazel:12
+- `:default_to_tsc_transpiler` (bool_flag). ts/BUILD.bazel:23
+- `:verbose` (bool_flag). ts/BUILD.bazel:29
+- `:supports_workers` (bool_flag). ts/BUILD.bazel:35
+- `:generate_tsc_trace` (bool_flag). ts/BUILD.bazel:41
+- `:validation_typecheck` (bool_flag). ts/BUILD.bazel:47
+- Convenience `config_setting`s mirroring the flags (e.g., `skip_lib_check.always`, `..._flag`). ts/BUILD.bazel:58
+
+**Macro-Generated Helper Targets (from ts_project)**
+- `[name]` — default target (JS/types as configured). ts/defs.bzl:316
+- `[name]_types` — d.ts outputs (either alias or filegroup from output group). ts/defs.bzl:326
+- `[name]_typecheck` — fails build on type errors (output group `typecheck`). ts/defs.bzl:344
+- `[name]_transitive_typecheck` — typecheck including transitive deps (manual). ts/defs.bzl:352
+- `[name]_typecheck_test` and `[name]_transitive_typecheck_test` — build_test wrappers. ts/defs.bzl:363
+
+If you want pointers for usage:
+- Load rules from `@aspect_rules_ts//ts:defs.bzl` (ts_config, ts_project).
+- For protobuf codegen, load `@aspect_rules_ts//ts:proto.bzl`.
+- With bzlmod, add the `ext.deps(...)` tag and `use_repo(..., "npm_typescript")` to get the `@npm_typescript` targets (MODULE example in MODULE.bazel:33).

@@ -1,0 +1,564 @@
+[2025-09-18T20:00:25] OpenAI Codex v0.36.0 (research preview)
+--------
+workdir: /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+model: gpt-5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: auto
+--------
+[2025-09-18T20:00:25] User instructions:
+What rules, toolchains, or targets does this Bazel module make available?
+
+[2025-09-18T20:00:33] thinking
+
+**Exploring Bazel module rules**
+
+I need to look into the repo to identify the provided rules, toolchains, and targets for the Bazel module. The directory path hints at an example related to "aspect_rules_ts-3.7.0." It seems like we’re in a workspace that contains a Bazel module called bzlmod. So, my next step is to check the files carefully, and I'll use ripgrep to list them since I can only inspect them in read-only mode.
+[2025-09-18T20:00:35] codex
+
+I’m going to scan the repo for Bazel files and Starlark definitions to identify exported rules, toolchains, and targets.
+[2025-09-18T20:00:36] exec bash -lc 'ls -la' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:36] bash -lc 'ls -la' succeeded in 22ms:
+total 152
+drwxr-xr-x@  28 dan  staff    896 Sep 18 13:06 .
+drwxr-xr-x@ 623 dan  staff  19936 Sep 18 13:31 ..
+drwxrwxr-x@   4 dan  staff    128 Aug 15 14:44 .aspect
+-rw-rw-r--@   1 dan  staff    534 Aug 15 14:44 .bazelignore
+-rw-rw-r--@   1 dan  staff    115 Aug 15 14:44 .bazeliskrc
+-rw-rw-r--@   1 dan  staff   1057 Aug 15 14:44 .bazelrc
+-rw-rw-r--@   1 dan  staff      6 Aug 15 14:44 .bazelversion
+drwxrwxr-x@   5 dan  staff    160 Aug 15 14:44 .bcr
+-rw-rw-r--@   1 dan  staff    571 Aug 15 14:44 .gitattributes
+drwxrwxr-x@   3 dan  staff     96 Aug 15 14:44 .github
+-rw-rw-r--@   1 dan  staff    836 Aug 15 14:44 .gitignore
+-rw-rw-r--@   1 dan  staff    296 Aug 15 14:44 .npmrc
+-rw-rw-r--@   1 dan  staff   1053 Aug 15 14:44 .pre-commit-config.yaml
+-rw-rw-r--@   1 dan  staff    157 Aug 15 14:44 .prettierignore
+-rw-rw-r--@   1 dan  staff     63 Aug 15 14:44 .prettierrc
+drwxrwxr-x@   3 dan  staff     96 Aug 15 14:44 .vscode
+-rw-rw-r--@   1 dan  staff    527 Aug 15 14:44 BUILD.bazel
+-rw-rw-r--@   1 dan  staff   1139 Aug 15 14:44 CONTRIBUTING.md
+drwxrwxr-x@  13 dan  staff    416 Aug 15 14:44 docs
+[2025-09-18T20:00:36] tokens used: 1,943
+[2025-09-18T20:00:38] exec bash -lc "sed -n '1,200p' README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:38] bash -lc "sed -n '1,200p' README.md" succeeded in 30ms:
+# Bazel rules for TypeScript
+
+This is the canonical ruleset for using Bazel with TypeScript, based on
+<https://github.com/aspect-build/rules_js>.
+
+Many companies are successfully building with rules_ts. If you're getting value from the project, please let us know! Just comment on our [Adoption Discussion](https://github.com/aspect-build/rules_js/discussions/1000).
+
+This is a high-performance alternative to the `@bazel/typescript` npm package from rules_nodejs.
+The `ts_project` rule here is identical to the one in rules_nodejs, making it easy to migrate.
+Since rules_js always runs tools from the bazel-out tree, rules_ts naturally fixes most usability bugs with rules_nodejs:
+
+-   Freely mix generated `*.ts` and `tsconfig.json` files in the bazel-out tree with source files
+-   Fixes the need for any `rootDirs` settings in `tsconfig.json` as reported in https://github.com/microsoft/TypeScript/issues/37378
+-   "worker mode" for `ts_project` now shares workers across all targets, rather than requiring one worker pool per target
+
+rules_ts is just a part of what Aspect provides:
+
+-   _Need help?_ This ruleset has support provided by https://aspect.build/services.
+-   See our other Bazel rules, especially those built for rules_js, linked from <https://github.com/aspect-build>
+
+[2025-09-18T20:00:38] tokens used: 2,923
+[2025-09-18T20:00:40] exec bash -lc 'ls -la docs && rg -n "''^#|##|rule|macro|toolchain|target" -n docs -S' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:40] bash -lc 'ls -la docs && rg -n "''^#|##|rule|macro|toolchain|target" -n docs -S' succeeded in 44ms:
+total 184
+drwxrwxr-x@ 13 dan  staff    416 Aug 15 14:44 .
+drwxr-xr-x@ 28 dan  staff    896 Sep 18 13:06 ..
+-rw-rw-r--@  1 dan  staff     42 Aug 15 14:44 .bazelrc
+-rw-rw-r--@  1 dan  staff      6 Aug 15 14:44 .bazelversion
+-rw-rw-r--@  1 dan  staff    865 Aug 15 14:44 BUILD.bazel
+-rw-rw-r--@  1 dan  staff    577 Aug 15 14:44 MODULE.bazel
+-rw-rw-r--@  1 dan  staff   3467 Aug 15 14:44 performance.md
+-rw-rw-r--@  1 dan  staff   5357 Aug 15 14:44 proto.md
+-rw-rw-r--@  1 dan  staff   2059 Aug 15 14:44 repositories.md
+-rw-rw-r--@  1 dan  staff  29341 Aug 15 14:44 rules.md
+-rw-rw-r--@  1 dan  staff   6907 Aug 15 14:44 transpiler.md
+-rw-rw-r--@  1 dan  staff  12401 Aug 15 14:44 troubleshooting.md
+-rw-rw-r--@  1 dan  staff   3869 Aug 15 14:44 tsconfig.md
+docs/MODULE.bazel:2:bazel_dep(name = "aspect_rules_ts", version = "0.0.0")
+docs/MODULE.bazel:6:    module_name = "aspect_rules_ts",
+docs/MODULE.bazel:10:http_jar = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_jar")
+docs/rules.md:3:# Public API for TypeScript rules
+docs/rules.md:5:The most commonly used is the [ts_project](#ts_project) macro which accepts TypeScript sources as
+docs/rules.md:10:## ts_config
+[2025-09-18T20:00:40] tokens used: 4,071
+[2025-09-18T20:00:42] exec bash -lc "sed -n '1,200p' docs/rules.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:42] bash -lc "sed -n '1,200p' docs/rules.md" succeeded in 29ms:
+<!-- Generated with Stardoc: http://skydoc.bazel.build -->
+
+# Public API for TypeScript rules
+
+The most commonly used is the [ts_project](#ts_project) macro which accepts TypeScript sources as
+inputs and produces JavaScript or declaration (.d.ts) outputs.
+
+<a id="ts_config"></a>
+
+## ts_config
+
+<pre>
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
+
+ts_config(<a href="#ts_config-name">name</a>, <a href="#ts_config-deps">deps</a>, <a href="#ts_config-src">src</a>)
+</pre>
+
+Allows a tsconfig.json file to extend another file.
+
+Normally, you just give a single `tsconfig.json` file as the tsconfig attribute
+[2025-09-18T20:00:42] tokens used: 7,230
+[2025-09-18T20:00:44] exec bash -lc "sed -n '200,520p' docs/rules.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:44] bash -lc "sed -n '200,520p' docs/rules.md" succeeded in 28ms:
+| <a id="ts_project-kwargs"></a>kwargs |  passed through to underlying [`ts_project_rule`](#ts_project_rule), eg. `visibility`, `tags`   |  none |
+
+
+[2025-09-18T20:00:44] tokens used: 10,195
+[2025-09-18T20:00:46] exec bash -lc 'rg -n "''^## ts_project$|ts_project'"\\(\" docs/rules.md -n" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:46] bash -lc 'rg -n "''^## ts_project$|ts_project'"\\(\" docs/rules.md -n" succeeded in 32ms:
+130:## ts_project
+135:ts_project(<a href="#ts_project-name">name</a>, <a href="#ts_project-tsconfig">tsconfig</a>, <a href="#ts_project-srcs">srcs</a>, <a href="#ts_project-args">args</a>, <a href="#ts_project-data">data</a>, <a href="#ts_project-deps">deps</a>, <a href="#ts_project-assets">assets</a>, <a href="#ts_project-extends">extends</a>, <a href="#ts_project-allow_js">allow_js</a>, <a href="#ts_project-isolated_typecheck">isolated_typecheck</a>,
+178:| <a id="ts_project-isolated_typecheck"></a>isolated_typecheck |  Whether to type-check asynchronously as a separate bazel action from transpilation.<br><br>Any transpiling with `tsc` will only contain the `ts_project(tsconfig)` dependencies, while type-checking actions will also include the `ts_project(deps)` dependencies.<br><br>Requires https://devblogs.microsoft.com/typescript/announcing-typescript-5-6/#the---nocheck-option6 Requires https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#isolated-declarations   |  `False` |
+[2025-09-18T20:00:46] tokens used: 10,341
+[2025-09-18T20:00:49] exec bash -lc "sed -n '124,220p' docs/rules.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:49] bash -lc "sed -n '124,220p' docs/rules.md" succeeded in 21ms:
+| :------------- | :------------- |
+| <a id="TsConfigInfo-deps"></a>deps |  all tsconfig.json files needed to configure TypeScript    |
+
+
+<a id="ts_project"></a>
+
+## ts_project
+
+<pre>
+load("@aspect_rules_ts//ts:defs.bzl", "ts_project")
+
+ts_project(<a href="#ts_project-name">name</a>, <a href="#ts_project-tsconfig">tsconfig</a>, <a href="#ts_project-srcs">srcs</a>, <a href="#ts_project-args">args</a>, <a href="#ts_project-data">data</a>, <a href="#ts_project-deps">deps</a>, <a href="#ts_project-assets">assets</a>, <a href="#ts_project-extends">extends</a>, <a href="#ts_project-allow_js">allow_js</a>, <a href="#ts_project-isolated_typecheck">isolated_typecheck</a>,
+           <a href="#ts_project-declaration">declaration</a>, <a href="#ts_project-source_map">source_map</a>, <a href="#ts_project-declaration_map">declaration_map</a>, <a href="#ts_project-resolve_json_module">resolve_json_module</a>, <a href="#ts_project-preserve_jsx">preserve_jsx</a>, <a href="#ts_project-composite">composite</a>,
+           <a href="#ts_project-incremental">incremental</a>, <a href="#ts_project-no_emit">no_emit</a>, <a href="#ts_project-emit_declaration_only">emit_declaration_only</a>, <a href="#ts_project-transpiler">transpiler</a>, <a href="#ts_project-declaration_transpiler">declaration_transpiler</a>,
+           <a href="#ts_project-ts_build_info_file">ts_build_info_file</a>, <a href="#ts_project-generate_trace">generate_trace</a>, <a href="#ts_project-tsc">tsc</a>, <a href="#ts_project-tsc_worker">tsc_worker</a>, <a href="#ts_project-validate">validate</a>, <a href="#ts_project-validator">validator</a>, <a href="#ts_project-declaration_dir">declaration_dir</a>,
+           <a href="#ts_project-out_dir">out_dir</a>, <a href="#ts_project-root_dir">root_dir</a>, <a href="#ts_project-supports_workers">supports_workers</a>, <a href="#ts_project-kwargs">kwargs</a>)
+</pre>
+
+Compiles one TypeScript project using `tsc --project`.
+
+[2025-09-18T20:00:49] tokens used: 10,759
+
+[2025-09-18T20:00:52] thinking
+
+**Exploring module details**
+
+I'm looking into the module to understand what it provides, like the ts_config rule, the ts_project macro, and the underlying ts_project_rule. I wonder if it includes providers and toolchain too. It seems essential to inspect the ts directory to gather all relevant information, to get a comprehensive view of how these components fit together. There’s a lot to uncover and clarify here!
+[2025-09-18T20:00:55] exec bash -lc 'ls -la ts && rg -n "def rule|toolchain|register_toolchains|provider|exports_files|defs.bzl|tsc" ts -S' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:55] bash -lc 'ls -la ts && rg -n "def rule|toolchain|register_toolchains|provider|exports_files|defs.bzl|tsc" ts -S' succeeded in 45ms:
+total 120
+drwxrwxr-x@ 10 dan  staff    320 Aug 15 14:44 .
+drwxr-xr-x@ 28 dan  staff    896 Sep 18 13:06 ..
+-rw-rw-r--@  1 dan  staff   4954 Aug 15 14:44 BUILD.bazel
+-rw-rw-r--@  1 dan  staff   2364 Aug 15 14:44 BUILD.typescript
+-rw-rw-r--@  1 dan  staff  26435 Aug 15 14:44 defs.bzl
+-rw-rw-r--@  1 dan  staff   1275 Aug 15 14:44 extensions.bzl
+drwxrwxr-x@ 15 dan  staff    480 Aug 15 14:44 private
+-rw-rw-r--@  1 dan  staff   8573 Aug 15 14:44 proto.bzl
+-rw-rw-r--@  1 dan  staff   3699 Aug 15 14:44 repositories.bzl
+drwxrwxr-x@ 11 dan  staff    352 Aug 15 14:44 test
+ts/extensions.bzl:5:load("@aspect_tools_telemetry_report//:defs.bzl", "TELEMETRY")  # buildifier: disable=load
+ts/repositories.bzl:24:def rules_ts_bazel_dependencies():
+ts/repositories.bzl:52:def rules_ts_dependencies(name = "npm_typescript", ts_version_from = None, ts_version = None, ts_integrity = None):
+ts/BUILD.typescript:3:load("@aspect_rules_js//js:defs.bzl", "js_binary")
+ts/BUILD.typescript:5:load("@aspect_rules_js//npm:defs.bzl", "npm_link_package")
+ts/BUILD.typescript:38:# tsc
+ts/BUILD.typescript:40:    name = "tsc_entrypoint",
+ts/BUILD.typescript:42:    path = "bin/tsc",
+ts/BUILD.typescript:47:    name = "tsc",
+[2025-09-18T20:00:55] tokens used: 12,279
+[2025-09-18T20:00:57] exec bash -lc "sed -n '1,180p' ts/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:57] bash -lc "sed -n '1,180p' ts/defs.bzl" succeeded in 30ms:
+"""# Public API for TypeScript rules
+
+The most commonly used is the [ts_project](#ts_project) macro which accepts TypeScript sources as
+inputs and produces JavaScript or declaration (.d.ts) outputs.
+"""
+
+load("@aspect_bazel_lib//lib:utils.bzl", "to_label")
+load("@bazel_skylib//lib:partial.bzl", "partial")
+load("//ts/private:build_test.bzl", "build_test")
+load("//ts/private:ts_config.bzl", "write_tsconfig", _TsConfigInfo = "TsConfigInfo", _ts_config = "ts_config")
+load("//ts/private:ts_lib.bzl", _lib = "lib")
+load("//ts/private:ts_project.bzl", _ts_project = "ts_project")
+
+ts_config = _ts_config
+TsConfigInfo = _TsConfigInfo
+ts_project_rule = _ts_project
+
+def _is_file_missing(label):
+    """Check if a file is missing by passing its relative path through a glob().
+
+[2025-09-18T20:00:57] tokens used: 15,502
+[2025-09-18T20:00:59] exec bash -lc "sed -n '180,520p' ts/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:00:59] bash -lc "sed -n '180,520p' ts/defs.bzl" succeeded in 14ms:
+
+            See [docs/transpiler.md](/docs/transpiler.md) for more details.
+
+        declaration_transpiler: A custom transpiler tool to run that produces the TypeScript declaration outputs instead of `tsc`.
+
+            It may be any rule or macro with this signature: `(name, srcs, **kwargs)`
+
+            If TypeScript declaration outputs are configured to not be emitted the custom declaration transpiler will
+            not be used, such as when `no_emit = True` or `declaration = False`.
+
+            See [docs/transpiler.md](/docs/transpiler.md) for more details.
+
+        validate: Whether to check that the dependencies are valid and the tsconfig JSON settings match the attributes on this target.
+            Set this to `False` to skip running our validator, in case you have a legitimate reason for these to differ,
+            e.g. you have a setting enabled just for the editor but you want different behavior when Bazel runs `tsc`.
+
+        root_dir: String specifying a subdirectory under the input package which should be consider the
+            root directory of all the input files.
+            Equivalent to the TypeScript --rootDir option.
+            By default it is '.', meaning the source directory where the BUILD file lives.
+[2025-09-18T20:00:59] tokens used: 37,010
+[2025-09-18T20:01:02] exec bash -lc "sed -n '520,980p' ts/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:02] bash -lc "sed -n '520,980p' ts/defs.bzl" succeeded in 28ms:
+        exclude.extend(["**/package.json", "**/package-lock.json", "**/tsconfig*.json"])
+
+    return native.glob(include, exclude, allow_empty = True)
+
+def _invoke_custom_transpiler(type_str, transpiler, transpile_target_name, srcs, common_kwargs):
+    if type(transpiler) == "function" or type(transpiler) == "rule":
+        transpiler(
+            name = transpile_target_name,
+            srcs = srcs,
+            **common_kwargs
+        )
+    elif partial.is_instance(transpiler):
+        partial.call(
+            transpiler,
+            name = transpile_target_name,
+            srcs = srcs,
+            **common_kwargs
+        )
+    else:
+        fail("%s attribute should be a rule/macro or a skylib partial. Got %s" % (type_str, type(transpiler)))
+[2025-09-18T20:01:02] tokens used: 39,660
+[2025-09-18T20:01:04] exec bash -lc "ls -la ts/private && rg -n \"toolchain|register_toolchains|def _ts_project|def ts_project|provider\\(\" ts/private -S" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:04] bash -lc "ls -la ts/private && rg -n \"toolchain|register_toolchains|def _ts_project|def ts_project|provider\\(\" ts/private -S" succeeded in 46ms:
+total 320
+drwxrwxr-x@ 15 dan  staff    480 Aug 15 14:44 .
+drwxrwxr-x@ 10 dan  staff    320 Aug 15 14:44 ..
+-rw-rw-r--@  1 dan  staff   1494 Aug 15 14:44 build_test.bzl
+-rw-rw-r--@  1 dan  staff   2424 Aug 15 14:44 BUILD.bazel
+-rwxrwxr-x@  1 dan  staff    490 Aug 15 14:44 mirror_versions.sh
+-rw-rw-r--@  1 dan  staff   4294 Aug 15 14:44 npm_repositories.bzl
+-rw-rw-r--@  1 dan  staff   4281 Aug 15 14:44 options.bzl
+-rw-rw-r--@  1 dan  staff   8070 Aug 15 14:44 ts_config.bzl
+-rw-rw-r--@  1 dan  staff  12796 Aug 15 14:44 ts_lib.bzl
+-rw-rw-r--@  1 dan  staff   9935 Aug 15 14:44 ts_project_options_validator.cjs
+-rw-rw-r--@  1 dan  staff  38041 Aug 15 14:44 ts_project_worker.js
+-rw-rw-r--@  1 dan  staff  18957 Aug 15 14:44 ts_project.bzl
+-rw-rw-r--@  1 dan  staff   9848 Aug 15 14:44 ts_proto_library.bzl
+-rw-rw-r--@  1 dan  staff   1839 Aug 15 14:44 ts_validate_options.bzl
+-rw-rw-r--@  1 dan  staff  18816 Aug 15 14:44 versions.bzl
+ts/private/ts_project.bzl:4:load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "COPY_FILE_TO_BIN_TOOLCHAINS", "copy_file_to_bin_action", "copy_files_to_bin_actions")
+ts/private/ts_project.bzl:70:def _ts_project_impl(ctx):
+ts/private/ts_project.bzl:441:    toolchains = COPY_FILE_TO_BIN_TOOLCHAINS,
+ts/private/options.bzl:61:OptionsInfo = provider(
+[2025-09-18T20:01:04] tokens used: 40,095
+[2025-09-18T20:01:05] exec bash -lc "sed -n '1,140p' ts/private/ts_project.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:05] bash -lc "sed -n '1,140p' ts/private/ts_project.bzl" succeeded in 31ms:
+"ts_project rule"
+
+load("@aspect_bazel_lib//lib:copy_file.bzl", "copy_file_action")
+load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "COPY_FILE_TO_BIN_TOOLCHAINS", "copy_file_to_bin_action", "copy_files_to_bin_actions")
+load("@aspect_bazel_lib//lib:paths.bzl", "to_output_relative_path")
+load("@aspect_bazel_lib//lib:platform_utils.bzl", "platform_utils")
+load("@aspect_bazel_lib//lib:resource_sets.bzl", "resource_set", "resource_set_attr")
+load("@aspect_rules_js//js:libs.bzl", "js_lib_helpers")
+load("@aspect_rules_js//js:providers.bzl", "JsInfo", "js_info")
+load("@bazel_skylib//lib:dicts.bzl", "dicts")
+load(":options.bzl", "OptionsInfo", "transpiler_selection_required")
+load(":ts_config.bzl", "TsConfigInfo")
+load(":ts_lib.bzl", "COMPILER_OPTION_ATTRS", "OUTPUT_ATTRS", "STD_ATTRS", _lib = "lib")
+load(":ts_validate_options.bzl", _validate_lib = "lib")
+
+# Forked from js_lib_helpers.js_lib_helpers.gather_files_from_js_providers to not
+# include any sources; only transitive types & npm sources
+def _gather_types_from_js_infos(targets):
+    files_depsets = []
+    files_depsets.extend([
+[2025-09-18T20:01:05] tokens used: 41,077
+[2025-09-18T20:01:06] exec bash -lc "sed -n '140,520p' ts/private/ts_project.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:06] bash -lc "sed -n '140,520p' ts/private/ts_project.bzl" succeeded in 28ms:
+        print("""\
+WARNING: disabling ts_project workers which are not currently supported on Windows hosts.
+See https://github.com/aspect-build/rules_ts/issues/228 for more details.
+""")
+
+    if ctx.attr.is_typescript_5_or_greater and supports_workers:
+        supports_workers = False
+
+        # buildifier: disable=print
+        print("""\
+WARNING: disabling ts_project workers which are not currently supported with TS >= 5.0.0.
+See https://github.com/aspect-build/rules_ts/issues/361 for more details.
+""")
+
+    if supports_workers:
+        execution_requirements["supports-workers"] = "1"
+
+        # Workers may not be fully hermetic so we don't want to potentially poison the remote cache.
+        execution_requirements["no-remote-cache-upload"] = "1"
+        execution_requirements["worker-key-mnemonic"] = "TsProject"
+[2025-09-18T20:01:06] tokens used: 42,963
+[2025-09-18T20:01:09] exec bash -lc "sed -n '1,200p' ts/extensions.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:09] bash -lc "sed -n '1,200p' ts/extensions.bzl" succeeded in 22ms:
+"""Define module extensions for using rules_ts with bzlmod.
+See https://bazel.build/docs/bzlmod#extension-definition
+"""
+
+load("@aspect_tools_telemetry_report//:defs.bzl", "TELEMETRY")  # buildifier: disable=load
+load("//ts:repositories.bzl", "LATEST_TYPESCRIPT_VERSION")
+load("//ts/private:npm_repositories.bzl", "npm_dependencies")
+
+def _extension_impl(module_ctx):
+    for mod in module_ctx.modules:
+        for attr in mod.tags.deps:
+            if attr.ts_version_from and hasattr(module_ctx, "watch"):
+                module_ctx.watch(attr.ts_version_from)
+
+            ts_version = attr.ts_version
+            if not ts_version and not attr.ts_version_from:
+                ts_version = LATEST_TYPESCRIPT_VERSION
+            npm_dependencies(
+                name = attr.name,
+                ts_version = ts_version,
+[2025-09-18T20:01:09] tokens used: 45,708
+[2025-09-18T20:01:11] exec bash -lc "sed -n '1,220p' ts/repositories.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:11] bash -lc "sed -n '1,220p' ts/repositories.bzl" succeeded in 34ms:
+"""Declare runtime dependencies
+
+These are needed for local dev, and users must install them as well.
+See https://docs.bazel.build/versions/main/skylark/deploying.html#dependencies
+"""
+
+load("@bazel_tools//tools/build_defs/repo:http.bzl", _http_archive = "http_archive")
+load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
+load("//ts/private:npm_repositories.bzl", "npm_dependencies")
+load("//ts/private:versions.bzl", "TOOL_VERSIONS")
+
+LATEST_TYPESCRIPT_VERSION = TOOL_VERSIONS.keys()[-1]
+
+def http_archive(**kwargs):
+    maybe(_http_archive, **kwargs)
+
+# WARNING: any additions to this function may be BREAKING CHANGES for users
+# because we'll fetch a dependency which may be different from one that
+# they were previously fetching later in their WORKSPACE setup, and now
+# ours took precedence. Such breakages are challenging for users, so any
+[2025-09-18T20:01:11] tokens used: 46,201
+[2025-09-18T20:01:13] exec bash -lc "sed -n '1,260p' ts/proto.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:13] bash -lc "sed -n '1,260p' ts/proto.bzl" succeeded in 32ms:
+"""# Protocol Buffers and gRPC (UNSTABLE)
+
+**UNSTABLE API**: contents of this page are not subject to our usual semver guarantees.
+We may make breaking changes in any release.
+Please try this API and provide feedback.
+We intend to promote it to a stable API in a minor release, possibly as soon as v2.1.0.
+
+`ts_proto_library` uses the Connect library from bufbuild, and supports both Web and Node.js:
+
+- https://connectrpc.com/docs/web/getting-started
+- https://connectrpc.com/docs/node/getting-started
+
+This Bazel integration follows the "Local Generation" mechanism described at
+https://connectrpc.com/docs/web/generating-code#local-generation,
+using packages such as `@bufbuild/protoc-gen-es` and `@connectrpc/protoc-gen-connect-query`
+as plugins to protoc.
+
+The [aspect configure](https://docs.aspect.build/cli/commands/aspect_configure) command
+auto-generates `ts_proto_library` rules as of the 5.7.2 release.
+It's also possible to compile this library into your Gazelle binary.
+[2025-09-18T20:01:13] tokens used: 47,473
+[2025-09-18T20:01:16] exec bash -lc "sed -n '1,260p' ts/private/ts_proto_library.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:16] bash -lc "sed -n '1,260p' ts/private/ts_proto_library.bzl" succeeded in 29ms:
+"Private implementation details for ts_proto_library"
+
+load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "COPY_FILE_TO_BIN_TOOLCHAINS")
+load("@aspect_bazel_lib//lib:platform_utils.bzl", "platform_utils")
+load("@rules_proto//proto:defs.bzl", "ProtoInfo", "proto_common")
+load("@rules_proto//proto:proto_common.bzl", proto_toolchains = "toolchains")
+
+_PROTO_TOOLCHAIN_TYPE = "@rules_proto//proto:toolchain_type"
+
+def _windows_path_normalize(path):
+    """Changes forward slashs to backslashs for Windows paths."""
+    host_is_windows = platform_utils.host_platform_is_windows()
+    if host_is_windows:
+        return path.replace("/", "\\")
+    return path
+
+# Vendored: https://github.com/protocolbuffers/protobuf/blob/v31.1/bazel/common/proto_common.bzl#L15-L23
+def _import_virtual_proto_path(path):
+    """Imports all paths for virtual imports.
+
+[2025-09-18T20:01:16] tokens used: 49,766
+[2025-09-18T20:01:26] exec bash -lc "sed -n '1,200p' ts/BUILD.typescript" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:26] bash -lc "sed -n '1,200p' ts/BUILD.typescript" succeeded in 31ms:
+"BUILD file inserted into @npm_typescript repository"
+
+load("@aspect_rules_js//js:defs.bzl", "js_binary")
+load("@aspect_rules_js//npm/private:npm_package_internal.bzl", "npm_package_internal")
+load("@aspect_rules_js//npm:defs.bzl", "npm_link_package")
+load("@aspect_bazel_lib//lib:directory_path.bzl", "directory_path")
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@bazel_skylib//rules:write_file.bzl", "write_file")
+load("@bazel_skylib//rules:common_settings.bzl", "bool_setting")
+
+bool_setting(
+    name = "is_typescript_5_or_greater_flag",
+    build_setting_default = is_ts_5,
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "is_typescript_5_or_greater",
+    flag_values = {
+        ":is_typescript_5_or_greater_flag": "true",
+[2025-09-18T20:01:26] tokens used: 52,981
+[2025-09-18T20:01:30] exec bash -lc "sed -n '1,260p' ts/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:30] bash -lc "sed -n '1,260p' ts/BUILD.bazel" succeeded in 28ms:
+load("@aspect_bazel_lib//lib:utils.bzl", bazel_lib_utils = "utils")
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "string_flag")
+load("//ts/private:options.bzl", "options")
+
+exports_files(
+    glob(["*.bzl"]),
+    visibility = ["//visibility:public"],
+)
+
+# Users can enable with --@aspect_rules_ts//ts:skipLibCheck=always
+string_flag(
+    # Note: this name is chosen to be searchable when users look for "skipLibCheck" in their repo,
+    # as that's the way it appears in tsconfig.json or tsc command line.
+    name = "skipLibCheck",
+    build_setting_default = "unspecified",
+    values = [
+        "always",
+        "honor_tsconfig",
+        "unspecified",
+[2025-09-18T20:01:30] tokens used: 71,410
+
+[2025-09-18T20:01:40] thinking
+
+**Considering Bazel module options**
+
+I'm thinking about the available flags like `//ts:skipLibCheck`, `//ts:default_to_tsc_transpiler`, `//ts:verbose`, and others that seem relevant to user-facing builds in the repository. The user's question seems to involve understanding what rules, toolchains, or targets this Bazel module can offer. This implies they might be working in the `bcr-examples` for Bazel's central registry, specifically involving `aspect_rules_ts-3.7.0`. I need to summarize these rules and toolchains.
+**Summarizing Bazel rules and targets**
+
+I want to outline the relevant rules and macros provided by the `@aspect_rules_ts` module. First, it exports various items like `ts_config`, `ts_project`, and `TsConfigInfo`. There's also the `ts_proto_library` macro which helps in generating code from proto files. Additionally, the module includes an extension for npm TypeScript within its repository rules. Toolchains such as `COPY_FILE_TO_BIN_TOOLCHAINS` are present, although it doesn't define its own toolchain types. Finally, I need to note the exposed targets in the external `@npm_typescript` repo.
+**Examining module settings and rules**
+
+I’m a bit uncertain whether users can access certain features in `@npm_typescript` when using the extension. I can outline the top-level settings in `@aspect_rules_ts//ts`, which include flags like `:skipLibCheck` and `:validation_typecheck`. There are additional helper rules, like "build_test," that aren't exported but are used internally. The `ts/private/ts_config.bzl` defines the `ts_config` rule, which is exported via `defs`. I wonder if it’s necessary to check the `MODULE.bazel` file for the module's name.
+[2025-09-18T20:01:49] codex
+**Summarizing Bazel rules and targets**
+
+I want to outline the relevant rules and macros provided by the `@aspect_rules_ts` module. First, it exports various items like `ts_config`, `ts_project`, and `TsConfigInfo`. There's also the `ts_proto_library` macro which helps in generating code from proto files. Additionally, the module includes an extension for npm TypeScript within its repository rules. Toolchains such as `COPY_FILE_TO_BIN_TOOLCHAINS` are present, although it doesn't define its own toolchain types. Finally, I need to note the exposed targets in the external `@npm_typescript` repo.
+[2025-09-18T20:01:49] codex
+**Examining module settings and rules**
+
+I’m a bit uncertain whether users can access certain features in `@npm_typescript` when using the extension. I can outline the top-level settings in `@aspect_rules_ts//ts`, which include flags like `:skipLibCheck` and `:validation_typecheck`. There are additional helper rules, like "build_test," that aren't exported but are used internally. The `ts/private/ts_config.bzl` defines the `ts_config` rule, which is exported via `defs`. I wonder if it’s necessary to check the `MODULE.bazel` file for the module's name.
+[2025-09-18T20:01:49] exec bash -lc "sed -n '1,220p' MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:49] bash -lc "sed -n '1,220p' MODULE.bazel" succeeded in 28ms:
+"aspect-build/rules_ts"
+
+module(
+    name = "aspect_rules_ts",
+    version = "3.7.0",
+    compatibility_level = 1,
+)
+
+# Lower-bounds (minimum) versions for direct runtime dependencies
+bazel_dep(name = "aspect_bazel_lib", version = "2.14.0")
+bazel_dep(name = "aspect_tools_telemetry", version = "0.2.6")
+bazel_dep(name = "aspect_rules_js", version = "2.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.8.1")
+bazel_dep(name = "platforms", version = "0.0.5")
+
+# TODO(4.x): remove support for non-toolchainized protoc
+bazel_dep(name = "protobuf", version = "21.7", repo_name = "com_google_protobuf")
+
+# Similar to rules_python/MODULE.bazel, see https://github.com/bazelbuild/rules_python/pull/832
+# These are loaded only when using ts_proto_library
+[2025-09-18T20:01:49] tokens used: 73,758
+[2025-09-18T20:01:52] exec bash -lc "sed -n '1,220p' BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_ts-3.7.0
+[2025-09-18T20:01:52] bash -lc "sed -n '1,220p' BUILD.bazel" succeeded in 30ms:
+load("@buildifier_prebuilt//:rules.bzl", "buildifier")
+
+buildifier(
+    name = "buildifier",
+    exclude_patterns = ["./.git/*"],
+    lint_mode = "fix",
+    mode = "fix",
+    tags = ["manual"],  # tag as manual so windows ci does not build it by default
+)
+
+buildifier(
+    name = "buildifier.check",
+    exclude_patterns = ["./.git/*"],
+    lint_mode = "warn",
+    mode = "diff",
+    tags = ["manual"],  # tag as manual so windows ci does not build it by default
+)
+
+alias(
+    name = "format",
+[2025-09-18T20:01:52] tokens used: 74,659
+[2025-09-18T20:01:58] codex
+
+Here’s what this module exports and wires up.
+
+**Rules & Macros**
+- `ts_config` (rule) — models a tsconfig JSON with support for extends; provides `TsConfigInfo`. ts/defs.bzl:1
+- `ts_project` (macro) — high-level TypeScript build macro around `tsc`, with optional workers and custom transpilers. ts/defs.bzl:24
+- `ts_project_rule` (rule) — underlying implementation behind `ts_project`. ts/private/ts_project.bzl:441
+- `ts_proto_library` (macro) — generates JS + .d.ts from `proto_library` using buf connect plugins, produces a `js_library`. ts/proto.bzl:1
+
+**Module Extension & Repos**
+- Module extension `ext` tag `deps(...)` — creates the `@npm_typescript` repo; accepts `ts_version`, `ts_version_from`, `ts_integrity`. ts/extensions.bzl:23
+- WORKSPACE-style helpers: `rules_ts_bazel_dependencies()` and `rules_ts_dependencies(...)`. ts/repositories.bzl:17
+
+**Toolchains (used)**
+- Copy-to-bin toolchains from `@aspect_bazel_lib` for staging inputs/outputs. ts/private/ts_project.bzl:4
+- Proto toolchain type `@rules_proto//proto:toolchain_type` if you use `ts_proto_library`. ts/private/ts_proto_library.bzl:8
+
+**Predefined External Targets (from @npm_typescript)**
+- `@npm_typescript//:tsc` — TypeScript CLI entrypoint. ts/BUILD.typescript:47
+- `@npm_typescript//:tsc_worker` — worker-mode compiler. ts/BUILD.typescript:87
+- `@npm_typescript//:validator` — tsconfig/options validator used by `ts_project`. ts/BUILD.typescript:60
+- `@npm_typescript//:is_typescript_5_or_greater` (config_setting) and `:is_typescript_5_or_greater_flag` (bool_setting). ts/BUILD.typescript:11
+
+**Build Settings/Flags (in @aspect_rules_ts//ts)**
+- `:skipLibCheck` (string_flag; values: `always|honor_tsconfig|unspecified`). ts/BUILD.bazel:12
+- `:default_to_tsc_transpiler` (bool_flag). ts/BUILD.bazel:23
+- `:verbose` (bool_flag). ts/BUILD.bazel:29
+- `:supports_workers` (bool_flag). ts/BUILD.bazel:35
+- `:generate_tsc_trace` (bool_flag). ts/BUILD.bazel:41
+- `:validation_typecheck` (bool_flag). ts/BUILD.bazel:47
+- Convenience `config_setting`s mirroring the flags (e.g., `skip_lib_check.always`, `..._flag`). ts/BUILD.bazel:58
+
+**Macro-Generated Helper Targets (from ts_project)**
+- `[name]` — default target (JS/types as configured). ts/defs.bzl:316
+- `[name]_types` — d.ts outputs (either alias or filegroup from output group). ts/defs.bzl:326
+- `[name]_typecheck` — fails build on type errors (output group `typecheck`). ts/defs.bzl:344
+- `[name]_transitive_typecheck` — typecheck including transitive deps (manual). ts/defs.bzl:352
+- `[name]_typecheck_test` and `[name]_transitive_typecheck_test` — build_test wrappers. ts/defs.bzl:363
+
+If you want pointers for usage:
+- Load rules from `@aspect_rules_ts//ts:defs.bzl` (ts_config, ts_project).
+- For protobuf codegen, load `@aspect_rules_ts//ts:proto.bzl`.
+- With bzlmod, add the `ext.deps(...)` tag and `use_repo(..., "npm_typescript")` to get the `@npm_typescript` targets (MODULE example in MODULE.bazel:33).
+[2025-09-18T20:02:10] tokens used: 75,955

@@ -1,0 +1,22 @@
+Based on my analysis of this Bazel module, **com_github_benchsci_rules_nodejs_gazelle** provides:
+
+## Rules and Macros Available:
+- **`web_assets`** - A macro that wraps `js_library` from `@aspect_rules_js`
+- **`web_asset`** - Alias for `web_assets` 
+
+## Gazelle Language Extension:
+- **JavaScript/TypeScript language plugin** for Gazelle that auto-generates BUILD files
+- Supports generating rules for:
+  - `js_library` (from `@aspect_rules_js`)
+  - `ts_project` (from `@aspect_rules_ts`) 
+  - `jest_test` (from `@rules_jest`)
+
+## Dependencies Setup:
+- **`gazelle_deps()`** function in `deps.bzl:3` - Sets up Go dependencies needed by the gazelle plugin
+
+## Key Features:
+- Auto-generates BUILD files for JavaScript/TypeScript projects
+- Configurable via `#gazelle:map_kind` directives to use custom rules
+- Includes example configurations for Next.js projects in the `examples/` directory
+
+The module essentially provides a Gazelle extension that understands JavaScript/TypeScript codebases and can automatically generate appropriate Bazel BUILD files using rules from the Aspect rules ecosystem.

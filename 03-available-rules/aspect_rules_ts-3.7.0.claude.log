@@ -1,0 +1,35 @@
+Based on my analysis of the `aspect_rules_ts` Bazel module (v3.7.0), here are the rules, toolchains, and targets it makes available:
+
+## Primary Rules
+
+**`ts_project`** (ts/defs.bzl:32) - The main rule for compiling TypeScript projects using `tsc --project`. This is a drop-in replacement for the `tsc` rule and supports Bazel Worker Protocol for faster builds.
+
+**`ts_config`** (ts/defs.bzl:14) - Rule for managing TypeScript configuration files and tsconfig.json generation.
+
+**`ts_proto_library`** (ts/proto.bzl:50) - Macro for generating JavaScript code and TypeScript typings from .proto files using Connect library from bufbuild.
+
+## Module Extensions
+
+**`ext`** (ts/extensions.bzl:25) - Module extension that handles TypeScript version dependencies and npm package setup.
+
+## Key Features
+
+- **Worker Support**: Uses Bazel Worker Protocol for faster TypeScript compilation
+- **TypeScript Integration**: Full support for TypeScript compilation with customizable transpilers
+- **Protocol Buffers**: Integration with protobuf/gRPC via Connect library
+- **Multiple Output Formats**: Supports JavaScript, declaration files (.d.ts), source maps, and build info
+- **Custom Transpilers**: Allows plugging in alternative TypeScript transpilers
+- **Validation**: Built-in validation for tsconfig settings and dependencies
+
+## Dependencies
+
+The module depends on:
+- `aspect_bazel_lib` (v2.14.0+)
+- `aspect_rules_js` (v2.0.0+) 
+- `bazel_skylib` (v1.8.1+)
+- `rules_proto` (v6.0.0+) for protobuf support
+- `protobuf` (v21.7+)
+
+## Toolchains
+
+The module doesn't define custom toolchains but integrates with existing TypeScript and Node.js toolchains through the npm ecosystem and aspect_rules_js.

@@ -1,0 +1,46 @@
+The **aspect_rules_lint** Bazel module (version 1.7.0) provides comprehensive linting and formatting capabilities for multiple programming languages. Here's what it makes available:
+
+## Rules and Aspects
+
+**Linting Aspects** (in `lint/` directory):
+- `lint_eslint_aspect` - JavaScript/TypeScript linting
+- `lint_flake8_aspect` - Python linting with flake8
+- `lint_ruff_aspect` - Python linting with Ruff
+- `lint_vale_aspect` - Markdown/prose linting
+- `lint_shellcheck_aspect` - Shell script linting  
+- `lint_pmd_aspect` - Java linting with PMD
+- `lint_checkstyle_aspect` - Java code style checking
+- `lint_buf_aspect` - Protocol Buffer linting
+- `lint_clang_tidy_aspect` - C/C++ linting
+- `lint_ktlint_aspect` - Kotlin linting
+- `lint_spotbugs_aspect` - Java bug detection
+- `lint_stylelint_aspect` - CSS/SCSS linting
+- `lint_keep_sorted_aspect` - Keep sorted comments enforcement
+
+**Core Rules**:
+- `lint_options` - Global configuration for linter behavior
+- `lint_test` - Factory function to create lint test rules
+
+**Formatting Rules** (in `format/defs.bzl`):
+- `format_multirun` - Multi-language formatter orchestration
+- `format_test` - Formatter verification tests
+
+## Toolchains
+
+- **SARIF Parser Toolchain** (`sarif_parser_toolchains`) - Converts linter outputs to SARIF format
+- Registered via `@sarif_parser_toolchains//:all`
+
+## Extensions
+
+- `toolchains` extension in `lint/extensions.bzl` - Module extension for toolchain registration
+
+## Key Features
+
+- **Aspect-based linting** - Automatically applies linters to matching rule types
+- **Machine-readable outputs** - SARIF format support for integration with tools
+- **Fail-on-violation control** - Configurable behavior for build failures
+- **Patch generation** - Fix mode that generates patch files
+- **Multi-language formatting** - Unified formatting across different languages
+- **Built-in tool integration** - Pre-configured popular linters via multitool
+
+The module is designed to be extensible and provides a consistent API across all supported linters and formatters.

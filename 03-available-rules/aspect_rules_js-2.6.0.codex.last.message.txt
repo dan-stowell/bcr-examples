@@ -1,0 +1,29 @@
+Here’s what aspect_rules_js 2.6.0 exposes in this module.
+
+**JS Rules**
+- `js_binary` — run a JS program or tool; supports runfiles and npm sources (js/defs.bzl:31)
+- `js_test` — test wrapper for JS programs (js/defs.bzl:64)
+- `js_library` — collects sources/types into a JsInfo provider (js/defs.bzl:97)
+- `js_run_binary` — run an arbitrary binary with JS-friendly env (js/defs.bzl:144)
+- `js_run_devserver` — run a long-lived dev server under ibazel (js/defs.bzl:115)
+- `js_info_files` — gather files from JsInfo (replacement for js_filegroup) (js/defs.bzl:19)
+- `js_image_layer` — produce a container image layer from JS outputs (js/defs.bzl:12)
+
+**NPM/Pnpm: Repos, Macros, Rules**
+- `npm_translate_lock` — generate repos + linking helpers from pnpm-lock (npm/private/npm_translate_lock.bzl:182)
+- `npm_import` — import a single npm package (npm/private/npm_import.bzl:981)
+- `npm_package` — package first‑party sources; creates `<name>.publish` runner (npm/private/npm_package.bzl:128)
+- `npm_link_package` — link a first‑party package into node_modules (npm/private/npm_link_package.bzl:7)
+- Generated helpers (from `npm_translate_lock`): `@npm//:defs.bzl` exports `npm_link_all_packages`, `npm_link_targets` to create a `:node_modules` tree
+
+**Bzlmod Extensions**
+- `use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")` with tags: `npm_translate_lock`, `npm_import`, `npm_exclude_package_contents` (npm/extensions.bzl:23)
+- `use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm")` tag: `pnpm` (sets pnpm version/repo) (npm/private/pnpm_extension.bzl:5)
+
+**Toolchains**
+- `rules_js_register_toolchains(...)` — registers Node.js toolchains (via rules_nodejs) and bazel‑lib toolchains: `copy_directory`, `copy_to_directory`, `coreutils`, `jq`, `tar`, `yq` (js/toolchains.bzl:18)
+
+**Contrib Macros**
+- Next.js helpers: `nextjs`, `nextjs_build`, `nextjs_start`, `nextjs_dev`, `nextjs_standalone_build`, `nextjs_standalone_server` (contrib/nextjs/defs.bzl:61)
+
+Tip: After `npm_translate_lock`, you typically load `@npm//:defs.bzl` and create `//:node_modules` via `npm_link_all_packages`, which also exposes per‑package link targets like `//:node_modules/<pkg>`.

@@ -1,0 +1,413 @@
+[2025-09-18T19:48:31] OpenAI Codex v0.36.0 (research preview)
+--------
+workdir: /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+model: gpt-5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: auto
+--------
+[2025-09-18T19:48:31] User instructions:
+What rules, toolchains, or targets does this Bazel module make available?
+[2025-09-18T19:48:37] codex
+
+I’ll scan Bazel files in this module (MODULE.bazel, .bzl, BUILD) to list exposed rules, toolchains, and targets.
+[2025-09-18T19:48:38] exec bash -lc 'ls -la' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:48:38] bash -lc 'ls -la' succeeded in 19ms:
+total 440
+drwxr-xr-x@  32 dan  staff    1024 Sep 18 13:05 .
+drwxr-xr-x@ 623 dan  staff   19936 Sep 18 13:31 ..
+drwxrwxr-x@   5 dan  staff     160 Aug 13 02:39 .aspect
+-rw-rw-r--@   1 dan  staff      63 Aug 13 02:39 .bazelignore
+-rw-rw-r--@   1 dan  staff      89 Aug 13 02:39 .bazeliskrc
+-rw-rw-r--@   1 dan  staff    1731 Aug 13 02:39 .bazelrc
+-rw-rw-r--@   1 dan  staff       6 Aug 13 02:39 .bazelversion
+drwxrwxr-x@   6 dan  staff     192 Aug 13 02:39 .bcr
+-rw-rw-r--@   1 dan  staff     122 Aug 13 02:39 .gitattributes
+drwxrwxr-x@   3 dan  staff      96 Aug 13 02:39 .github
+-rw-rw-r--@   1 dan  staff     837 Aug 13 02:39 .gitignore
+-rw-rw-r--@   1 dan  staff     296 Aug 13 02:39 .npmrc
+-rw-rw-r--@   1 dan  staff     983 Aug 13 02:39 .pre-commit-config.yaml
+-rw-rw-r--@   1 dan  staff      28 Aug 13 02:39 .prettierignore
+drwxrwxr-x@   3 dan  staff      96 Aug 13 02:39 bazel
+-rw-rw-r--@   1 dan  staff    1411 Aug 13 02:39 BUILD.bazel
+-rw-rw-r--@   1 dan  staff    1199 Aug 13 02:39 CONTRIBUTING.md
+drwxrwxr-x@   5 dan  staff     160 Aug 13 02:39 docs
+drwxrwxr-x@  11 dan  staff     352 Aug 13 02:39 e2e
+[2025-09-18T19:48:38] tokens used: 412
+
+[2025-09-18T19:48:40] thinking
+
+**Inspecting .bzl functions**
+
+I'm thinking about doing a search for .bzl functions that provide rules. I often find that files under the jest/ directory include definitions like jest_test, jest_test_suite, or rules_jest. It seems logical to check and inspect the jest directory first to see what I can find. This should help me understand the available functions better and how they are utilized in my project! Let’s see what I uncover there.
+[2025-09-18T19:48:42] exec bash -lc "ls -la jest && rg -n \"def [a-z_]+\\(|export.* =\" -n jest -S || true" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:48:43] bash -lc "ls -la jest && rg -n \"def [a-z_]+\\(|export.* =\" -n jest -S || true" succeeded in 52ms:
+total 40
+drwxrwxr-x@  7 dan  staff    224 Aug 13 02:39 .
+drwxr-xr-x@ 32 dan  staff   1024 Sep 18 13:05 ..
+-rw-rw-r--@  1 dan  staff   1056 Aug 13 02:39 BUILD.bazel
+-rw-rw-r--@  1 dan  staff  12129 Aug 13 02:39 defs.bzl
+-rw-rw-r--@  1 dan  staff   1622 Aug 13 02:39 dependencies.bzl
+drwxrwxr-x@ 11 dan  staff    352 Aug 13 02:39 private
+drwxrwxr-x@ 34 dan  staff   1088 Aug 13 02:39 tests
+jest/defs.bzl:11:def _jest_from_node_modules(jest_rule, name, node_modules, auto_configure_reporters, **kwargs):
+jest/defs.bzl:35:def jest_test(
+jest/dependencies.bzl:6:def rules_jest_dependencies():
+jest/private/maybe.bzl:6:def maybe_http_archive(**kwargs):
+jest/private/jest_test.bzl:50:def _impl(ctx):
+jest/private/bazel_snapshot_resolver.cjs:94:module.exports = snapshotResolver;
+jest/private/bazel_snapshot_reporter.cjs:17:module.exports = BazelSnapshotReporter;
+jest/private/bazel_haste_map.cjs:32:module.exports = class BazelHasteMap extends HasteMap {
+jest/private/bazel_sequencer.cjs:54:module.exports = BazelSequencer;
+jest/tests/case2/case2.jest.config.js:1:module.exports = {
+jest/tests/case3.jest.config.js:1:module.exports = {
+jest/tests/case13.jest.config.js:1:module.exports = {
+[2025-09-18T19:48:43] tokens used: 1,563
+[2025-09-18T19:48:45] exec bash -lc "sed -n '1,200p' jest/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:48:45] bash -lc "sed -n '1,200p' jest/defs.bzl" succeeded in 27ms:
+"""# Public API for Jest rules
+"""
+
+load("@aspect_bazel_lib//lib:copy_file.bzl", "copy_file")
+load("@aspect_bazel_lib//lib:directory_path.bzl", "directory_path")
+load("@aspect_bazel_lib//lib:utils.bzl", "default_timeout", "to_label")
+load("//jest/private:jest_test.bzl", jest_test_rule = "jest_test")
+
+UPDATE_SNAPSHOTS_TARGET_SUFFIX = "_update_snapshots"
+
+def _jest_from_node_modules(jest_rule, name, node_modules, auto_configure_reporters, **kwargs):
+    data = kwargs.pop("data", [])
+
+    jest_cli_dep = "{}/jest-cli".format(node_modules)
+    jest_unit_dep = "{}/jest-junit".format(node_modules)
+
+    if jest_cli_dep not in data:
+        data.append(jest_cli_dep)
+
+    if auto_configure_reporters and jest_unit_dep not in data:
+[2025-09-18T19:48:45] tokens used: 2,748
+[2025-09-18T19:48:47] exec bash -lc "sed -n '200,500p' jest/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:48:47] bash -lc "sed -n '200,500p' jest/defs.bzl" succeeded in 27ms:
+    )
+
+    bazel_snapshot_reporter = "_{}_bazel_snapshot_reporter".format(name)
+    copy_file(
+        name = bazel_snapshot_reporter,
+        src = "@aspect_rules_jest//jest/private:bazel_snapshot_reporter.cjs",
+        out = "_{}_bazel_snapshot_reporter.cjs".format(name),
+        visibility = ["//visibility:public"],
+    )
+
+    bazel_snapshot_resolver = "_{}_bazel_snapshot_resolver".format(name)
+    copy_file(
+        name = bazel_snapshot_resolver,
+        src = "@aspect_rules_jest//jest/private:bazel_snapshot_resolver.cjs",
+        out = "_{}_bazel_snapshot_resolver.cjs".format(name),
+        visibility = ["//visibility:public"],
+    )
+
+    bazel_haste_map_module = "_{}_bazel_haste_map_module".format(name)
+    copy_file(
+[2025-09-18T19:48:47] tokens used: 5,110
+[2025-09-18T19:48:49] exec bash -lc "sed -n '1,220p' jest/private/jest_test.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:48:49] bash -lc "sed -n '1,220p' jest/private/jest_test.bzl" succeeded in 23ms:
+"Implementation details for jest_test rule"
+
+load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "copy_file_to_bin_action")
+load("@aspect_rules_js//js:libs.bzl", "js_binary_lib", "js_lib_helpers")
+load("@bazel_skylib//lib:dicts.bzl", "dicts")
+load("@bazel_skylib//lib:paths.bzl", "paths")
+
+_attrs = dicts.add(js_binary_lib.attrs, {
+    "config": attr.label(allow_single_file = [".js", ".cjs", ".mjs", ".json"]),
+    "auto_configure_reporters": attr.bool(default = True),
+    "auto_configure_test_sequencer": attr.bool(default = True),
+    "run_in_band": attr.bool(default = True),
+    "colors": attr.bool(default = True),
+    "update_snapshots": attr.bool(default = False),
+    "quiet_snapshot_updates": attr.bool(default = False),
+    "entry_point": attr.label(mandatory = True),
+    "bazel_sequencer": attr.label(
+        allow_single_file = True,
+        mandatory = True,
+    ),
+[2025-09-18T19:48:49] tokens used: 5,988
+[2025-09-18T19:48:57] exec bash -lc "sed -n '1,200p' MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:48:57] bash -lc "sed -n '1,200p' MODULE.bazel" succeeded in 29ms:
+"aspect-build/rules_jest"
+
+module(
+    name = "aspect_rules_jest",
+    version = "0.23.3",
+    compatibility_level = 1,
+)
+
+# Lower-bounds (minimum) versions for direct runtime dependencies
+bazel_dep(name = "aspect_bazel_lib", version = "2.7.7")
+bazel_dep(name = "aspect_rules_js", version = "2.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.5.0")
+bazel_dep(name = "rules_nodejs", version = "6.2.0")
+
+####### Dev dependencies ########
+
+bazel_dep(name = "buildifier_prebuilt", version = "6.4.0", dev_dependency = True)
+bazel_dep(name = "stardoc", version = "0.6.2", dev_dependency = True, repo_name = "io_bazel_stardoc")
+[2025-09-18T19:48:57] tokens used: 8,471
+
+[2025-09-18T19:49:00] thinking
+
+**Exploring toolchains**
+
+I’m looking into the toolchains referenced in jest/private/jest_test.bzl. It appears to involve js_binary_lib.toolchains, which relates to rules_js. This module doesn’t define its own toolchain but instead utilizes the ones from rules_js, indicating that it registers these JS toolchains. Now, I’m curious if there are other toolchain targets within this repository, so I’ll need to search for “toolchain” to find out more!
+[2025-09-18T19:49:03] exec bash -lc 'rg -n "toolchain|toolchains =" -S || true' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:03] bash -lc 'rg -n "toolchain|toolchains =" -S || true' succeeded in 34ms:
+jest/BUILD.bazel:7:# This is the target rule authors should put in their "toolchains"
+jest/BUILD.bazel:9:# See https://docs.bazel.build/versions/main/toolchains.html#writing-rules-that-use-toolchains
+jest/BUILD.bazel:10:toolchain_type(
+jest/BUILD.bazel:11:    name = "toolchain_type",
+jest/private/jest_test.bzl:208:    toolchains = js_binary_lib.toolchains,
+WORKSPACE:14:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+WORKSPACE:16:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+WORKSPACE:73:load("@buildifier_prebuilt//:defs.bzl", "buildifier_prebuilt_register_toolchains")
+WORKSPACE:75:buildifier_prebuilt_register_toolchains()
+e2e/case4/WORKSPACE.bazel:10:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/case4/WORKSPACE.bazel:12:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+e2e/swc/WORKSPACE.bazel:10:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/swc/WORKSPACE.bazel:12:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+e2e/swc/WORKSPACE.bazel:40:load("@aspect_rules_swc//swc:repositories.bzl", "LATEST_SWC_VERSION", "swc_register_toolchains")
+e2e/swc/WORKSPACE.bazel:42:swc_register_toolchains(
+e2e/npm_packages/WORKSPACE.bazel:10:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/npm_packages/WORKSPACE.bazel:12:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+e2e/smoke/WORKSPACE.bazel:21:load("@aspect_rules_js//js:toolchains.bzl", "DEFAULT_NODE_VERSION", "rules_js_register_toolchains")
+e2e/smoke/WORKSPACE.bazel:23:rules_js_register_toolchains(node_version = DEFAULT_NODE_VERSION)
+[2025-09-18T19:49:03] tokens used: 8,931
+[2025-09-18T19:49:05] exec bash -lc "sed -n '1,200p' jest/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:05] bash -lc "sed -n '1,200p' jest/BUILD.bazel" succeeded in 6ms:
+load("@aspect_bazel_lib//lib:utils.bzl", bazel_lib_utils = "utils")
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+
+# For stardoc to reference the files
+exports_files(["defs.bzl"])
+
+# This is the target rule authors should put in their "toolchains"
+# attribute in order to get a runtime for the correct platform.
+# See https://docs.bazel.build/versions/main/toolchains.html#writing-rules-that-use-toolchains
+toolchain_type(
+    name = "toolchain_type",
+    visibility = ["//visibility:public"],
+)
+
+bzl_library(
+    name = "defs",
+    srcs = ["defs.bzl"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//jest/private:jest_test",
+[2025-09-18T19:49:05] tokens used: 9,602
+
+[2025-09-18T19:49:07] thinking
+
+**Evaluating toolchain usage**
+
+I see there's a defined toolchain type, but I suspect it might not be in use here. The `jest_test.bzl` declares its toolchains as `js_binary_lib.toolchains`, which isn't this one. I'll need to check what toolchains instances the module actually provides. It seems wise to search for the `toolchain()` targets to clarify this situation. Hopefully, I can resolve any discrepancies!
+[2025-09-18T19:49:09] exec bash -lc 'rg -n "''^toolchain'"\\(\" -S" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:09] bash -lc 'rg -n "''^toolchain'"\\(\" -S" exited 1 in 54ms:
+
+[2025-09-18T19:49:09] tokens used: 10,107
+[2025-09-18T19:49:13] exec bash -lc "sed -n '1,200p' jest/dependencies.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:13] bash -lc "sed -n '1,200p' jest/dependencies.bzl" succeeded in 24ms:
+"Runtime starlark dependencies"
+
+load("//jest/private:maybe.bzl", http_archive = "maybe_http_archive")
+
+# buildifier: disable=function-docstring
+def rules_jest_dependencies():
+    http_archive(
+        name = "bazel_skylib",
+        sha256 = "cd55a062e763b9349921f0f5db8c3933288dc8ba4f76dd9416aac68acee3cb94",
+        urls = ["https://github.com/bazelbuild/bazel-skylib/releases/download/1.5.0/bazel-skylib-1.5.0.tar.gz"],
+    )
+
+    http_archive(
+        name = "aspect_bazel_lib",
+        sha256 = "6d758a8f646ecee7a3e294fbe4386daafbe0e5966723009c290d493f227c390b",
+        strip_prefix = "bazel-lib-2.7.7",
+        url = "https://github.com/aspect-build/bazel-lib/releases/download/v2.7.7/bazel-lib-v2.7.7.tar.gz",
+    )
+
+    http_archive(
+[2025-09-18T19:49:13] tokens used: 10,356
+[2025-09-18T19:49:16] exec bash -lc "sed -n '1,200p' README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:17] bash -lc "sed -n '1,200p' README.md" succeeded in 31ms:
+# Bazel rules for jest
+
+Runs tests with the https://jestjs.io/ test runner under Bazel.
+
+Many companies are successfully testing with rules_jest. If you're getting value from the project, please let us know! Just comment on our [Adoption Discussion](https://github.com/aspect-build/rules_js/discussions/1000).
+
+rules_jest is just a part of what Aspect provides:
+
+- _Need help?_ This ruleset has support provided by https://aspect.build/services.
+- See our other Bazel rules, especially those built for rules_js, such as rules_ts for TypeScript: https://github.com/aspect-build
+
+## Installation
+
+Follow instructions from the release you wish to use:
+<https://github.com/aspect-build/rules_jest/releases>
+
+## Usage
+
+Run all Jest tests in the workspace: `bazel test --test_lang_filters=jest //...`
+
+[2025-09-18T19:49:17] tokens used: 11,159
+[2025-09-18T19:49:19] exec bash -lc "sed -n '1,200p' docs/jest_test.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:19] bash -lc "sed -n '1,200p' docs/jest_test.md" succeeded in 28ms:
+<!-- Generated with Stardoc: http://skydoc.bazel.build -->
+
+# Public API for Jest rules
+
+<a id="jest_test"></a>
+
+## jest_test
+
+<pre>
+jest_test(<a href="#jest_test-name">name</a>, <a href="#jest_test-node_modules">node_modules</a>, <a href="#jest_test-config">config</a>, <a href="#jest_test-data">data</a>, <a href="#jest_test-snapshots">snapshots</a>, <a href="#jest_test-run_in_band">run_in_band</a>, <a href="#jest_test-colors">colors</a>,
+          <a href="#jest_test-auto_configure_reporters">auto_configure_reporters</a>, <a href="#jest_test-auto_configure_test_sequencer">auto_configure_test_sequencer</a>, <a href="#jest_test-snapshots_ext">snapshots_ext</a>,
+          <a href="#jest_test-quiet_snapshot_updates">quiet_snapshot_updates</a>, <a href="#jest_test-timeout">timeout</a>, <a href="#jest_test-size">size</a>, <a href="#jest_test-kwargs">kwargs</a>)
+</pre>
+
+jest_test rule
+
+Supports Bazel sharding. See https://docs.bazel.build/versions/main/test-encyclopedia.html#test-sharding.
+
+Supports updating snapshots with `bazel run {name}_update_snapshots` if `snapshots` are specified.
+
+[2025-09-18T19:49:19] tokens used: 11,579
+[2025-09-18T19:49:26] exec bash -lc "sed -n '1,220p' BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:26] bash -lc "sed -n '1,220p' BUILD.bazel" succeeded in 30ms:
+load("@aspect_bazel_lib//lib:copy_file.bzl", "copy_file")
+load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("@buildifier_prebuilt//:rules.bzl", "buildifier")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("//jest:defs.bzl", "jest_test")
+
+npm_link_all_packages(name = "node_modules")
+
+buildifier(
+    name = "buildifier",
+    exclude_patterns = ["./.git/*"],
+    lint_mode = "fix",
+    mode = "fix",
+    tags = ["manual"],  # tag as manual so windows ci does not build it by default
+)
+
+buildifier(
+    name = "buildifier.check",
+    exclude_patterns = ["./.git/*"],
+    lint_mode = "warn",
+[2025-09-18T19:49:26] tokens used: 13,847
+[2025-09-18T19:49:29] exec bash -lc "sed -n '1,260p' jest/private/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:29] bash -lc "sed -n '1,260p' jest/private/BUILD.bazel" succeeded in 30ms:
+load("@aspect_bazel_lib//lib:utils.bzl", bazel_lib_utils = "utils")
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+
+exports_files([
+    "jest_config_template.mjs",
+    "bazel_haste_map.cjs",
+    "bazel_sequencer.cjs",
+    "bazel_snapshot_reporter.cjs",
+    "bazel_snapshot_resolver.cjs",
+])
+
+sh_binary(
+    name = "merger",
+    srcs = ["merger.sh"],
+    visibility = ["//visibility:public"],
+)
+
+# keep
+bzl_library(
+    name = "jest_test",
+[2025-09-18T19:49:29] tokens used: 14,512
+[2025-09-18T19:49:33] exec bash -lc "sed -n '1,220p' internal_deps.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:33] bash -lc "sed -n '1,220p' internal_deps.bzl" succeeded in 29ms:
+"""Our "development" dependencies
+
+Users should *not* need to install these. If users see a load()
+statement from these, that's a bug in our distribution.
+"""
+
+# buildifier: disable=bzl-visibility
+load("//jest/private:maybe.bzl", http_archive = "maybe_http_archive")
+
+def rules_jest_internal_deps():
+    "Fetch deps needed for local development"
+    http_archive(
+        name = "io_bazel_stardoc",
+        sha256 = "62bd2e60216b7a6fec3ac79341aa201e0956477e7c8f6ccc286f279ad1d96432",
+        urls = ["https://github.com/bazelbuild/stardoc/releases/download/0.6.2/stardoc-0.6.2.tar.gz"],
+    )
+
+    http_archive(
+        name = "buildifier_prebuilt",
+        sha256 = "8ada9d88e51ebf5a1fdff37d75ed41d51f5e677cdbeafb0a22dda54747d6e07e",
+[2025-09-18T19:49:33] tokens used: 15,047
+[2025-09-18T19:49:50] exec bash -lc "rg -n \"visibility = \\[\\\"//visibility:public\\\"\\]\" -n -S" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:50] bash -lc "rg -n \"visibility = \\[\\\"//visibility:public\\\"\\]\" -n -S" succeeded in 50ms:
+jest/defs.bzl:199:        visibility = ["//visibility:public"],
+jest/defs.bzl:207:        visibility = ["//visibility:public"],
+jest/defs.bzl:215:        visibility = ["//visibility:public"],
+jest/defs.bzl:223:        visibility = ["//visibility:public"],
+jest/BUILD.bazel:12:    visibility = ["//visibility:public"],
+jest/BUILD.bazel:18:    visibility = ["//visibility:public"],
+jest/BUILD.bazel:30:    visibility = ["//visibility:public"],
+jest/private/BUILD.bazel:15:    visibility = ["//visibility:public"],
+bazel/platforms/BUILD.bazel:11:    visibility = ["//visibility:public"],
+e2e/npm_packages/BUILD.bazel:12:    visibility = ["//visibility:public"],
+e2e/npm_packages/BUILD.bazel:25:    visibility = ["//visibility:public"],
+e2e/npm_packages/packages/wrapper-lib/BUILD.bazel:26:    visibility = ["//visibility:public"],
+e2e/npm_packages/packages/wrapper-lib/subdir/BUILD.bazel:6:    visibility = ["//visibility:public"],
+e2e/npm_packages/tools/BUILD.bazel:9:    visibility = ["//visibility:public"],
+jest/tests/configs/BUILD.bazel:6:    visibility = ["//visibility:public"],
+BUILD.bazel:56:    visibility = ["//visibility:public"],
+e2e/npm_packages/packages/lib/BUILD.bazel:24:    visibility = ["//visibility:public"],
+[2025-09-18T19:49:50] tokens used: 16,226
+[2025-09-18T19:49:53] exec bash -lc "sed -n '1,200p' bazel/platforms/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_jest-0.23.3
+[2025-09-18T19:49:53] bash -lc "sed -n '1,200p' bazel/platforms/BUILD.bazel" succeeded in 30ms:
+platform(
+    name = "x86_64_linux_remote",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    exec_properties = {
+        "OSFamily": "Linux",
+        "container-image": "docker://ghcr.io/catthehacker/ubuntu:act-22.04@sha256:5f9c35c25db1d51a8ddaae5c0ba8d3c163c5e9a4a6cc97acd409ac7eae239448",
+    },
+    visibility = ["//visibility:public"],
+)
+[2025-09-18T19:49:53] tokens used: 16,763
+[2025-09-18T19:50:05] codex
+
+I examined the Bazel files to enumerate public API and targets.
+
+**Rules**
+- `jest_test` macro: Defines Jest test targets and optionally an update-snapshots runner `{name}_update_snapshots` (suffix constant exported as `UPDATE_SNAPSHOTS_TARGET_SUFFIX`). See `jest/defs.bzl:35` and `jest/defs.bzl:9`.
+- Under the hood, `jest_test` wraps a private rule implementation and wires reporters, sequencer, and haste map helpers; it inherits JS toolchains from rules_js. See `jest/private/jest_test.bzl:208`.
+
+**Toolchains**
+- Toolchain type: `@aspect_rules_jest//jest:toolchain_type` is declared and public. See `jest/BUILD.bazel:10`.
+- Note: the `jest_test` rule itself uses `@aspect_rules_js` toolchains (Node/JS), not a custom toolchain implementation in this repo. See `jest/private/jest_test.bzl:208`.
+
+**Repository Macros**
+- `rules_jest_dependencies()`: Convenience macro to fetch runtime deps in WORKSPACE-based setups (skylib, bazel-lib, rules_js, rules_nodejs, bazel_features). See `jest/dependencies.bzl:6`.
+
+**Other Public Targets (primarily internal)**
+- `@aspect_rules_jest//jest/private:merger`: a public `sh_binary` used as a no-op lcov merger tool for coverage compatibility. See `jest/private/BUILD.bazel:15`.
+- Starlark libraries for loading:
+  - `@aspect_rules_jest//jest:defs` (exports `defs.bzl`) and `@aspect_rules_jest//jest:dependencies` (exports `dependencies.bzl`) are public `bzl_library` targets. See `jest/BUILD.bazel:18` and `jest/BUILD.bazel:30`.
+
+If you want, I can show a minimal example `load(...)` and `jest_test(...)` usage or list example targets under `example/`.
+[2025-09-18T19:50:11] tokens used: 17,945

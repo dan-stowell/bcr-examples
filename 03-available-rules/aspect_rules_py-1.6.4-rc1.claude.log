@@ -1,0 +1,43 @@
+Based on my analysis of the **aspect_rules_py-1.6.4-rc1** Bazel module, here are the rules, toolchains, and targets it makes available:
+
+## Rules
+
+**Core Python Rules:**
+- `py_binary` - Executable Python programs (py/defs.bzl:106)
+- `py_test` - Python test programs that can run with `bazel test` (py/defs.bzl:137)
+- `py_library` - Units of Python code used as dependencies (py/private/py_library.bzl:247)
+
+**Specialized Rules:**
+- `py_pex_binary` - Creates PEX (Python executable zip) files following PEP-441 (py/private/py_pex_binary.bzl:154)
+- `py_image_layer` - Creates container image layers from Python applications (py/private/py_image_layer.bzl:102)
+- `py_pytest_main` - Generates pytest main scripts (py/defs.bzl:44)
+- `py_unpacked_wheel` - Handles unpacked Python wheel files (py/defs.bzl:45)
+- `py_venv` / `py_venv_link` - Creates virtualenv for Python targets (py/defs.bzl:53-54)
+
+## Toolchains
+
+- Python interpreter toolchains registered at multiple paths:
+  - `@rules_py_tools//:all` 
+  - `@aspect_rules_py//py/private/toolchain/venv/...`
+  - `@aspect_rules_py//py/private/toolchain/unpack/...` 
+  - `@aspect_rules_py//py/private/toolchain/shim/...`
+
+## Module Extensions
+
+- `py_tools` extension (py/extensions.bzl:34) that provides:
+  - `@rules_py_tools` repository
+  - `@rules_py_pex_2_3_1` repository
+
+## Key Features
+
+This module is **aspect_rules_py**, a Python rules implementation that layers on top of `rules_python` but provides:
+
+- Better hermetic interpreter support without system Python dependencies
+- Standard `site-packages` folder layout (no PYTHONPATH manipulation) 
+- Python isolation mode to prevent sandbox escaping
+- Virtualenv creation for IDE integration
+- PEX binary creation capability
+- Container image layering for Python applications
+- Support for "virtual dependencies" for flexible dependency management
+
+The module version is **1.6.4-rc1** and depends on `rules_python`, `aspect_bazel_lib`, `bazel_skylib`, and other supporting modules.

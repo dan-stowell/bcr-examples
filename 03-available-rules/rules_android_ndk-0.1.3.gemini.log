@@ -1,0 +1,24 @@
+Loaded cached credentials.
+
+
+This Bazel module provides the following:
+
+### Rules and Extensions
+
+*   **`android_ndk_repository`**: A repository rule defined in `rules.bzl` that downloads and configures the Android NDK for use with Bazel.
+*   **`android_ndk_repository_extension`**: A module extension in `extension.bzl` for loading the NDK within a `MODULE.bazel` file.
+
+### Toolchains
+
+*   **`cc_toolchain_suite`**: A `cc_toolchain_suite` named `cc_toolchain_suite` is generated to group the NDK toolchains for various Android ABIs (armeabi-v7a, arm64-v8a, x86, and x86_64).
+*   **`cc_toolchain`**: Individual `cc_toolchain` targets are created for each ABI (e.g., `cc_toolchain_arm-linux-androideabi`).
+*   **`ndk_cc_toolchain_config_rule`**: A rule that generates the specific `toolchain_config` for each `cc_toolchain`.
+
+### Pre-defined Targets
+
+The module makes several useful `cc_library` targets available for direct use in your `BUILD` files:
+
+*   **`@androidndk//:cpufeatures`**: Provides the Android `cpu-features` library, which allows for runtime detection of CPU capabilities.
+*   **`@androidndk//:native_app_glue`**: Provides the `native_app_glue` static library, which helps manage the Android application lifecycle in native code.
+
+In essence, this module provides all the necessary components to build C++ code for Android with Bazel, from the toolchains themselves to common helper libraries.
