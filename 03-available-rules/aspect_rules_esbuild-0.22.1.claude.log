@@ -1,0 +1,26 @@
+This **aspect_rules_esbuild** Bazel module (version 0.22.1) provides the following:
+
+## Rules
+- **`esbuild`** macro (esbuild/defs.bzl:7) - Main public API for bundling JavaScript/TypeScript with esbuild
+- **`esbuild_bundle`** rule (esbuild/private/esbuild.bzl:470) - Core rule implementation for esbuild bundling
+- **`esbuild_toolchain`** rule (esbuild/toolchain.bzl:63) - Defines esbuild compiler/runtime toolchains
+- **`resolved_toolchain`** rule (esbuild/private/resolved_toolchain.bzl:22) - Helper for toolchain resolution
+
+## Toolchain
+- **Toolchain type**: `@aspect_rules_esbuild//esbuild:toolchain_type` (esbuild/BUILD.bazel:11)
+- **Resolved toolchain**: `@aspect_rules_esbuild//esbuild:resolved_toolchain` (esbuild/BUILD.bazel:16)
+- **Registered toolchains**: `@esbuild_toolchains//:all` with esbuild version 0.19.9
+
+## Key Targets
+- **`//esbuild:defs`** - bzl_library with public API macros and rules
+- **`//esbuild:toolchain`** - bzl_library with toolchain definitions  
+- **`//esbuild:repositories`** - bzl_library for repository setup functions
+
+## Dependencies
+- aspect_bazel_lib (≥2.7.7)
+- aspect_rules_js (≥2.0.0) 
+- bazel_skylib (≥1.5.0)
+- platforms (≥0.0.8)
+- rules_nodejs (≥6.2.0)
+
+The module enables JavaScript/TypeScript bundling using esbuild with features like code splitting, CSS processing, plugins, and various output formats.

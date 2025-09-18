@@ -1,0 +1,30 @@
+This Bazel module (`apple_rules_lint-0.4.0`) provides a comprehensive linting framework for Bazel projects. Here's what it makes available:
+
+## Rules
+- **`package_lint_config`** - Configures linters for a specific Bazel package (lint/private/package_lint_config.bzl:14)
+- **`example_linter_config`** - Example configuration rule for demonstrating linter setup (example/lint_rule/amazing_linter.bzl:16)
+- **`lintable_test`** - Test rule that runs lint checks (example/lint_rule/amazing_linter.bzl:43)
+- **`lintable_rule`** - Example rule that integrates with the linting framework (example/lint_rule/amazing_linter.bzl:68)
+
+## Functions
+- **`get_lint_config`** - Retrieves lint configuration for a specific linter (lint/private/get_lint_config.bzl:15)
+- **`lint_setup`** - Sets up linting in WORKSPACE files (lint/setup.bzl:14)
+- **`ruleset_lint_setup`** - Sets up linting for ruleset authors (lint/setup.bzl:38)
+
+## Module Extension
+- **`linter`** - Module extension that allows registering and configuring linters via MODULE.bazel (lint/extensions.bzl:54)
+  - `register` tag - Registers a linter by name
+  - `configure` tag - Configures a registered linter with a config file
+
+## Providers
+- **`LinterInfo`** - Provider for linter metadata (lint/private/providers.bzl:1)
+- **`ExampleConfigInfo`** - Example configuration provider (example/lint_rule/amazing_linter.bzl:3)
+
+## Public API (lint/defs.bzl)
+The main public interface exports:
+- `LinterInfo` provider
+- `get_lint_config` function  
+- `package_lint_config` macro
+
+## Repository
+The extension creates an `@apple_linters` repository containing configured linters that can be referenced by consuming modules.

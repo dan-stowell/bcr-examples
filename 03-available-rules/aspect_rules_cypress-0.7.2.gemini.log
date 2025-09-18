@@ -1,0 +1,21 @@
+Loaded cached credentials.
+
+
+This Bazel module provides the following:
+
+### Rules
+
+*   **`cypress_test`**: The primary rule for running Cypress tests. It wraps the `js_test` rule and provides the Cypress toolchain.
+*   **`cypress_module_test`**: A rule for more complex scenarios that require direct use of the Cypress Module API in a Node.js environment.
+
+### Toolchains
+
+*   **`cypress_toolchain`**: The rule that defines the Cypress toolchain, making the Cypress binary available to other rules.
+*   **`//cypress:toolchain_type`**: The public toolchain type for the Cypress toolchain.
+
+### Public Targets & Macros
+
+*   **`//:node_modules`**: A filegroup that makes all declared npm packages available to other rules.
+*   **`cypress_register_toolchains`**: A macro that simplifies the process of registering the Cypress toolchains for various platforms.
+*   **`rules_cypress_dependencies`**: A function for use in `WORKSPACE` files (for non-bzlmod users) to fetch the external dependencies needed by this module.
+*   The module also exposes `bzl_library` targets for its `.bzl` files, such as `//cypress:defs`, allowing other Bazel modules to load and use the rules and macros defined within.

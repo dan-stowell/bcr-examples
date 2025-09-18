@@ -1,0 +1,27 @@
+Based on my analysis of the Bazel configuration files, this **aspect_rules_jasmine** module (version 2.0.0-rc0) provides the following:
+
+## Rules Available
+
+**`jasmine_test`** - The main rule for running Jasmine tests under `bazel test`
+- Location: `jasmine/defs.bzl:9`
+- Runs jasmine tests in NodeJS using the Jasmine test runner
+- Supports custom configuration files, timeouts, sharding, and JUnit XML reporting
+- Requires `jasmine` to be linked in the provided `node_modules`
+
+## Dependencies Required
+
+The module depends on these Bazel modules:
+- `aspect_bazel_lib` (≥2.7.3)
+- `aspect_rules_js` (≥2.0.0-rc0) 
+- `bazel_skylib` (≥1.5.0)
+- `rules_nodejs` (≥6.1.0)
+
+## Key Features
+
+- **JUnit XML reporting** via `jasmine-reporters` integration
+- **Test sharding** support with `jasmine-core`
+- **Custom configuration** via jasmine config files
+- **Runfiles support** for accessing test data
+- **Integration with rules_js** ecosystem
+
+This is specifically a testing framework module for running JavaScript/TypeScript tests using the Jasmine test runner in Bazel builds.

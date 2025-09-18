@@ -1,0 +1,41 @@
+Loaded cached credentials.
+
+This Bazel module provides a comprehensive set of linting and formatting rules for various languages, along with the necessary toolchains to run them.
+
+### Linting Rules
+
+The module offers linting rules for a wide range of tools, which can be loaded from `@aspect_rules_lint//lint:<linter>.bzl`. Each linter has a corresponding `*_aspect` that you can use to analyze your targets.
+
+Available linters include:
+
+*   **Buf**: For Protobuf linting.
+*   **Checkstyle**: For Java.
+*   **Clang-Tidy**: For C++.
+*   **ESLint**: For JavaScript and TypeScript.
+*   **Flake8**: For Python.
+*   **Keep Sorted**: A general-purpose dependency sorting tool.
+*   **Ktlint**: For Kotlin.
+*   **PMD**: For Java.
+*   **Ruff**: For Python.
+*   **ShellCheck**: For shell scripts.
+*   **SpotBugs**: For Java.
+*   **Stylelint**: For CSS.
+*   **Vale**: For prose.
+
+### Formatting Rules
+
+Formatting rules are also available and can be loaded from `@aspect_rules_lint//format:defs.bzl`.
+
+### Toolchains
+
+The module defines and registers a `sarif_parser_toolchain` for processing SARIF (Static Analysis Results Interchange Format) output from the linters.
+
+### Public Targets
+
+The following are some of the main public targets:
+
+*   `@aspect_rules_lint//lint:lint_test`: A test rule for asserting that linting passes on a set of files.
+*   `@aspect_rules_lint//lint:debug`: A `bool_flag` to enable debug logging.
+*   `@aspect_rules_lint//lint:fail_on_violation`: A `bool_flag` to fail the build if any lint violations are found.
+*   `@aspect_rules_lint//lint:fix`: A `bool_flag` to enable auto-fixing of lint violations.
+*   `@aspect_rules_lint//lint:color`: A `bool_flag` to enable colored output.

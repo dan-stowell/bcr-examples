@@ -1,0 +1,37 @@
+Here’s what this module exposes.
+
+Rules and APIs
+- `@apple_rules_lint//lint:defs.bzl` exports:
+  - `LinterInfo` provider (identify lint tests) lint/defs.bzl
+  - `get_lint_config(linter_name, tags)` to look up the configured config label or None lint/defs.bzl, lint/private/get_lint_config.bzl
+  - `package_lint_config({name: label, ...})` macro for per-package overrides lint/defs.bzl, lint/private/package_lint_config.bzl
+
+WORKSPACE/Bzlmod setup
+- WORKSPACE macros:
+  - `lint_deps()` to pull `bazel_skylib` lint/repositories.bzl
+  - `lint_setup(name_to_linter_config = {...})` registers linters for users and creates `@apple_linters` lint/setup.bzl
+  - `ruleset_lint_setup()` for ruleset authors to ensure safe calls to `get_lint_config` lint/setup.bzl
+- Bzlmod extension:
+  - `linter = use_extension("@apple_rules_lint//lint:extensions.bzl", "linter")`
+    - `linter.register(name = "...")` for rulesets to declare a linter
+    - `linter.configure(name = "...", config = "//:label")` for users to set the config
+    - `use_repo(linter, "apple_linters")` to consume the generated repo lint/extensions.bzl
+
+Generated repository
+- `@apple_linters` (auto-created):
+  - `:defs.bzl` exporting `configured_linters = [...]` lint/private/register_linters.bzl
+  - Alias targets `:package_lint_config_<linter>` pointing to the configured config labels (public) lint/private/register_linters.bzl, lint/private/package_lint_config.bzl
+
+Bazel targets in this repo
+- `@apple_rules_lint//lint:implementation` bzl_library of the public Starlark APIs lint/BUILD.bazel
+- `@apple_rules_lint//lint/private:implementation` bzl_library of internal helpers lint/private/BUILD.bazel
+
+Toolchains
+- None. This module does not define Bazel toolchains.
+
+Quick loads
+- Load APIs: `load("@apple_rules_lint//lint:defs.bzl", "LinterInfo", "get_lint_config", "package_lint_config")` lint/defs.bzl
+- WORKSPACE helpers: `load("@apple_rules_lint//lint:repositories.bzl", "lint_deps")`, `load("@apple_rules_lint//lint:setup.bzl", "lint_setup")` lint/repositories.bzl, lint/setup.bzl
+- Bzlmod extension: `use_extension("@apple_rules_lint//lint:extensions.bzl", "linter")` lint/extensions.bzl
+
+If you want, I can sketch a minimal WORKSPACE/MODULE setup snippet matching your project.

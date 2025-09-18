@@ -1,0 +1,23 @@
+Here’s what aspect_rules_aws v0.6.1 exposes.
+
+**Rules/Macros**
+- `s3_sync` — executable rule to copy/sync files to S3 using AWS CLI; uses jq + coreutils toolchains. aws/private/s3_sync.bzl:1
+- `aws_py_lambda` — macro to build a Python AWS Lambda container image (produces an `oci_image`). aws/defs.bzl:10
+- `aws_toolchain` — rule to define the AWS CLI toolchain (exports `AWS_CLI_BIN` make var). aws/toolchain.bzl:61
+
+**Toolchains/Targets**
+- Toolchain type: `@aspect_rules_aws//aws:toolchain_type` for rules that need the AWS CLI. aws/BUILD.bazel:7
+- Resolved toolchain target: `@aspect_rules_aws//aws:resolved_toolchain` (put in `toolchains` to get the right CLI). aws/BUILD.bazel:12
+
+**Module Extensions**
+- `aws` — bzlmod extension to provision AWS CLI toolchains; tag `toolchain(aws_cli_version=...)`. aws/extensions.bzl:55
+  - Produces per‑platform repos and toolchains, e.g. `@aws`, `@aws_darwin`, `@aws_linux-x86_64`, `@aws_linux-aarch64`, and `@aws_toolchains`. aws/extensions.bzl:49
+- `aws_py_lambda` — bzlmod extension to pull the AWS Lambda Python base image repository `@aws_lambda_python`. aws/repositories.oci.bzl:21
+
+**External Repos/Artifacts (from the extension)**
+- `@aws//:aws` — host‑appropriate AWS CLI binary alias. aws/repositories.bzl:166
+- `@aws_*//installed:aws_cli_layer` — tar layer of the CLI filesystem for container images. aws/repositories.bzl:150
+- `@aws_toolchains//:<platform>_toolchain` — toolchain targets for darwin, linux‑x86_64, linux‑aarch64. aws/private/toolchains_repo.bzl:45
+- `@aws_toolchains//:aws_cli_layer` — platform‑selecting alias to the CLI layer tar. aws/private/toolchains_repo.bzl:21
+
+Tip: Use `@aspect_rules_aws//aws:resolved_toolchain` and `$(AWS_CLI_BIN)` in genrules or actions; see example usage in examples/cli/BUILD.bazel:7.

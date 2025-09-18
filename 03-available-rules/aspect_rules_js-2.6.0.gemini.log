@@ -1,0 +1,42 @@
+Loaded cached credentials.
+I'll start by searching for the key Bazel files that define rules, toolchains, and targets.Okay, that's a lot of files. I'll read the most important ones to understand the module's public API, starting with `MODULE.bazel`, the top-level `BUILD.bazel`, and the `defs.bzl` files for `js`, `npm`, and `next.js`.
+Based on the Bazel files, here are the rules, toolchains, and targets that `aspect_rules_js` makes available:
+
+### Core JavaScript Rules
+
+These are the fundamental rules for working with JavaScript code, defined in `js/defs.bzl`:
+
+*   **`js_library`**: A standard library rule for JavaScript and TypeScript sources.
+*   **`js_binary`**: Creates an executable JavaScript program from your sources.
+*   **`js_test`**: For running JavaScript-based tests.
+*   **`js_run_binary`**: Runs a JavaScript binary as part of a build step.
+*   **`js_run_devserver`**: A rule for running a development server, such as the one provided by Next.js.
+*   **`js_info_files`**: A rule that collects files from the `JsInfo` provider.
+*   **`js_image_layer`**: Creates a Docker image layer from JavaScript sources.
+
+### NPM and Package Management
+
+`aspect_rules_js` provides a robust set of rules and module extensions for managing npm dependencies, primarily defined in `npm/defs.bzl` and used in `MODULE.bazel`:
+
+*   **`npm_translate_lock`**: A module extension that reads a `pnpm-lock.yaml` file and generates Bazel targets for your npm dependencies.
+*   **`npm_link_all_packages`**: Links all your npm dependencies into a `node_modules` directory in your `bazel-bin`.
+*   **`npm_link_package`**: Links a single first-party or third-party npm package.
+*   **`npm_package`**: Packages a `js_library` into a format that can be consumed by other npm packages.
+*   **`npm_import`**: A rule for importing an npm package with explicit coordinates (version, integrity hash, etc.).
+*   **`pnpm`**: A module extension to download and configure a specific version of `pnpm`.
+
+### Next.js Integration
+
+For Next.js applications, there are a series of macros in `contrib/nextjs/defs.bzl`:
+
+*   **`nextjs`**: A convenient macro that generates all the necessary targets for a Next.js application (`build`, `dev`, and `start`).
+*   **`nextjs_build`**, **`nextjs_dev`**, **`nextjs_start`**: Individual macros for building, developing, and starting a Next.js application.
+*   **`nextjs_standalone_build`**, **`nextjs_standalone_server`**: Macros specifically for creating a standalone Next.js application and server.
+
+### Toolchains
+
+The module relies on several toolchains, which are registered via functions and module extensions:
+
+*   **`rules_js_register_toolchains`**: A function in `js/toolchains.bzl` that registers all the necessary toolchains for `rules_js`, including those from `rules_nodejs` and `aspect_bazel_lib`.
+*   **Node.js Toolchain**: `aspect_rules_js` uses `rules_nodejs` to provide the Node.js runtime and toolchain. This is configured in the `MODULE.bazel` file.
+*   **Other Toolchains**: The module also uses toolchains from `aspect_bazel_lib`, such as `tar`, `yq`, and `coreutils`.

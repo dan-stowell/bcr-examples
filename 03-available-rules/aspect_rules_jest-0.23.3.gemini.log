@@ -1,0 +1,14 @@
+Loaded cached credentials.
+This Bazel module makes the following available:
+
+**Rules:**
+
+*   `jest_test`: A rule for running Jest tests with Bazel. It's defined in `jest/defs.bzl`.
+
+**Targets:**
+
+*   The `jest_test` rule generates a primary test target (e.g., `bazel test //...`).
+*   If you set the `snapshots` attribute to `True` in the `jest_test` rule, it also creates a binary target named `{name}_update_snapshots` that you can use to update your Jest snapshots (e.g., `bazel run //path/to:my_test_update_snapshots`).
+*   `//:node_modules`: A target that links the npm packages, including Jest, required for the tests.
+
+This module does not register any toolchains itself, but relies on the toolchains provided by its dependencies, such as `rules_nodejs`.

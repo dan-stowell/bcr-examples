@@ -1,0 +1,23 @@
+Here’s what this module exposes for you to use.
+
+- Rules and Macros
+  - `esbuild` macro for bundling JS/TS via esbuild. Load from `@aspect_rules_esbuild//esbuild:defs.bzl` (esbuild/defs.bzl:7).
+  - Underlying `esbuild_bundle` rule (documented), implemented privately; generally use the macro instead (docs/esbuild.md:7, esbuild/defs.bzl:5).
+
+- Toolchain API
+  - `esbuild_toolchain` rule to define an esbuild toolchain. Load from `@aspect_rules_esbuild//esbuild:toolchain.bzl` (esbuild/toolchain.bzl:63).
+  - Toolchain type target `@aspect_rules_esbuild//esbuild:toolchain_type` for rules that use esbuild (esbuild/BUILD.bazel:11).
+  - Resolved toolchain target `@aspect_rules_esbuild//esbuild:resolved_toolchain` which forwards providers and exposes `ESBUILD_BIN` template var (esbuild/BUILD.bazel:16, esbuild/private/resolved_toolchain.bzl:1).
+
+- Bzlmod Extension
+  - Module extension `@aspect_rules_esbuild//esbuild:extensions.bzl%esbuild` with tag `toolchain(name, esbuild_version)` to declare toolchains (esbuild/extensions.bzl:44, esbuild/extensions.bzl:5).
+  - This module declares one by default at version 0.19.9 and wires it up (MODULE.bazel:16, MODULE.bazel:17–23).
+  - The extension produces repo `@esbuild_toolchains` containing platform toolchain targets and registers all of them (MODULE.bazel:21, MODULE.bazel:23). Platform targets include `darwin-x64_toolchain`, `darwin-arm64_toolchain`, `linux-x64_toolchain`, `linux-arm64_toolchain`, `win32-x64_toolchain` (esbuild/private/toolchains_repo.bzl:56–74).
+
+- WORKSPACE (non-Bzlmod) Helpers
+  - `esbuild_register_toolchains(name, esbuild_version, register=True)` convenience macro to set up external repos and register toolchains (esbuild/repositories.bzl:88–133).
+  - Lower-level `esbuild_repositories` repository rule (esbuild/repositories.bzl:82).
+  - Constants: `DEFAULT_ESBUILD_REPOSITORY`, `LATEST_ESBUILD_VERSION` (esbuild/repositories.bzl:12, esbuild/repositories.bzl:16).
+
+- Public .bzl Libraries
+  - `@aspect_rules_esbuild//esbuild:defs.bzl` and `@aspect_rules_esbuild//esbuild:toolchain.bzl` are exported as public bzl_library targets (esbuild/BUILD.bazel:37–54).

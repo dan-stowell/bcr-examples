@@ -1,0 +1,613 @@
+[2025-09-18T19:42:21] OpenAI Codex v0.36.0 (research preview)
+--------
+workdir: /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+model: gpt-5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: auto
+--------
+[2025-09-18T19:42:21] User instructions:
+What rules, toolchains, or targets does this Bazel module make available?
+[2025-09-18T19:42:32] codex
+
+I’m going to scan MODULE.bazel, WORKSPACE info, and .bzl files to enumerate the rules, toolchains, and public targets this module exposes.
+[2025-09-18T19:42:33] exec bash -lc 'ls -la' in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:33] bash -lc 'ls -la' succeeded in 24ms:
+total 112
+drwxr-xr-x@  22 dan  staff    704 Sep 18 13:05 .
+drwxr-xr-x@ 623 dan  staff  19936 Sep 18 13:31 ..
+drwxrwxr-x@   3 dan  staff     96 Aug 14 00:08 .aspect
+-rw-rw-r--@   1 dan  staff      4 Aug 14 00:08 .bazelignore
+-rw-rw-r--@   1 dan  staff    723 Aug 14 00:08 .bazelrc
+-rw-rw-r--@   1 dan  staff      6 Aug 14 00:08 .bazelversion
+drwxrwxr-x@   7 dan  staff    224 Aug 14 00:08 .bcr
+-rw-rw-r--@   1 dan  staff     34 Aug 14 00:08 .gitattributes
+drwxrwxr-x@   3 dan  staff     96 Aug 14 00:08 .github
+-rw-rw-r--@   1 dan  staff    117 Aug 14 00:08 .gitignore
+-rw-rw-r--@   1 dan  staff    974 Aug 14 00:08 .pre-commit-config.yaml
+-rw-rw-r--@   1 dan  staff     10 Aug 14 00:08 .prettierignore
+drwxrwxr-x@  11 dan  staff    352 Aug 14 00:08 aws
+-rw-rw-r--@   1 dan  staff      0 Aug 14 00:08 BUILD.bazel
+-rw-rw-r--@   1 dan  staff   1288 Aug 14 00:08 CONTRIBUTING.md
+drwxrwxr-x@   3 dan  staff     96 Aug 14 00:08 e2e
+drwxrwxr-x@   5 dan  staff    160 Aug 14 00:08 examples
+-rw-rw-r--@   1 dan  staff   6663 Aug 14 00:08 LICENSE
+-rw-rw-r--@   1 dan  staff   2217 Sep 18 13:05 MODULE.bazel
+[2025-09-18T19:42:33] tokens used: 6,430
+[2025-09-18T19:42:34] exec bash -lc "sed -n '1,200p' MODULE.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:34] bash -lc "sed -n '1,200p' MODULE.bazel" succeeded in 30ms:
+"Bazel dependencies"
+
+module(
+    name = "aspect_rules_aws",
+    version = "0.6.1",
+    compatibility_level = 1,
+)
+
+# Lower-bound dependency versions.
+# Do not change unless the rules no longer work with the current version.
+# Needed for #804 Use statically-linked bsdtar on all platforms
+bazel_dep(name = "aspect_bazel_lib", version = "2.6.1")
+bazel_dep(name = "bazel_skylib", version = "1.5.0")
+bazel_dep(name = "platforms", version = "0.0.8")
+bazel_dep(name = "rules_oci", version = "1.7.4")
+bazel_dep(name = "rules_python", version = "0.29.0")
+
+# Development dependencies which are not exposed to users
+bazel_dep(name = "aspect_rules_py", version = "0.7.3", dev_dependency = True)
+bazel_dep(name = "buildifier_prebuilt", version = "6.4.0", dev_dependency = True)
+[2025-09-18T19:42:34] tokens used: 7,173
+[2025-09-18T19:42:37] exec bash -lc "ls -la aws && rg --files aws | sed -n '1,200p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:37] bash -lc "ls -la aws && rg --files aws | sed -n '1,200p'" succeeded in 55ms:
+total 72
+-rw-rw-r--@  1 dan  staff   866 Aug 14 00:08 __main__.py
+drwxrwxr-x@ 11 dan  staff   352 Aug 14 00:08 .
+drwxr-xr-x@ 22 dan  staff   704 Sep 18 13:05 ..
+-rw-rw-r--@  1 dan  staff  1664 Aug 14 00:08 BUILD.bazel
+-rw-rw-r--@  1 dan  staff  1925 Aug 14 00:08 defs.bzl
+-rw-rw-r--@  1 dan  staff  2383 Aug 14 00:08 extensions.bzl
+drwxrwxr-x@  9 dan  staff   288 Aug 14 00:08 private
+-rw-rw-r--@  1 dan  staff  8455 Aug 14 00:08 repositories.bzl
+-rw-rw-r--@  1 dan  staff   806 Aug 14 00:08 repositories.oci.bzl
+drwxrwxr-x@  4 dan  staff   128 Aug 14 00:08 tests
+-rw-rw-r--@  1 dan  staff  2717 Aug 14 00:08 toolchain.bzl
+aws/extensions.bzl
+aws/__main__.py
+aws/repositories.oci.bzl
+aws/repositories.bzl
+aws/defs.bzl
+aws/BUILD.bazel
+aws/private/BUILD.bazel
+aws/private/py_lambda.bzl
+[2025-09-18T19:42:37] tokens used: 15,137
+[2025-09-18T19:42:38] exec bash -lc "sed -n '1,200p' aws/defs.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:38] bash -lc "sed -n '1,200p' aws/defs.bzl" succeeded in 28ms:
+"Public API re-exports"
+
+load("@rules_oci//oci:defs.bzl", "oci_image")
+load("@rules_python//python:defs.bzl", "py_binary")
+load("//aws/private:py_lambda.bzl", "py_lambda_tars")
+load("//aws/private:s3_sync.bzl", _s3_sync = "s3_sync")
+
+s3_sync = _s3_sync
+
+def aws_py_lambda(name, entry_point = "lambda_function.py", deps = [], base = "@aws_lambda_python"):
+    """Defines a Lambda run on the Python runtime.
+
+    See https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html
+
+    Produces an oci_image target following https://docs.aws.amazon.com/lambda/latest/dg/python-image.html
+
+    TODO:
+    - produce a [name].zip output following https://docs.aws.amazon.com/lambda/latest/dg/python-package.html#python-package-create-dependencies
+
+    Args:
+[2025-09-18T19:42:38] tokens used: 23,586
+[2025-09-18T19:42:42] exec bash -lc "sed -n '1,200p' aws/private/s3_sync.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:42] bash -lc "sed -n '1,200p' aws/private/s3_sync.bzl" succeeded in 28ms:
+"Executable rule to release artifacts to an S3 bucket"
+
+_DOC = """\
+Executable rule to copy or sync files to an S3 bucket.
+
+Intended for use with `bazel run`, and with Aspect's Continuous Delivery feature.
+"""
+
+_ATTRS = {
+    "srcs": attr.label_list(
+        doc = "Files to copy to the s3 bucket",
+        allow_files = True,
+        mandatory = True,
+    ),
+    "bucket": attr.string(
+        doc = "S3 path to copy to",
+    ),
+    "bucket_file": attr.label(
+        doc = "file containing a single line: the S3 path to copy to. Useful because the file content may be stamped.",
+        allow_single_file = True,
+[2025-09-18T19:42:42] tokens used: 24,345
+[2025-09-18T19:42:44] exec bash -lc "sed -n '1,200p' aws/toolchain.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:44] bash -lc "sed -n '1,200p' aws/toolchain.bzl" succeeded in 21ms:
+"""This module implements the language-specific toolchain rule.
+"""
+
+AwsInfo = provider(
+    doc = "Information about how to invoke the tool executable.",
+    fields = {
+        "target_tool_path": "Path to the tool executable for the target platform.",
+        "tool_files": """Files required in runfiles to make the tool executable available.
+
+May be empty if the target_tool_path points to a locally installed tool binary.""",
+    },
+)
+
+# Avoid using non-normalized paths (workspace/../other_workspace/path)
+def _to_manifest_path(ctx, file):
+    if file.short_path.startswith("../"):
+        return "external/" + file.short_path[3:]
+    else:
+        return ctx.workspace_name + "/" + file.short_path
+
+[2025-09-18T19:42:44] tokens used: 27,544
+[2025-09-18T19:42:46] exec bash -lc "sed -n '1,200p' aws/extensions.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:46] bash -lc "sed -n '1,200p' aws/extensions.bzl" succeeded in 29ms:
+"""Extensions for bzlmod.
+
+Installs a aws toolchain.
+Every module can define a toolchain version under the default name, "aws".
+The latest of those versions will be selected (the rest discarded),
+and will always be registered by rules_aws.
+
+Additionally, the root module can define arbitrarily many more toolchain versions under different
+names (the latest version will be picked for each name) and can register them as it sees fit,
+effectively overriding the default named toolchain due to toolchain resolution precedence.
+"""
+
+load("@bazel_skylib//lib:new_sets.bzl", "sets")
+load(":repositories.bzl", "aws_register_toolchains")
+
+_DEFAULT_NAME = "aws"
+
+aws_toolchain = tag_class(attrs = {
+    "name": attr.string(doc = """\
+Base name for generated repositories, allowing more than one aws toolchain to be registered.
+[2025-09-18T19:42:46] tokens used: 28,456
+[2025-09-18T19:42:48] exec bash -lc "sed -n '1,240p' aws/repositories.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:48] bash -lc "sed -n '1,240p' aws/repositories.bzl" succeeded in 24ms:
+"""Declare runtime dependencies
+
+These are needed for local dev, and users must install them as well.
+See https://docs.bazel.build/versions/main/skylark/deploying.html#dependencies
+"""
+
+load("@bazel_tools//tools/build_defs/repo:http.bzl", _http_archive = "http_archive")
+load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
+load("//aws/private:toolchains_repo.bzl", "PLATFORMS", "toolchains_repo")
+load("//aws/private:versions.bzl", "TOOL_VERSIONS")
+
+def http_archive(name, **kwargs):
+    maybe(_http_archive, name = name, **kwargs)
+
+# WARNING: any changes in this function may be BREAKING CHANGES for users
+# because we'll fetch a dependency which may be different from one that
+# they were previously fetching later in their WORKSPACE setup, and now
+# ours took precedence. Such breakages are challenging for users, so any
+# changes in this function should be marked as BREAKING in the commit message
+# and released only in semver majors.
+[2025-09-18T19:42:48] tokens used: 34,104
+[2025-09-18T19:42:50] exec bash -lc "sed -n '1,200p' aws/private/resolved_toolchain.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:50] bash -lc "sed -n '1,200p' aws/private/resolved_toolchain.bzl" succeeded in 24ms:
+"""This module implements an alias rule to the resolved toolchain.
+"""
+
+DOC = """\
+Exposes a concrete toolchain which is the result of Bazel resolving the
+toolchain for the execution or target platform.
+Workaround for https://github.com/bazelbuild/bazel/issues/14009
+"""
+
+# Forward all the providers
+def _resolved_toolchain_impl(ctx):
+    toolchain_info = ctx.toolchains["//aws:toolchain_type"]
+    return [
+        toolchain_info,
+        toolchain_info.default,
+        toolchain_info.awsinfo,
+        toolchain_info.template_variables,
+    ]
+
+# Copied from java_toolchain_alias
+[2025-09-18T19:42:50] tokens used: 36,781
+[2025-09-18T19:42:52] exec bash -lc "sed -n '1,200p' aws/private/toolchains_repo.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:52] bash -lc "sed -n '1,200p' aws/private/toolchains_repo.bzl" succeeded in 30ms:
+"""Create a repository to hold the toolchains
+
+This follows guidance here:
+https://docs.bazel.build/versions/main/skylark/deploying.html#registering-toolchains
+"
+Note that in order to resolve toolchains in the analysis phase
+Bazel needs to analyze all toolchain targets that are registered.
+Bazel will not need to analyze all targets referenced by toolchain.toolchain attribute.
+If in order to register toolchains you need to perform complex computation in the repository,
+consider splitting the repository with toolchain targets
+from the repository with <LANG>_toolchain targets.
+Former will be always fetched,
+and the latter will only be fetched when user actually needs to build <LANG> code.
+"
+The "complex computation" in our case is simply downloading large artifacts.
+This guidance tells us how to avoid that: we put the toolchain targets in the alias repository
+with only the toolchain attribute pointing into the platform-specific repositories.
+"""
+
+# Add more platforms as needed to mirror all the binaries
+[2025-09-18T19:42:52] tokens used: 40,541
+[2025-09-18T19:42:55] exec bash -lc "sed -n '1,200p' aws/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:55] bash -lc "sed -n '1,200p' aws/BUILD.bazel" succeeded in 22ms:
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+load("//aws/private:resolved_toolchain.bzl", "resolved_toolchain")
+
+# This is the target rule authors should put in their "toolchains"
+# attribute in order to get a runtime for the correct platform.
+# See https://docs.bazel.build/versions/main/toolchains.html#writing-rules-that-use-toolchains
+toolchain_type(
+    name = "toolchain_type",
+    visibility = ["//visibility:public"],
+)
+
+resolved_toolchain(
+    name = "resolved_toolchain",
+    # Marked manual so that `bazel test //...` passes
+    # even if no toolchain is registered.
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+bzl_library(
+[2025-09-18T19:42:55] tokens used: 41,704
+[2025-09-18T19:42:57] exec bash -lc "sed -n '1,240p' aws/private/py_lambda.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:57] bash -lc "sed -n '1,240p' aws/private/py_lambda.bzl" succeeded in 27ms:
+"Rule to produce tar files with py_binary deps and app"
+
+load("@aspect_bazel_lib//lib:tar.bzl", "tar")
+
+# Write these two separate layers, so application changes are a small delta when pushing to a registry
+_LAYERS = ["app", "deps"]
+
+def _short_path(file_):
+    # Remove prefixes for external and generated files.
+    # E.g.,
+    #   ../py_deps_pypi__pydantic/pydantic/__init__.py -> pydantic/__init__.py
+    short_path = file_.short_path
+    if short_path.startswith("../"):
+        second_slash = short_path.index("/", 3)
+        short_path = short_path[second_slash + 1:]
+    return short_path
+
+# Copied from aspect-bazel-lib/lib/private/tar.bzl
+def _mtree_line(file, type, content = None, uid = "0", gid = "0", time = "1672560000", mode = "0644"):
+    spec = [
+[2025-09-18T19:42:57] tokens used: 43,867
+[2025-09-18T19:42:59] exec bash -lc "sed -n '1,240p' README.md" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:42:59] bash -lc "sed -n '1,240p' README.md" succeeded in 27ms:
+# Bazel rules for Amazon Web Services (AWS)
+
+Integrations for using AWS as a deployment target for Bazel-built artifacts.
+
+This repo is EXPERIMENTAL! We have not yet decided whether to take any long-term commitment to support or maintenance of code here. We may archive and abandon the repo at any time, and may make undocumented breaking changes between releases.
+
+## Installation
+
+From the release you wish to use:
+<https://github.com/aspect-build/rules_aws/releases>
+copy the WORKSPACE snippet into your `WORKSPACE` file.
+
+To use a commit rather than a release, you can point at any SHA of the repo.
+
+For example to use commit `abc123`:
+
+1. Replace `url = "https://github.com/aspect-build/rules_aws/releases/download/v0.1.0/rules_aws-v0.1.0.tar.gz"` with a GitHub-provided source archive like `url = "https://github.com/aspect-build/rules_aws/archive/abc123.tar.gz"`
+1. Replace `strip_prefix = "rules_aws-0.1.0"` with `strip_prefix = "rules_aws-abc123"`
+1. Update the `sha256`. The easiest way to do this is to comment out the line, then Bazel will
+   print a message with the correct value. Note that GitHub source archives don't have a strong
+[2025-09-18T19:42:59] tokens used: 45,026
+[2025-09-18T19:43:03] exec bash -lc "ls -la examples && rg -n \"aws_\" -n examples | sed -n '1,200p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:03] bash -lc "ls -la examples && rg -n \"aws_\" -n examples | sed -n '1,200p'" succeeded in 54ms:
+total 0
+drwxrwxr-x@  5 dan  staff  160 Aug 14 00:08 .
+drwxr-xr-x@ 22 dan  staff  704 Sep 18 13:05 ..
+drwxrwxr-x@  3 dan  staff   96 Aug 14 00:08 cli
+drwxrwxr-x@  8 dan  staff  256 Aug 14 00:08 python_lambda
+drwxrwxr-x@  4 dan  staff  128 Aug 14 00:08 release_to_s3
+examples/python_lambda/test/integration_test.py:9:IMAGE_NAME = "aws_lambda_hello_world:latest"
+examples/python_lambda/BUILD.bazel:3:load("@aspect_rules_aws//aws:defs.bzl", "aws_py_lambda")
+examples/python_lambda/BUILD.bazel:13:aws_py_lambda(
+examples/python_lambda/BUILD.bazel:21:# $ docker run -p 9000:8080 --rm aws_lambda_hello_world:latest
+examples/python_lambda/BUILD.bazel:27:    repo_tags = ["aws_lambda_hello_world:latest"],
+examples/cli/BUILD.bazel:26:    tars = ["@aws_toolchains//:aws_cli_layer"],
+[2025-09-18T19:43:03] tokens used: 47,296
+[2025-09-18T19:43:05] exec bash -lc "sed -n '1,240p' examples/python_lambda/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:05] bash -lc "sed -n '1,240p' examples/python_lambda/BUILD.bazel" succeeded in 31ms:
+"Example Python AWS lambda using a container"
+
+load("@aspect_rules_aws//aws:defs.bzl", "aws_py_lambda")
+load("@pip//:requirements.bzl", "requirement")
+load("@rules_oci//oci:defs.bzl", "oci_tarball")
+load("@rules_python//python:pip.bzl", "compile_pip_requirements")
+
+compile_pip_requirements(
+    name = "requirements",
+    requirements_in = "requirements.in",
+)
+
+aws_py_lambda(
+    name = "image",
+    entry_point = "lambda_function.py",
+    deps = [requirement("requests")],
+)
+
+# Manually verify the image in a local container:
+# $ bazel run //examples/python_lambda:tarball
+[2025-09-18T19:43:05] tokens used: 47,754
+[2025-09-18T19:43:07] exec bash -lc "sed -n '1,240p' examples/cli/BUILD.bazel" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:07] bash -lc "sed -n '1,240p' examples/cli/BUILD.bazel" succeeded in 29ms:
+load("@aspect_bazel_lib//lib:testing.bzl", "assert_contains")
+load("@aspect_bazel_lib//lib:transitions.bzl", "platform_transition_filegroup")
+load("@rules_oci//oci:defs.bzl", "oci_image", "oci_tarball")
+
+# Demonstrates that you can use the CLI in a genrule.
+# The toolchain provides a "Make variable" named AWS_CLI_BIN that you can expand.
+genrule(
+    name = "help",
+    srcs = [],
+    outs = ["help.txt"],
+    cmd = "$(AWS_CLI_BIN) help > $@",
+    toolchains = ["@aspect_rules_aws//aws:resolved_toolchain"],
+)
+
+assert_contains(
+    name = "help_test",
+    actual = "help.txt",
+    expected = "aws [options] <command> <subcommand> [parameters]",
+)
+
+[2025-09-18T19:43:07] tokens used: 48,179
+[2025-09-18T19:43:09] exec bash -lc "sed -n '1,240p' aws/repositories.oci.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:09] bash -lc "sed -n '1,240p' aws/repositories.oci.bzl" succeeded in 29ms:
+"Dependencies to fetch from remote docker registries"
+
+load("@rules_oci//oci:pull.bzl", "oci_pull")
+
+# As of 30 August 2023
+PY_LAMBDA_LATEST = "sha256:489d4abc8644060e2e16db2ffaaafa157359761feaf9438bf26ed88e37e43d9c"
+
+# See https://docs.aws.amazon.com/lambda/latest/dg/python-image.html#python-image-base
+def aws_py_lambda_repositories(digest = PY_LAMBDA_LATEST):
+    oci_pull(
+        name = "aws_lambda_python",
+        # tag = "3.11",
+        digest = digest,
+        platforms = ["linux/arm64/v8", "linux/amd64"],
+        image = "public.ecr.aws/lambda/python",
+    )
+
+def _aws_py_lambda_impl(_):
+    aws_py_lambda_repositories()
+
+[2025-09-18T19:43:09] tokens used: 48,830
+[2025-09-18T19:43:44] exec bash -lc "nl -ba aws/defs.bzl | sed -n '1,200p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:44] bash -lc "nl -ba aws/defs.bzl | sed -n '1,200p'" succeeded in 40ms:
+     1	"Public API re-exports"
+     2	
+     3	load("@rules_oci//oci:defs.bzl", "oci_image")
+     4	load("@rules_python//python:defs.bzl", "py_binary")
+     5	load("//aws/private:py_lambda.bzl", "py_lambda_tars")
+     6	load("//aws/private:s3_sync.bzl", _s3_sync = "s3_sync")
+     7	
+     8	s3_sync = _s3_sync
+     9	
+    10	def aws_py_lambda(name, entry_point = "lambda_function.py", deps = [], base = "@aws_lambda_python"):
+    11	    """Defines a Lambda run on the Python runtime.
+    12	
+    13	    See https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html
+    14	
+    15	    Produces an oci_image target following https://docs.aws.amazon.com/lambda/latest/dg/python-image.html
+    16	
+    17	    TODO:
+    18	    - produce a [name].zip output following https://docs.aws.amazon.com/lambda/latest/dg/python-package.html#python-package-create-dependencies
+    19	
+    20	    Args:
+[2025-09-18T19:43:44] tokens used: 52,436
+[2025-09-18T19:43:47] exec bash -lc "nl -ba aws/private/s3_sync.bzl | sed -n '1,240p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:47] bash -lc "nl -ba aws/private/s3_sync.bzl | sed -n '1,240p'" succeeded in 38ms:
+     1	"Executable rule to release artifacts to an S3 bucket"
+     2	
+     3	_DOC = """\
+     4	Executable rule to copy or sync files to an S3 bucket.
+     5	
+     6	Intended for use with `bazel run`, and with Aspect's Continuous Delivery feature.
+     7	"""
+     8	
+     9	_ATTRS = {
+    10	    "srcs": attr.label_list(
+    11	        doc = "Files to copy to the s3 bucket",
+    12	        allow_files = True,
+    13	        mandatory = True,
+    14	    ),
+    15	    "bucket": attr.string(
+    16	        doc = "S3 path to copy to",
+    17	    ),
+    18	    "bucket_file": attr.label(
+    19	        doc = "file containing a single line: the S3 path to copy to. Useful because the file content may be stamped.",
+    20	        allow_single_file = True,
+[2025-09-18T19:43:47] tokens used: 69,831
+[2025-09-18T19:43:49] exec bash -lc "nl -ba aws/toolchain.bzl | sed -n '1,240p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:49] bash -lc "nl -ba aws/toolchain.bzl | sed -n '1,240p'" succeeded in 42ms:
+     1	"""This module implements the language-specific toolchain rule.
+     2	"""
+     3	
+     4	AwsInfo = provider(
+     5	    doc = "Information about how to invoke the tool executable.",
+     6	    fields = {
+     7	        "target_tool_path": "Path to the tool executable for the target platform.",
+     8	        "tool_files": """Files required in runfiles to make the tool executable available.
+     9	
+    10	May be empty if the target_tool_path points to a locally installed tool binary.""",
+    11	    },
+    12	)
+    13	
+    14	# Avoid using non-normalized paths (workspace/../other_workspace/path)
+    15	def _to_manifest_path(ctx, file):
+    16	    if file.short_path.startswith("../"):
+    17	        return "external/" + file.short_path[3:]
+    18	    else:
+    19	        return ctx.workspace_name + "/" + file.short_path
+    20	
+[2025-09-18T19:43:49] tokens used: 72,225
+[2025-09-18T19:43:52] exec bash -lc "nl -ba aws/BUILD.bazel | sed -n '1,200p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:52] bash -lc "nl -ba aws/BUILD.bazel | sed -n '1,200p'" succeeded in 38ms:
+     1	load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+     2	load("//aws/private:resolved_toolchain.bzl", "resolved_toolchain")
+     3	
+     4	# This is the target rule authors should put in their "toolchains"
+     5	# attribute in order to get a runtime for the correct platform.
+     6	# See https://docs.bazel.build/versions/main/toolchains.html#writing-rules-that-use-toolchains
+     7	toolchain_type(
+     8	    name = "toolchain_type",
+     9	    visibility = ["//visibility:public"],
+    10	)
+    11	
+    12	resolved_toolchain(
+    13	    name = "resolved_toolchain",
+    14	    # Marked manual so that `bazel test //...` passes
+    15	    # even if no toolchain is registered.
+    16	    tags = ["manual"],
+    17	    visibility = ["//visibility:public"],
+    18	)
+    19	
+    20	bzl_library(
+[2025-09-18T19:43:52] tokens used: 77,492
+[2025-09-18T19:43:55] exec bash -lc "nl -ba aws/extensions.bzl | sed -n '1,240p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:55] bash -lc "nl -ba aws/extensions.bzl | sed -n '1,240p'" succeeded in 39ms:
+     1	"""Extensions for bzlmod.
+     2	
+     3	Installs a aws toolchain.
+     4	Every module can define a toolchain version under the default name, "aws".
+     5	The latest of those versions will be selected (the rest discarded),
+     6	and will always be registered by rules_aws.
+     7	
+     8	Additionally, the root module can define arbitrarily many more toolchain versions under different
+     9	names (the latest version will be picked for each name) and can register them as it sees fit,
+    10	effectively overriding the default named toolchain due to toolchain resolution precedence.
+    11	"""
+    12	
+    13	load("@bazel_skylib//lib:new_sets.bzl", "sets")
+    14	load(":repositories.bzl", "aws_register_toolchains")
+    15	
+    16	_DEFAULT_NAME = "aws"
+    17	
+    18	aws_toolchain = tag_class(attrs = {
+    19	    "name": attr.string(doc = """\
+    20	Base name for generated repositories, allowing more than one aws toolchain to be registered.
+[2025-09-18T19:43:55] tokens used: 79,525
+[2025-09-18T19:43:57] exec bash -lc "nl -ba aws/repositories.oci.bzl | sed -n '1,200p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:43:57] bash -lc "nl -ba aws/repositories.oci.bzl | sed -n '1,200p'" succeeded in 39ms:
+     1	"Dependencies to fetch from remote docker registries"
+     2	
+     3	load("@rules_oci//oci:pull.bzl", "oci_pull")
+     4	
+     5	# As of 30 August 2023
+     6	PY_LAMBDA_LATEST = "sha256:489d4abc8644060e2e16db2ffaaafa157359761feaf9438bf26ed88e37e43d9c"
+     7	
+     8	# See https://docs.aws.amazon.com/lambda/latest/dg/python-image.html#python-image-base
+     9	def aws_py_lambda_repositories(digest = PY_LAMBDA_LATEST):
+    10	    oci_pull(
+    11	        name = "aws_lambda_python",
+    12	        # tag = "3.11",
+    13	        digest = digest,
+    14	        platforms = ["linux/arm64/v8", "linux/amd64"],
+    15	        image = "public.ecr.aws/lambda/python",
+    16	    )
+    17	
+    18	def _aws_py_lambda_impl(_):
+    19	    aws_py_lambda_repositories()
+    20	
+[2025-09-18T19:43:57] tokens used: 80,517
+[2025-09-18T19:44:01] exec bash -lc "nl -ba aws/repositories.bzl | sed -n '1,240p'" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:44:01] bash -lc "nl -ba aws/repositories.bzl | sed -n '1,240p'" succeeded in 40ms:
+     1	"""Declare runtime dependencies
+     2	
+     3	These are needed for local dev, and users must install them as well.
+     4	See https://docs.bazel.build/versions/main/skylark/deploying.html#dependencies
+     5	"""
+     6	
+     7	load("@bazel_tools//tools/build_defs/repo:http.bzl", _http_archive = "http_archive")
+     8	load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
+     9	load("//aws/private:toolchains_repo.bzl", "PLATFORMS", "toolchains_repo")
+    10	load("//aws/private:versions.bzl", "TOOL_VERSIONS")
+    11	
+    12	def http_archive(name, **kwargs):
+    13	    maybe(_http_archive, name = name, **kwargs)
+    14	
+    15	# WARNING: any changes in this function may be BREAKING CHANGES for users
+    16	# because we'll fetch a dependency which may be different from one that
+    17	# they were previously fetching later in their WORKSPACE setup, and now
+    18	# ours took precedence. Such breakages are challenging for users, so any
+    19	# changes in this function should be marked as BREAKING in the commit message
+    20	# and released only in semver majors.
+[2025-09-18T19:44:01] tokens used: 98,066
+[2025-09-18T19:44:04] exec bash -lc "sed -n '1,200p' aws/private/versions.bzl" in /Users/dan/sesh/2025-09-17-wed-yom/bcr-examples/01-output-modules/aspect_rules_aws-0.6.1
+[2025-09-18T19:44:04] bash -lc "sed -n '1,200p' aws/private/versions.bzl" succeeded in 32ms:
+"""Mirror of release info
+
+TODO: generate this file from GitHub API"""
+
+# The integrity hashes can be computed with
+# shasum -b -a 384 [downloaded file] | awk '{ print $1 }' | xxd -r -p | base64
+
+# Amazon CDN serves at urls like
+# https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.0.30.zip
+# https://awscli.amazonaws.com/AWSCLIV2-2.0.30.pkg
+# https://awscli.amazonaws.com/AWSCLIV2-2.0.30.msi
+TOOL_VERSIONS = {
+    "2.13.0": {
+        "linux-aarch64": ("awscli-exe-linux-aarch64-{}.zip", "sha384-Nx0di+3PSU0NLp39pxNubnHkuRT9+B3ztGD6awyCKxLVwGaxT2v5osfaLLSj+9bW"),
+        "linux-x86_64": ("awscli-exe-linux-x86_64-{}.zip", "sha384-qXEtDydyIB0C0sfMarp9EXoc5LpxLOMgMMx0LQMXhMJmBX3hq747KC63TcduHsoK"),
+        "darwin": ("AWSCLIV2-{}.pkg", "sha384-l+L9FfR/H0lcjwnprTS/lC5xi04QeUOID2LgAZw1CocoPM3D1sEAXQwz5oBAzpyP"),
+        "win32": ("AWSCLIV2-{}.msi", "sha384-OVKtCKMkuYzMsALVQT/lf/YvWHUbBUVK/dGZemdIAZI30pM919untzJEyJ4EmJnT"),
+    },
+}
+[2025-09-18T19:44:04] tokens used: 102,115
+
+[2025-09-18T19:44:21] thinking
+
+**Structuring the final answer**
+
+I'm thinking about creating a structured final answer with clear headers. I'll use "Rules/Macros", "Toolchains/Targets", "Module Extensions", and "External Repos/Artifacts" as the sections. Each part will be concise to ensure clarity and easy reading. I want to make sure the organization makes sense and helps convey the information effectively. Let's keep it straightforward and user-friendly!
+[2025-09-18T19:44:23] codex
+
+Here’s what aspect_rules_aws v0.6.1 exposes.
+
+**Rules/Macros**
+- `s3_sync` — executable rule to copy/sync files to S3 using AWS CLI; uses jq + coreutils toolchains. aws/private/s3_sync.bzl:1
+- `aws_py_lambda` — macro to build a Python AWS Lambda container image (produces an `oci_image`). aws/defs.bzl:10
+- `aws_toolchain` — rule to define the AWS CLI toolchain (exports `AWS_CLI_BIN` make var). aws/toolchain.bzl:61
+
+**Toolchains/Targets**
+- Toolchain type: `@aspect_rules_aws//aws:toolchain_type` for rules that need the AWS CLI. aws/BUILD.bazel:7
+- Resolved toolchain target: `@aspect_rules_aws//aws:resolved_toolchain` (put in `toolchains` to get the right CLI). aws/BUILD.bazel:12
+
+**Module Extensions**
+- `aws` — bzlmod extension to provision AWS CLI toolchains; tag `toolchain(aws_cli_version=...)`. aws/extensions.bzl:55
+  - Produces per‑platform repos and toolchains, e.g. `@aws`, `@aws_darwin`, `@aws_linux-x86_64`, `@aws_linux-aarch64`, and `@aws_toolchains`. aws/extensions.bzl:49
+- `aws_py_lambda` — bzlmod extension to pull the AWS Lambda Python base image repository `@aws_lambda_python`. aws/repositories.oci.bzl:21
+
+**External Repos/Artifacts (from the extension)**
+- `@aws//:aws` — host‑appropriate AWS CLI binary alias. aws/repositories.bzl:166
+- `@aws_*//installed:aws_cli_layer` — tar layer of the CLI filesystem for container images. aws/repositories.bzl:150
+- `@aws_toolchains//:<platform>_toolchain` — toolchain targets for darwin, linux‑x86_64, linux‑aarch64. aws/private/toolchains_repo.bzl:45
+- `@aws_toolchains//:aws_cli_layer` — platform‑selecting alias to the CLI layer tar. aws/private/toolchains_repo.bzl:21
+
+Tip: Use `@aspect_rules_aws//aws:resolved_toolchain` and `$(AWS_CLI_BIN)` in genrules or actions; see example usage in examples/cli/BUILD.bazel:7.
+[2025-09-18T19:44:29] tokens used: 103,913

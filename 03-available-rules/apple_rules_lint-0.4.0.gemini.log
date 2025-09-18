@@ -1,0 +1,14 @@
+Loaded cached credentials.
+
+This Bazel module provides a framework for registering and configuring linters. It doesn't define any specific rules or toolchains itself, but rather provides the following mechanisms for other modules to use:
+
+*   **`linter` module extension:** This is the primary entry point. It allows other Bazel modules to:
+    *   **Register a linter:** Using the `register` tag, a module can make a linter available to the build.
+    *   **Configure a linter:** Using the `configure` tag, the root module can provide a configuration for a registered linter.
+
+*   **Providers, Rules, and Macros:**
+    *   **`LinterInfo`:** A provider for passing information about linters between rules.
+    *   **`get_lint_config`:** A rule or macro to retrieve a linter's configuration.
+    *   **`package_lint_config`:** A rule or macro to package linter configurations.
+
+In short, this module acts as a central hub for linting rules, but the actual linters are expected to be provided by other modules.

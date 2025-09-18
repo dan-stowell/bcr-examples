@@ -1,0 +1,25 @@
+Loaded cached credentials.
+I'll start by searching for the files that are most likely to define rules, toolchains, and targets. The most relevant files are likely to be `BUILD.bazel` and `.bzl` files.Okay, that's a good list. `aws/defs.bzl`, `aws/toolchain.bzl`, `aws/extensions.bzl`, and the `BUILD.bazel` files seem most promising. I'll start by reading `aws/defs.bzl` and `aws/toolchain.bzl` to find rule and toolchain definitions.
+I've analyzed `aws/defs.bzl` and `aws/toolchain.bzl`, identifying the `aws_py_lambda` and `s3_sync` rules, and the `aws_toolchain` rule which defines an AWS toolchain via the `AwsInfo` provider. Next, I'll investigate `aws/private/s3_sync.bzl` to understand the `s3_sync` rule, check `aws/extensions.bzl` for module extensions, examine the root and `aws/BUILD.bazel` files for public targets, and search for `aws_toolchain`'s usage.Based on my analysis of the Bazel files, here are the available rules, toolchains, and targets:
+
+### Rules
+
+*   **`aws_py_lambda`** (in `aws/defs.bzl`): Creates an OCI image for a Python AWS Lambda function.
+*   **`s3_sync`** (in `aws/defs.bzl`): An executable rule used with `bazel run` to copy files to an S3 bucket.
+*   **`aws_toolchain`** (in `aws/toolchain.bzl`): Defines a toolchain for using the AWS CLI.
+
+### Toolchains
+
+*   **AWS Toolchain (`//aws:toolchain_type`)**: A `toolchain_type` is defined in `aws/BUILD.bazel` to allow rules to depend on the AWS toolchain. The toolchain itself is registered via the `aws` module extension in `aws/extensions.bzl`, which allows different modules to specify their required AWS CLI version.
+
+### Public Targets
+
+The following targets are publicly visible and can be depended on:
+
+*   `//aws:toolchain_type`
+*   `//aws:resolved_toolchain`
+*   `//aws:repositories`
+*   `//aws:extensions`
+*   `//aws:defs`
+*   `//aws:repositories.oci`
+*   `//aws:toolchain`

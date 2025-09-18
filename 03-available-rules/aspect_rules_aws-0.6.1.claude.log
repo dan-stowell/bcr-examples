@@ -1,0 +1,49 @@
+Based on my analysis of the `aspect_rules_aws-0.6.1` Bazel module, here are the rules, toolchains, and targets it makes available:
+
+## Rules
+
+**Primary Rules:**
+- `aws_py_lambda` - Creates Python Lambda functions as OCI images (aws/defs.bzl:10)
+- `s3_sync` - Executable rule to copy/sync files to S3 buckets (aws/private/s3_sync.bzl:86)
+
+**Supporting Rules:**
+- `aws_toolchain` - Defines AWS CLI toolchain configuration (aws/toolchain.bzl:61)
+- `resolved_toolchain` - Helper for toolchain resolution (aws/private/resolved_toolchain.bzl:22)
+- `_py_lambda_tar` - Internal rule for creating Lambda deployment tars (aws/private/py_lambda.bzl:57)
+
+## Toolchains
+
+**Toolchain Type:**
+- `//aws:toolchain_type` - AWS CLI toolchain type for cross-platform AWS operations
+
+**Registered Toolchains:**
+- `@aws_toolchains//:all` - AWS CLI toolchains for different platforms
+- `@jq_toolchains//:all` - JQ tool dependency  
+- `@coreutils_toolchains//:all` - Coreutils dependency
+
+## Macros/Functions
+
+**Repository Rules:**
+- `aws_register_toolchains` - Registers AWS CLI toolchains (aws/repositories.bzl:192)
+- `aws_py_lambda_repositories` - Sets up Python Lambda base images (aws/repositories.oci.bzl:9)
+
+**Helper Functions:**
+- `py_lambda_tars` - Creates tar files for Lambda deployments (aws/private/py_lambda.bzl:70)
+
+## Public Targets
+
+**Main BUILD.bazel targets:**
+- `//aws:toolchain_type` - The toolchain type definition
+- `//aws:resolved_toolchain` - Resolved toolchain helper
+- `//aws:defs` - Main API exports (bzl_library)
+- `//aws:repositories` - Repository setup functions
+- `//aws:extensions` - Bzlmod extensions
+
+## Key Features
+
+1. **Python Lambda Support**: Creates containerized Python Lambda functions using OCI images
+2. **S3 Integration**: Sync/upload files to S3 buckets with role assumption support  
+3. **Cross-Platform**: Supports Linux, macOS, and different architectures via toolchains
+4. **Bzlmod Compatible**: Modern Bazel module system integration with extensions
+
+The module primarily focuses on AWS Lambda and S3 operations within Bazel builds, providing both hermetic toolchain management and deployment capabilities.

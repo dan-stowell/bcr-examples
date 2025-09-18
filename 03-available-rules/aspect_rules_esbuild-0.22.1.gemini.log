@@ -1,0 +1,11 @@
+Loaded cached credentials.
+
+This Bazel module makes the following available:
+
+### Rules
+
+*   `esbuild`: A macro for bundling JavaScript and TypeScript files using esbuild. It's a wrapper around the `esbuild_bundle` rule. You can find its definition in `esbuild/defs.bzl`.
+
+### Toolchains
+
+*   `esbuild_toolchain`: A rule for defining an esbuild toolchain, which tells Bazel where to find the esbuild compiler. Its definition is in `esbuild/toolchain.bzl`.
